@@ -1,0 +1,1028 @@
+% !TeX program = xelatex
+% Documento de requisitos Inventario E35. Texto editable, posición fija.
+% Mantener plantilla.pdf junto a este archivo. Compilar con XeLaTeX.
+\documentclass{article}
+\usepackage[paperwidth=595.25bp,paperheight=842bp,margin=0pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Carlito}
+\usepackage{graphicx,xcolor,tikz}
+\pagestyle{empty}
+% Argumentos: x, y (desde arriba), tamaño, color RGB hexadecimal, estilo, texto.
+\newcommand{\texto}[6]{\node[anchor=base west,inner sep=0pt,outer sep=0pt,text=.] at ([xshift=#1bp,yshift=-#2bp]current page.north west) {\color[HTML]{#4}\fontsize{#3bp}{#3bp}\selectfont #5 #6};}
+\newcommand{\fondo}[1]{\node[anchor=north west,inner sep=0pt] at (current page.north west) {\includegraphics[page=#1,width=\paperwidth,height=\paperheight]{plantilla.pdf}};}
+\begin{document}
+% ===== Página 1 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{1}
+\texto{112.05}{221.33}{26.00}{1F3864}{\bfseries}{DOCUMENTO DE REQUISITOS v0.1}
+\texto{78.03}{256.58}{11.00}{000000}{\bfseries}{Asignatura}
+\texto{225.60}{256.58}{11.00}{000000}{\mdseries}{Ingeniería de Requerimientos}
+\texto{78.03}{288.83}{11.00}{000000}{\bfseries}{Proyecto}
+\texto{225.60}{288.83}{11.00}{000000}{\mdseries}{Inventario E35}
+\texto{78.03}{321.35}{11.00}{000000}{\bfseries}{Equipo}
+\texto{225.60}{321.35}{11.00}{000000}{\mdseries}{Equipo N° 1}
+\texto{78.03}{389.62}{11.00}{000000}{\bfseries}{Integrantes}
+\texto{225.60}{353.60}{11.00}{000000}{\mdseries}{Gabriel Guambo - SCRUM Master}
+\texto{225.60}{367.10}{11.00}{000000}{\mdseries}{Naomi Vallejo - Tester/Product Owner}
+\texto{225.60}{380.60}{11.00}{000000}{\mdseries}{Katherine Santamaria - Backend}
+\texto{225.60}{393.87}{11.00}{000000}{\mdseries}{Paula Camacho - Frontend}
+\texto{225.60}{407.37}{11.00}{000000}{\mdseries}{Misael Quishpe – Full Stack}
+\texto{225.60}{420.87}{11.00}{000000}{\mdseries}{Doménica Viscarra - Diseñadora UX/UI.}
+\texto{225.60}{434.12}{11.00}{000000}{\mdseries}{Alex Mora - Stakeholder}
+\texto{78.03}{457.62}{11.00}{000000}{\bfseries}{Stakeholder principal}
+\texto{225.60}{457.62}{11.00}{000000}{\mdseries}{Caterine Parreño / Administradora del negocio}
+\texto{78.03}{490.15}{11.00}{000000}{\bfseries}{Versión}
+\texto{225.60}{490.15}{11.00}{000000}{\mdseries}{0.1}
+\texto{78.03}{522.65}{11.00}{000000}{\bfseries}{Fecha}
+\texto{225.60}{522.65}{11.00}{000000}{\mdseries}{03/11/2026}
+\texto{78.03}{554.92}{11.00}{000000}{\bfseries}{Estado}
+\texto{225.60}{554.92}{11.00}{000000}{\mdseries}{Borrador — Pendiente de validación}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 2 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{2}
+\texto{75.78}{90.78}{15.00}{1F3864}{\bfseries}{1. Control de versiones}
+\texto{78.03}{115.03}{10.50}{FFFFFF}{\bfseries}{Versión}
+\texto{138.30}{115.03}{10.50}{FFFFFF}{\bfseries}{Fecha}
+\texto{218.85}{115.03}{10.50}{FFFFFF}{\bfseries}{Responsable}
+\texto{285.63}{115.03}{10.50}{FFFFFF}{\bfseries}{Descripción}
+\texto{78.03}{131.05}{10.50}{000000}{\bfseries}{0.1}
+\texto{138.30}{131.55}{11.00}{000000}{\mdseries}{ 16/10/2026}
+\texto{218.85}{131.05}{10.50}{000000}{\mdseries}{Equipo}
+\texto{285.63}{131.05}{10.50}{000000}{\mdseries}{Primera versión de requisitos obtenidos mediante}
+\texto{285.63}{144.05}{10.50}{000000}{\mdseries}{el proceso de elicitación}
+\texto{78.03}{158.30}{11.00}{000000}{\bfseries}{ 0.2}
+\texto{138.30}{158.30}{11.00}{000000}{\mdseries}{ 20/10/2026}
+\texto{221.35}{157.80}{10.50}{000000}{\mdseries}{Equipo}
+\texto{285.63}{157.80}{10.50}{000000}{\mdseries}{Segunda versión de requisitos obtenidos mediante}
+\texto{285.63}{170.55}{10.50}{000000}{\mdseries}{el proceso de Levantamiento de Requerimientos}
+\texto{78.03}{185.55}{11.00}{000000}{\bfseries}{ 0.3}
+\texto{138.30}{185.55}{11.00}{000000}{\mdseries}{ 03/11/2026}
+\texto{221.35}{185.05}{10.50}{000000}{\mdseries}{Equipo}
+\texto{285.63}{185.05}{10.50}{000000}{\mdseries}{Tercera versión de Requisitos v0.1, complemento}
+\texto{285.63}{197.80}{10.50}{000000}{\mdseries}{del Project Charter, elaborado por el equipo.}
+\texto{72.03}{234.58}{15.00}{1F3864}{\bfseries}{2. Relación con el Project Charter}
+\texto{72.03}{263.83}{12.50}{1F3864}{\bfseries}{2.1 Propósito}
+\texto{72.03}{284.83}{11.00}{000000}{\mdseries}{Este documento complementa el Project Charter mediante la identificación y documentación inicial}
+\texto{72.03}{299.10}{11.00}{000000}{\mdseries}{de los requisitos que deberá satisfacer la solución propuesta.}
+\texto{72.03}{327.10}{12.50}{1F3864}{\bfseries}{2.2 Relación con el Charter}
+\texto{72.03}{347.85}{11.00}{000000}{\mdseries}{El Project Charter define principalmente:}
+\texto{90.05}{365.35}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{365.35}{11.00}{000000}{\mdseries}{problema;}
+\texto{90.05}{380.85}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{380.85}{11.00}{000000}{\mdseries}{necesidad;}
+\texto{90.05}{396.62}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{396.62}{11.00}{000000}{\mdseries}{objetivo;}
+\texto{90.05}{412.12}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{412.12}{11.00}{000000}{\mdseries}{alcance inicial;}
+\texto{90.05}{427.62}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{427.62}{11.00}{000000}{\mdseries}{stakeholders;}
+\texto{90.05}{443.37}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{443.37}{11.00}{000000}{\mdseries}{contexto del proyecto.}
+\texto{72.03}{465.87}{11.00}{000000}{\mdseries}{El presente documento profundiza en:}
+\texto{90.05}{483.40}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{483.40}{11.00}{000000}{\mdseries}{requisitos de negocio;}
+\texto{90.05}{498.90}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{498.90}{11.00}{000000}{\mdseries}{requisitos funcionales;}
+\texto{90.05}{514.65}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{514.65}{11.00}{000000}{\mdseries}{requisitos no funcionales;}
+\texto{90.05}{530.15}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{530.15}{11.00}{000000}{\mdseries}{reglas de negocio;}
+\texto{90.05}{545.90}{11.00}{000000}{\mdseries}{•}
+\texto{108.05}{545.90}{11.00}{000000}{\mdseries}{trazabilidad de los requisitos.}
+\texto{72.03}{568.42}{11.00}{000000}{\bfseries}{Importante: los requisitos contenidos en esta versión aún no han sido validados formalmente por}
+\texto{72.03}{582.68}{11.00}{000000}{\bfseries}{el stakeholder.}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 3 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{3}
+\texto{72.03}{90.78}{15.00}{1F3864}{\bfseries}{3. Contexto del proyecto}
+\texto{72.03}{120.03}{12.50}{1F3864}{\bfseries}{3.1 Problema}
+\texto{78.03}{141.55}{10.50}{FFFFFF}{\bfseries}{Descripción}
+\texto{78.03}{157.55}{10.50}{000000}{\bfseries}{El inventario llevado actualmente presenta limitaciones operativas, la persona encargada}
+\texto{78.03}{170.30}{10.50}{000000}{\bfseries}{experimente complicaciones frecuentes al momento de ordenar y reponer los productos, lo que}
+\texto{78.03}{183.05}{10.50}{000000}{\bfseries}{genera desabastecimiento.}
+\texto{72.03}{227.08}{12.50}{1F3864}{\bfseries}{3.2 Necesidad}
+\texto{78.03}{248.33}{10.50}{FFFFFF}{\bfseries}{Descripción}
+\texto{78.03}{264.32}{10.50}{000000}{\bfseries}{Desarrollar un sistema de inventario digitalizado basado en una página web para automatizar los}
+\texto{78.03}{277.33}{10.50}{000000}{\bfseries}{procesos de la licenciaría, que permita registrar de manera sencilla la entrada y salida de productos}
+\texto{78.03}{290.08}{10.50}{000000}{\bfseries}{necesarios en la licorería además de evitar desabastecimientos.}
+\texto{72.03}{334.60}{12.50}{1F3864}{\bfseries}{3.3 Objetivo}
+\texto{78.03}{356.10}{10.50}{FFFFFF}{\bfseries}{Descripción}
+\texto{78.03}{372.10}{10.50}{000000}{\bfseries}{Desarrollar una plataforma digital para el control del inventario de la licorería E35 que registre la}
+\texto{78.03}{384.87}{10.50}{000000}{\bfseries}{entrada y salida de productos y notifique a los dueños la falta de stock mediante alertas de}
+\texto{78.03}{397.62}{10.50}{000000}{\bfseries}{productos por acabarse, evitando así pérdidas en las ventas semanales.}
+\texto{72.03}{440.37}{12.50}{1F3864}{\bfseries}{3.4 Solución propuesta}
+\texto{78.03}{461.62}{10.50}{FFFFFF}{\bfseries}{Descripción}
+\texto{78.03}{477.65}{10.50}{000000}{\bfseries}{Una página web que reemplace el registro manual de inventario, mejorando la organización de}
+\texto{78.03}{490.40}{10.50}{000000}{\bfseries}{productos y optimizando el tiempo de las personas involucradas.}
+\texto{72.03}{544.90}{15.00}{1F3864}{\bfseries}{4. Stakeholders relacionados con los requisitos}
+\texto{78.03}{569.42}{10.50}{FFFFFF}{\bfseries}{ID}
+\texto{122.55}{569.42}{10.50}{FFFFFF}{\bfseries}{Stakeholder}
+\texto{216.35}{569.42}{10.50}{FFFFFF}{\bfseries}{Rol}
+\texto{314.63}{569.42}{10.50}{FFFFFF}{\bfseries}{Interés / necesidad}
+\texto{78.03}{585.43}{10.50}{000000}{\bfseries}{ST-01}
+\texto{122.55}{585.67}{11.00}{000000}{\mdseries}{Caterine Parreño}
+\texto{216.35}{585.43}{10.50}{000000}{\mdseries}{Administradora del}
+\texto{216.35}{598.17}{10.50}{000000}{\mdseries}{negocio}
+\texto{314.63}{585.67}{11.00}{000000}{\mdseries}{Supervisar las ventas, controlar el}
+\texto{314.63}{599.17}{11.00}{000000}{\mdseries}{inventario y generar reportes}
+\texto{78.03}{613.17}{10.50}{000000}{\bfseries}{ST-02}
+\texto{122.55}{613.67}{11.00}{000000}{\mdseries}{María Parreño}
+\texto{216.35}{613.17}{10.50}{000000}{\mdseries}{Atención del cliente}
+\texto{314.63}{613.67}{11.00}{000000}{\mdseries}{Registrar pedidos y ventas, verificar}
+\texto{314.63}{626.92}{11.00}{000000}{\mdseries}{disponibilidad de los productos}
+\texto{78.03}{640.95}{10.50}{000000}{\bfseries}{ST-03}
+\texto{122.55}{641.45}{11.00}{000000}{\mdseries}{ Alex Mora}
+\texto{216.35}{640.95}{10.50}{000000}{\mdseries}{Stakeholder}
+\texto{314.63}{641.45}{11.00}{000000}{\mdseries}{Especificaciones claras y requerimientos}
+\texto{314.63}{654.95}{11.00}{000000}{\mdseries}{viables}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 4 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{4}
+\texto{72.03}{90.78}{15.00}{1F3864}{\bfseries}{5. Requisitos de negocio}
+\texto{78.03}{115.03}{10.50}{FFFFFF}{\bfseries}{ID}
+\texto{120.05}{115.03}{10.50}{FFFFFF}{\bfseries}{Descripción (objetivo o necesidad de}
+\texto{120.05}{128.05}{10.50}{FFFFFF}{\bfseries}{negocio)}
+\texto{326.40}{115.03}{10.50}{FFFFFF}{\bfseries}{Fuente}
+\texto{395.42}{115.03}{10.50}{FFFFFF}{\bfseries}{Prioridad}
+\texto{460.95}{115.03}{10.50}{FFFFFF}{\bfseries}{Estado}
+\texto{78.03}{141.80}{10.50}{000000}{\bfseries}{RB-01}
+\texto{120.05}{142.30}{11.00}{000000}{\mdseries}{Control del stock en tiempo real mediante}
+\texto{120.05}{155.55}{11.00}{000000}{\mdseries}{un registro digital y alertas de stock mínimo}
+\texto{326.40}{142.30}{11.00}{000000}{\mdseries}{ Entrevista 3}
+\texto{395.42}{141.80}{10.50}{000000}{\mdseries}{Pendiente}
+\texto{460.95}{141.80}{10.50}{000000}{\mdseries}{ Validado}
+\texto{78.03}{169.55}{10.50}{000000}{\bfseries}{RB-02}
+\texto{120.05}{170.05}{11.00}{000000}{\mdseries}{Registrar las ventas con múltiples formas}
+\texto{120.05}{183.55}{11.00}{000000}{\mdseries}{de pago y realizar el cierre de caja diario}
+\texto{326.40}{170.05}{11.00}{000000}{\mdseries}{ Entrevista 3}
+\texto{395.42}{169.55}{10.50}{000000}{\mdseries}{Pendiente}
+\texto{460.95}{169.55}{10.50}{000000}{\mdseries}{Validado}
+\texto{78.03}{197.55}{10.50}{000000}{\bfseries}{RB-03}
+\texto{120.05}{198.05}{11.00}{000000}{\mdseries}{Operar el sistema de manera}
+\texto{120.05}{211.30}{11.00}{000000}{\mdseries}{ininterrumpida desde teléfonos móviles y}
+\texto{120.05}{224.83}{11.00}{000000}{\mdseries}{laptops}
+\texto{326.40}{198.05}{11.00}{000000}{\mdseries}{ Entrevista 3}
+\texto{395.42}{197.55}{10.50}{000000}{\mdseries}{Pendiente}
+\texto{460.95}{197.55}{10.50}{000000}{\mdseries}{Validado}
+\texto{78.03}{238.83}{10.50}{000000}{\bfseries}{RB-04}
+\texto{120.05}{239.33}{11.00}{000000}{\mdseries}{Separación de gastos operativos de caja}
+\texto{120.05}{252.58}{11.00}{000000}{\mdseries}{con el control del inventario}
+\texto{326.40}{239.33}{11.00}{000000}{\mdseries}{Entrevista 3}
+\texto{395.42}{238.83}{10.50}{000000}{\mdseries}{Pendiente}
+\texto{460.95}{238.83}{10.50}{000000}{\mdseries}{Validado}
+\texto{78.03}{266.57}{10.50}{000000}{\bfseries}{RB-05}
+\texto{120.05}{267.07}{11.00}{000000}{\mdseries}{Respaldar la base de datos diariamente}
+\texto{326.40}{267.07}{11.00}{000000}{\mdseries}{Entrevista 3}
+\texto{395.42}{266.57}{10.50}{000000}{\mdseries}{Pendiente}
+\texto{460.95}{266.57}{10.50}{000000}{\mdseries}{Validado}
+\texto{72.03}{315.60}{15.00}{1F3864}{\bfseries}{6. Requisitos funcionales}
+\texto{72.03}{344.85}{12.50}{1F3864}{\bfseries}{6.1 Convención de identificación}
+\texto{72.03}{365.85}{11.00}{000000}{\mdseries}{Los requisitos funcionales se identifican como RF-01, RF-02, RF-03, etc.}
+\texto{72.03}{393.62}{12.50}{1F3864}{\bfseries}{6.2 Matriz de requisitos funcionales}
+\texto{78.03}{415.37}{11.00}{FFFFFF}{\bfseries}{ID}
+\texto{120.80}{415.37}{11.00}{FFFFFF}{\bfseries}{Requisito funcional}
+\texto{300.13}{415.37}{11.00}{FFFFFF}{\bfseries}{Actor / usuario}
+\texto{391.18}{415.37}{11.00}{FFFFFF}{\bfseries}{Fuente}
+\texto{460.20}{415.37}{11.00}{FFFFFF}{\bfseries}{Estado}
+\texto{78.03}{431.37}{11.00}{000000}{\bfseries}{RF-01}
+\texto{120.80}{431.37}{11.00}{000000}{\mdseries}{ El sistema deberá permitir al usuario}
+\texto{120.80}{444.87}{11.00}{000000}{\mdseries}{consultar los productos del}
+\texto{120.80}{458.37}{11.00}{000000}{\mdseries}{inventario.}
+\texto{300.13}{431.37}{11.00}{000000}{\mdseries}{ Administrador}
+\texto{391.18}{431.37}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{431.37}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{472.65}{11.00}{000000}{\bfseries}{RF-02}
+\texto{120.80}{472.65}{11.00}{000000}{\mdseries}{El sistema deberá permitir al}
+\texto{120.80}{486.15}{11.00}{000000}{\mdseries}{administrador registrar un producto}
+\texto{120.80}{499.65}{11.00}{000000}{\mdseries}{nuevo en el inventario (Código,}
+\texto{120.80}{513.15}{11.00}{000000}{\mdseries}{Descripción, Precio, Margen}
+\texto{120.80}{526.40}{11.00}{000000}{\mdseries}{ganancia, Categoría, IVA, Stock}
+\texto{120.80}{539.90}{11.00}{000000}{\mdseries}{mínimo).}
+\texto{300.13}{472.65}{11.00}{000000}{\mdseries}{Administrador}
+\texto{391.18}{472.65}{11.00}{000000}{\mdseries}{Entrevista 3}
+\texto{460.20}{472.65}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{556.42}{11.00}{000000}{\bfseries}{RF-03}
+\texto{120.80}{556.42}{11.00}{000000}{\mdseries}{ El sistema deberá permitir al}
+\texto{120.80}{569.67}{11.00}{000000}{\mdseries}{administrador modificar los datos de}
+\texto{120.80}{583.18}{11.00}{000000}{\mdseries}{un producto.}
+\texto{300.13}{556.42}{11.00}{000000}{\mdseries}{ Administrador}
+\texto{391.18}{556.42}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{556.42}{11.00}{000000}{\mdseries}{ Validado}
+\texto{78.03}{599.67}{11.00}{000000}{\bfseries}{RF-04}
+\texto{120.80}{599.67}{11.00}{000000}{\mdseries}{ El sistema deberá permitir al}
+\texto{120.80}{613.17}{11.00}{000000}{\mdseries}{administrador crear categorías y}
+\texto{120.80}{626.42}{11.00}{000000}{\mdseries}{asignar opcionalmente una categoría}
+\texto{120.80}{639.92}{11.00}{000000}{\mdseries}{a cada producto}
+\texto{300.13}{599.67}{11.00}{000000}{\mdseries}{ Administrador}
+\texto{391.18}{599.67}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{599.67}{11.00}{000000}{\mdseries}{ Validado}
+\texto{78.03}{656.45}{11.00}{000000}{\bfseries}{RF-05}
+\texto{120.80}{656.45}{11.00}{000000}{\mdseries}{ El sistema deberá permitir al}
+\texto{120.80}{669.70}{11.00}{000000}{\mdseries}{administrador configurar el umbral}
+\texto{120.80}{683.20}{11.00}{000000}{\mdseries}{de stock mínimo de cada producto de}
+\texto{120.80}{696.70}{11.00}{000000}{\mdseries}{forma individual y recibir una alerta}
+\texto{120.80}{710.20}{11.00}{000000}{\mdseries}{al llegar al mínimo.}
+\texto{300.13}{656.45}{11.00}{000000}{\mdseries}{ Administrador}
+\texto{391.18}{656.45}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{656.45}{11.00}{000000}{\mdseries}{ Validado}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 5 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{5}
+\texto{78.03}{88.03}{11.00}{000000}{\bfseries}{RF-06}
+\texto{120.80}{88.03}{11.00}{000000}{\mdseries}{El sistema deberá mostrar el reporte}
+\texto{120.80}{101.28}{11.00}{000000}{\mdseries}{de movimientos del inventario en}
+\texto{120.80}{114.78}{11.00}{000000}{\mdseries}{documento XLS y PDF}
+\texto{300.13}{88.03}{11.00}{000000}{\mdseries}{ Administrador}
+\texto{391.18}{88.03}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{88.03}{11.00}{000000}{\mdseries}{ Validado}
+\texto{78.03}{131.30}{11.00}{000000}{\bfseries}{RF-07}
+\texto{120.80}{131.30}{11.00}{000000}{\mdseries}{El sistema deberá permitir registrar}
+\texto{120.80}{144.80}{11.00}{000000}{\mdseries}{el ingreso de la mercadería}
+\texto{120.80}{158.30}{11.00}{000000}{\mdseries}{entregada por los proveedores.}
+\texto{300.13}{131.30}{11.00}{000000}{\mdseries}{Administrador}
+\texto{391.18}{131.30}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{131.30}{11.00}{000000}{\mdseries}{ Requiere}
+\texto{460.20}{144.80}{11.00}{000000}{\mdseries}{modificación}
+\texto{78.03}{174.55}{11.00}{000000}{\bfseries}{RF-08}
+\texto{120.80}{174.55}{11.00}{000000}{\mdseries}{ El sistema deberá permitir registrar}
+\texto{120.80}{188.05}{11.00}{000000}{\mdseries}{una venta y anularla.}
+\texto{300.13}{174.55}{11.00}{000000}{\mdseries}{Administrador}
+\texto{391.18}{174.55}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{174.55}{11.00}{000000}{\mdseries}{ Validado}
+\texto{78.03}{215.83}{11.00}{000000}{\bfseries}{RF-09}
+\texto{120.80}{215.83}{11.00}{000000}{\mdseries}{ El sistema deberá mostrar al usuario}
+\texto{120.80}{229.33}{11.00}{000000}{\mdseries}{las ventas por método de pago.}
+\texto{300.13}{215.83}{11.00}{000000}{\mdseries}{ Administrador}
+\texto{391.18}{215.83}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{215.83}{11.00}{000000}{\mdseries}{ Validado}
+\texto{78.03}{243.83}{11.00}{000000}{\bfseries}{RF-10}
+\texto{120.80}{243.83}{11.00}{000000}{\mdseries}{ El sistema deberá permitir registrar}
+\texto{120.80}{257.08}{11.00}{000000}{\mdseries}{gastos que no correspondan a}
+\texto{120.80}{270.58}{11.00}{000000}{\mdseries}{pedidos a proveedores}
+\texto{300.13}{243.83}{11.00}{000000}{\mdseries}{ Administrador}
+\texto{391.18}{243.83}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{243.83}{11.00}{000000}{\mdseries}{ Validado}
+\texto{78.03}{285.07}{11.00}{000000}{\bfseries}{RF-11}
+\texto{120.80}{285.07}{11.00}{000000}{\mdseries}{El sistema deberá permitir realizar el}
+\texto{120.80}{298.35}{11.00}{000000}{\mdseries}{cierre de caja y generar su reporte}
+\texto{120.80}{311.85}{11.00}{000000}{\mdseries}{cuando sea necesario.}
+\texto{300.13}{285.07}{11.00}{000000}{\mdseries}{ Administrador}
+\texto{391.18}{285.07}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{460.20}{285.07}{11.00}{000000}{\mdseries}{ Validado}
+\texto{78.03}{326.35}{11.00}{000000}{\bfseries}{RF-12}
+\texto{120.80}{326.35}{11.00}{000000}{\mdseries}{El sistema deberá requerir al usuario}
+\texto{120.80}{339.85}{11.00}{000000}{\mdseries}{el ingreso de sus credenciales}
+\texto{120.80}{353.10}{11.00}{000000}{\mdseries}{(nombre de usuario y contraseña)}
+\texto{120.80}{366.60}{11.00}{000000}{\mdseries}{para iniciar sesión.}
+\texto{300.13}{326.35}{11.00}{000000}{\mdseries}{Administrador/}
+\texto{300.13}{339.85}{11.00}{000000}{\mdseries}{vendedores}
+\texto{391.18}{326.35}{11.00}{000000}{\mdseries}{Entrevista 3}
+\texto{460.20}{326.35}{11.00}{000000}{\mdseries}{Validado}
+\texto{72.03}{402.87}{15.00}{1F3864}{\bfseries}{7. Requisitos no funcionales}
+\texto{72.03}{432.12}{12.50}{1F3864}{\bfseries}{7.1 Convención}
+\texto{72.03}{453.12}{11.00}{000000}{\mdseries}{Los requisitos no funcionales se identifican como RNF-01, RNF-02, RNF-03, etc.}
+\texto{72.03}{480.90}{12.50}{1F3864}{\bfseries}{7.2 Matriz de requisitos no funcionales}
+\texto{78.03}{502.65}{11.00}{FFFFFF}{\bfseries}{ID}
+\texto{125.55}{502.65}{11.00}{FFFFFF}{\bfseries}{Categoría}
+\texto{206.60}{502.65}{11.00}{FFFFFF}{\bfseries}{Requisito}
+\texto{370.90}{502.65}{11.00}{FFFFFF}{\bfseries}{Fuente}
+\texto{451.95}{502.65}{11.00}{FFFFFF}{\bfseries}{Estado}
+\texto{78.03}{518.65}{11.00}{000000}{\bfseries}{RNF-01}
+\texto{125.55}{518.65}{11.00}{000000}{\mdseries}{ Disponibilidad}
+\texto{206.60}{518.65}{11.00}{000000}{\mdseries}{ El sistema deberá estar}
+\texto{206.60}{532.15}{11.00}{000000}{\mdseries}{disponible las 24 horas del día. Se}
+\texto{206.60}{545.65}{11.00}{000000}{\mdseries}{excluyen los mantenimientos}
+\texto{206.60}{558.92}{11.00}{000000}{\mdseries}{programados y avisados al}
+\texto{206.60}{572.42}{11.00}{000000}{\mdseries}{administrador y las fallas de}
+\texto{206.60}{585.92}{11.00}{000000}{\mdseries}{internet}
+\texto{370.90}{518.65}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{451.95}{532.15}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{600.42}{11.00}{000000}{\bfseries}{RNF-02}
+\texto{125.55}{600.42}{11.00}{000000}{\mdseries}{ Usabilidad}
+\texto{206.60}{600.42}{11.00}{000000}{\mdseries}{El sistema deberá resaltar}
+\texto{206.60}{613.67}{11.00}{000000}{\mdseries}{visualmente en la pantalla de}
+\texto{206.60}{627.17}{11.00}{000000}{\mdseries}{inventario aquellos productos}
+\texto{206.60}{640.70}{11.00}{000000}{\mdseries}{cuyo stock actual sea igual o}
+\texto{206.60}{653.95}{11.00}{000000}{\mdseries}{menor al umbral mínimo}
+\texto{206.60}{667.45}{11.00}{000000}{\mdseries}{establecido}
+\texto{370.90}{600.42}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{451.95}{613.67}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{681.95}{11.00}{000000}{\bfseries}{RNF-03}
+\texto{125.55}{681.95}{11.00}{000000}{\mdseries}{ Usabilidad}
+\texto{206.60}{681.95}{11.00}{000000}{\mdseries}{ El sistema deberá encontrar}
+\texto{206.60}{695.45}{11.00}{000000}{\mdseries}{productos por nombre, código o}
+\texto{206.60}{708.70}{11.00}{000000}{\mdseries}{categoría sin distinguir}
+\texto{206.60}{722.20}{11.00}{000000}{\mdseries}{mayúsculas, minúsculas ni tildes,}
+\texto{206.60}{735.72}{11.00}{000000}{\mdseries}{y admitir coincidencia parcial.}
+\texto{370.90}{681.95}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{451.95}{681.95}{11.00}{000000}{\mdseries}{Validado}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 6 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{6}
+\texto{78.03}{88.03}{11.00}{000000}{\bfseries}{RNF-04}
+\texto{125.55}{88.03}{11.00}{000000}{\mdseries}{ Accesibilidad}
+\texto{206.60}{88.03}{11.00}{000000}{\mdseries}{ El sistema deberá mostrar una}
+\texto{206.60}{101.28}{11.00}{000000}{\mdseries}{notificación visual de}
+\texto{206.60}{114.78}{11.00}{000000}{\mdseries}{confirmación al usuario tras el}
+\texto{206.60}{128.30}{11.00}{000000}{\mdseries}{registro exitoso de cualquier}
+\texto{206.60}{141.80}{11.00}{000000}{\mdseries}{transacción o cambio en el}
+\texto{206.60}{155.30}{11.00}{000000}{\mdseries}{sistema}
+\texto{370.90}{88.03}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{451.95}{101.28}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{171.55}{11.00}{000000}{\bfseries}{RNF-05}
+\texto{125.55}{171.55}{11.00}{000000}{\mdseries}{ Disponibilidad}
+\texto{206.60}{171.55}{11.00}{000000}{\mdseries}{ El sistema requerirá una}
+\texto{206.60}{185.05}{11.00}{000000}{\mdseries}{conexión a internet estable y fija}
+\texto{206.60}{198.30}{11.00}{000000}{\mdseries}{de manera permanente para}
+\texto{206.60}{211.83}{11.00}{000000}{\mdseries}{operar en línea, debido al alto}
+\texto{206.60}{225.33}{11.00}{000000}{\mdseries}{porcentaje de clientes que pagan}
+\texto{206.60}{238.83}{11.00}{000000}{\mdseries}{mediante transferencias.}
+\texto{370.90}{171.55}{11.00}{000000}{\mdseries}{ Entrevista 2}
+\texto{451.95}{185.05}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{253.08}{11.00}{000000}{\bfseries}{RNF-06}
+\texto{125.55}{253.08}{11.00}{000000}{\mdseries}{Usabilidad}
+\texto{206.60}{253.08}{11.00}{000000}{\mdseries}{ El sistema deberá presentar}
+\texto{206.60}{266.57}{11.00}{000000}{\mdseries}{todos los montos de dinero con el}
+\texto{206.60}{280.07}{11.00}{000000}{\mdseries}{símbolo \$ y exactamente dos}
+\texto{206.60}{293.33}{11.00}{000000}{\mdseries}{decimales.}
+\texto{370.90}{253.08}{11.00}{000000}{\mdseries}{ Entrevista 1}
+\texto{451.95}{253.08}{11.00}{000000}{\mdseries}{Pendiente}
+\texto{78.03}{307.85}{11.00}{000000}{\bfseries}{RNF-07}
+\texto{125.55}{307.85}{11.00}{000000}{\mdseries}{Compatibilidad}
+\texto{206.60}{307.85}{11.00}{000000}{\mdseries}{El sistema deberá permitir}
+\texto{206.60}{321.35}{11.00}{000000}{\mdseries}{descargar los reportes de}
+\texto{206.60}{334.85}{11.00}{000000}{\mdseries}{movimientos de inventario en}
+\texto{206.60}{348.10}{11.00}{000000}{\mdseries}{formato PDF y XLS.}
+\texto{370.90}{307.85}{11.00}{000000}{\mdseries}{Entrevista 2}
+\texto{451.95}{307.85}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{362.60}{11.00}{000000}{\bfseries}{RNF-08}
+\texto{125.55}{362.60}{11.00}{000000}{\mdseries}{Usabilidad}
+\texto{206.60}{362.60}{11.00}{000000}{\mdseries}{El sistema deberá presentar una}
+\texto{206.60}{376.10}{11.00}{000000}{\mdseries}{pantalla de inicio con un resumen}
+\texto{206.60}{389.37}{11.00}{000000}{\mdseries}{visual que incluya gráficas, avisos}
+\texto{206.60}{402.87}{11.00}{000000}{\mdseries}{y accesos directos antes de}
+\texto{206.60}{416.37}{11.00}{000000}{\mdseries}{mostrar el resto de la información}
+\texto{206.60}{429.62}{11.00}{000000}{\mdseries}{del inventario.}
+\texto{370.90}{362.60}{11.00}{000000}{\mdseries}{Entrevista 2}
+\texto{451.95}{362.60}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{444.12}{11.00}{000000}{\bfseries}{RNF-09}
+\texto{125.55}{444.12}{11.00}{000000}{\mdseries}{Rendimiento}
+\texto{206.60}{444.12}{11.00}{000000}{\mdseries}{El sistema deberá procesar las}
+\texto{206.60}{457.62}{11.00}{000000}{\mdseries}{transacciones de venta y las}
+\texto{206.60}{471.15}{11.00}{000000}{\mdseries}{consultas de inventario en menos}
+\texto{206.60}{484.40}{11.00}{000000}{\mdseries}{de 4 segundos.}
+\texto{370.90}{444.12}{11.00}{000000}{\mdseries}{Entrevista 1}
+\texto{451.95}{444.12}{11.00}{000000}{\mdseries}{Pendiente}
+\texto{78.03}{498.90}{11.00}{000000}{\bfseries}{RNF-10}
+\texto{125.55}{498.90}{11.00}{000000}{\mdseries}{Seguridad}
+\texto{206.60}{498.90}{11.00}{000000}{\mdseries}{El sistema deberá asignar la fecha}
+\texto{206.60}{512.40}{11.00}{000000}{\mdseries}{y hora de registro de cada}
+\texto{206.60}{525.65}{11.00}{000000}{\mdseries}{transacción desde el reloj del}
+\texto{206.60}{539.15}{11.00}{000000}{\mdseries}{servidor, sin que el usuario pueda}
+\texto{206.60}{552.65}{11.00}{000000}{\mdseries}{modificarla.}
+\texto{370.90}{498.90}{11.00}{000000}{\mdseries}{Entrevista 1}
+\texto{451.95}{498.90}{11.00}{000000}{\mdseries}{Pendiente}
+\texto{78.03}{567.17}{11.00}{000000}{\bfseries}{RNF-11}
+\texto{125.55}{567.17}{11.00}{000000}{\mdseries}{Compatibilidad}
+\texto{206.60}{567.17}{11.00}{000000}{\mdseries}{El sistema deberá poder usarse}
+\texto{206.60}{580.43}{11.00}{000000}{\mdseries}{desde los navegadores (Chrome,}
+\texto{206.60}{593.93}{11.00}{000000}{\mdseries}{Edge, Mozilla), en sus dos últimas}
+\texto{206.60}{607.43}{11.00}{000000}{\mdseries}{versiones estables, en}
+\texto{206.60}{620.67}{11.00}{000000}{\mdseries}{computadores de escritorio,}
+\texto{206.60}{634.17}{11.00}{000000}{\mdseries}{portátiles y teléfonos.}
+\texto{370.90}{567.17}{11.00}{000000}{\mdseries}{Entrevista 2}
+\texto{451.95}{567.17}{11.00}{000000}{\mdseries}{Validado}
+\texto{451.95}{580.43}{11.00}{000000}{\mdseries}{parcialmente}
+\texto{78.03}{648.70}{11.00}{000000}{\bfseries}{RNF-12}
+\texto{125.55}{648.70}{11.00}{000000}{\mdseries}{Rendimiento}
+\texto{206.60}{648.70}{11.00}{000000}{\mdseries}{El sistema deberá bloquear}
+\texto{206.60}{662.20}{11.00}{000000}{\mdseries}{valores negativos, letras y}
+\texto{206.60}{675.45}{11.00}{000000}{\mdseries}{decimales inválidos en cantidades}
+\texto{206.60}{688.95}{11.00}{000000}{\mdseries}{de inventario y valores}
+\texto{206.60}{702.45}{11.00}{000000}{\mdseries}{monetarios, y mostrar una}
+\texto{206.60}{715.70}{11.00}{000000}{\mdseries}{ventana emergente de}
+\texto{206.60}{729.23}{11.00}{000000}{\mdseries}{advertencia.}
+\texto{370.90}{648.70}{11.00}{000000}{\mdseries}{Entrevista 1}
+\texto{451.95}{648.70}{11.00}{000000}{\mdseries}{Pendiente}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 7 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{7}
+\texto{78.03}{88.03}{11.00}{000000}{\bfseries}{RNF-13}
+\texto{125.55}{88.03}{11.00}{000000}{\mdseries}{Seguridad}
+\texto{206.60}{100.03}{11.00}{000000}{\mdseries}{El sistema deberá almacenar las}
+\texto{206.60}{113.53}{11.00}{000000}{\mdseries}{contraseñas cifradas.}
+\texto{370.90}{88.03}{11.00}{000000}{\mdseries}{Entrevista 1}
+\texto{451.95}{88.03}{11.00}{000000}{\mdseries}{Pendiente}
+\texto{78.03}{139.80}{11.00}{000000}{\bfseries}{RNF-14}
+\texto{125.55}{139.80}{11.00}{000000}{\mdseries}{Seguridad}
+\texto{206.60}{139.80}{11.00}{000000}{\mdseries}{El sistema deberá exigir un inicio}
+\texto{206.60}{153.30}{11.00}{000000}{\mdseries}{de sesión individualizado}
+\texto{206.60}{166.80}{11.00}{000000}{\mdseries}{mediante credenciales únicas}
+\texto{206.60}{180.05}{11.00}{000000}{\mdseries}{(nombre de usuario y contraseña)}
+\texto{206.60}{193.55}{11.00}{000000}{\mdseries}{para cada una de las 4 cuentas del}
+\texto{206.60}{207.05}{11.00}{000000}{\mdseries}{sistema (1 cuenta de}
+\texto{206.60}{220.33}{11.00}{000000}{\mdseries}{administrador y 3 cuentas de}
+\texto{206.60}{233.83}{11.00}{000000}{\mdseries}{vendedores).}
+\texto{370.90}{139.80}{11.00}{000000}{\mdseries}{Entrevista 3}
+\texto{451.95}{139.80}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{248.33}{11.00}{000000}{\bfseries}{RNF-15}
+\texto{125.55}{248.33}{11.00}{000000}{\mdseries}{Confiabilidad}
+\texto{206.60}{248.33}{11.00}{000000}{\mdseries}{El sistema deberá evitar un stock}
+\texto{206.60}{261.83}{11.00}{000000}{\mdseries}{negativo o inconsistente cuando}
+\texto{206.60}{275.08}{11.00}{000000}{\mdseries}{dos usuarios operen sobre el}
+\texto{206.60}{288.58}{11.00}{000000}{\mdseries}{mismo producto al mismo tiempo}
+\texto{370.90}{248.33}{11.00}{000000}{\mdseries}{Entrevista 1}
+\texto{451.95}{248.33}{11.00}{000000}{\mdseries}{Pendiente}
+\texto{72.03}{309.10}{10.00}{000000}{\itshape}{Categorías posibles: rendimiento, seguridad, usabilidad, disponibilidad, compatibilidad, mantenibilidad,}
+\texto{72.03}{322.10}{10.00}{000000}{\itshape}{escalabilidad y accesibilidad.}
+\texto{72.03}{358.10}{15.00}{1F3864}{\bfseries}{8. Reglas de negocio}
+\texto{72.03}{381.85}{11.00}{000000}{\mdseries}{Convención: RN-01, RN-02, RN-03, etc.}
+\texto{78.03}{402.62}{10.50}{FFFFFF}{\bfseries}{ID}
+\texto{119.05}{402.62}{10.50}{FFFFFF}{\bfseries}{Regla de negocio}
+\texto{324.65}{402.62}{10.50}{FFFFFF}{\bfseries}{Fuente}
+\texto{402.43}{402.62}{10.50}{FFFFFF}{\bfseries}{Requisitos}
+\texto{402.43}{415.62}{10.50}{FFFFFF}{\bfseries}{relacionados}
+\texto{78.03}{429.37}{10.50}{000000}{\bfseries}{RN-01}
+\texto{119.05}{429.87}{11.00}{000000}{\mdseries}{Prohibir la eliminación definitiva de los}
+\texto{119.05}{443.12}{11.00}{000000}{\mdseries}{productos, solo se permite su}
+\texto{119.05}{456.62}{11.00}{000000}{\mdseries}{desactivación}
+\texto{324.65}{429.87}{11.00}{000000}{\mdseries}{ Entrevista 3}
+\texto{402.43}{429.87}{11.00}{000000}{\mdseries}{ RF-04, RF-05}
+\texto{78.03}{470.65}{10.50}{000000}{\bfseries}{RN-02}
+\texto{119.05}{471.15}{11.00}{000000}{\mdseries}{Exigir nota de crédito obligatoria para}
+\texto{119.05}{484.65}{11.00}{000000}{\mdseries}{habilitar la devolución del producto}
+\texto{324.65}{471.15}{11.00}{000000}{\mdseries}{ Entrevista 3}
+\texto{402.43}{471.15}{11.00}{000000}{\mdseries}{ RF-13}
+\texto{78.03}{498.65}{10.50}{000000}{\bfseries}{RN-03}
+\texto{119.05}{498.90}{11.00}{000000}{\mdseries}{Prohibir la anulación de facturas a}
+\texto{119.05}{512.40}{11.00}{000000}{\mdseries}{consumidor final}
+\texto{324.65}{498.90}{11.00}{000000}{\mdseries}{ Entrevista 3}
+\texto{402.43}{498.90}{11.00}{000000}{\mdseries}{ RF-16}
+\texto{78.03}{526.40}{10.50}{000000}{\bfseries}{RN-04}
+\texto{119.05}{526.90}{11.00}{000000}{\mdseries}{Registrar insumos del local sin afectar el}
+\texto{119.05}{540.15}{11.00}{000000}{\mdseries}{inventario}
+\texto{324.65}{526.90}{11.00}{000000}{\mdseries}{ Entrevista 3}
+\texto{402.43}{526.90}{11.00}{000000}{\mdseries}{ RF-19}
+\texto{78.03}{554.15}{10.50}{000000}{\bfseries}{RN-05}
+\texto{119.05}{554.67}{11.00}{000000}{\mdseries}{Limitar al rol de vendedor a la facturación y}
+\texto{119.05}{568.17}{11.00}{000000}{\mdseries}{la consulta}
+\texto{324.65}{554.67}{11.00}{000000}{\mdseries}{ Entrevista 3}
+\texto{402.43}{554.67}{11.00}{000000}{\mdseries}{ RF-08, RF-14}
+\texto{78.03}{582.17}{10.50}{000000}{\bfseries}{RN-06}
+\texto{119.05}{582.68}{11.00}{000000}{\mdseries}{La asignación de la categoría es opcional al}
+\texto{119.05}{595.92}{11.00}{000000}{\mdseries}{registrar un producto}
+\texto{324.65}{582.68}{11.00}{000000}{\mdseries}{Entrevista 3}
+\texto{402.43}{582.68}{11.00}{000000}{\mdseries}{RF-02, RF-05, RNF-01}
+\texto{78.03}{609.93}{10.50}{000000}{\bfseries}{RN-07}
+\texto{119.05}{610.42}{11.00}{000000}{\mdseries}{Exigir una justificación para el registro de}
+\texto{119.05}{623.92}{11.00}{000000}{\mdseries}{bajas por rotura o deterioro}
+\texto{324.65}{610.42}{11.00}{000000}{\mdseries}{Entrevista 3}
+\texto{402.43}{610.42}{11.00}{000000}{\mdseries}{RF-12, RF-22}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 8 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{8}
+\texto{72.03}{90.78}{15.00}{1F3864}{\bfseries}{9. Matriz de trazabilidad}
+\texto{72.03}{120.03}{12.50}{1F3864}{\bfseries}{9.1 Trazabilidad hacia la fuente}
+\texto{78.03}{141.55}{10.50}{FFFFFF}{\bfseries}{Requisito}
+\texto{159.33}{141.55}{10.50}{FFFFFF}{\bfseries}{Fuente}
+\texto{266.38}{141.55}{10.50}{FFFFFF}{\bfseries}{Pregunta / evidencia}
+\texto{392.18}{141.55}{10.50}{FFFFFF}{\bfseries}{Necesidad relacionada}
+\texto{78.03}{158.05}{11.00}{000000}{\bfseries}{ RF01.}
+\texto{78.03}{171.30}{11.00}{000000}{\bfseries}{Inventario}
+\texto{78.03}{184.80}{11.00}{000000}{\bfseries}{digitalizado de}
+\texto{78.03}{198.30}{11.00}{000000}{\bfseries}{productos.}
+\texto{159.33}{158.05}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{171.30}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{184.80}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{158.05}{11.00}{000000}{\mdseries}{ E01: No se puede llevar}
+\texto{266.38}{171.30}{11.00}{000000}{\mdseries}{un control diario de la}
+\texto{266.38}{184.80}{11.00}{000000}{\mdseries}{mercadería.}
+\texto{392.18}{158.05}{11.00}{000000}{\mdseries}{ N01: Disponer de un}
+\texto{392.18}{171.30}{11.00}{000000}{\mdseries}{inventario actualizado.}
+\texto{78.03}{212.58}{11.00}{000000}{\bfseries}{ RF02.}
+\texto{78.03}{226.08}{11.00}{000000}{\bfseries}{Notificación de}
+\texto{78.03}{239.58}{11.00}{000000}{\bfseries}{stock mínimo.}
+\texto{159.33}{212.58}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{226.08}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{239.58}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{212.58}{11.00}{000000}{\mdseries}{ E02: No existe un}
+\texto{266.38}{226.08}{11.00}{000000}{\mdseries}{inventario para revisar}
+\texto{266.38}{239.58}{11.00}{000000}{\mdseries}{los productos faltantes.}
+\texto{392.18}{212.58}{11.00}{000000}{\mdseries}{ N02: Identificar los}
+\texto{392.18}{226.08}{11.00}{000000}{\mdseries}{productos faltantes.}
+\texto{78.03}{267.33}{11.00}{000000}{\bfseries}{ RF03.}
+\texto{78.03}{280.83}{11.00}{000000}{\bfseries}{Organización}
+\texto{78.03}{294.33}{11.00}{000000}{\bfseries}{de productos}
+\texto{78.03}{307.60}{11.00}{000000}{\bfseries}{por categorías.}
+\texto{159.33}{267.33}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{280.83}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{294.33}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{267.33}{11.00}{000000}{\mdseries}{ E02: Existe dificultad}
+\texto{266.38}{280.83}{11.00}{000000}{\mdseries}{para controlar los}
+\texto{266.38}{294.33}{11.00}{000000}{\mdseries}{productos disponibles.}
+\texto{392.18}{267.33}{11.00}{000000}{\mdseries}{ N03: Mejorar la gestión}
+\texto{392.18}{280.83}{11.00}{000000}{\mdseries}{y el control de}
+\texto{392.18}{294.33}{11.00}{000000}{\mdseries}{mercadería.}
+\texto{78.03}{322.10}{11.00}{000000}{\bfseries}{ RF04. Registro}
+\texto{78.03}{335.60}{11.00}{000000}{\bfseries}{de datos para}
+\texto{78.03}{348.85}{11.00}{000000}{\bfseries}{verificar el}
+\texto{78.03}{362.35}{11.00}{000000}{\bfseries}{abastecimiento}
+\texto{78.03}{375.85}{11.00}{000000}{\bfseries}{diario.}
+\texto{159.33}{322.10}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{335.60}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{348.85}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{322.10}{11.00}{000000}{\mdseries}{ E04: El personal no}
+\texto{266.38}{335.60}{11.00}{000000}{\mdseries}{dispone de un reporte}
+\texto{266.38}{348.85}{11.00}{000000}{\mdseries}{con las cantidades de}
+\texto{266.38}{362.35}{11.00}{000000}{\mdseries}{productos.}
+\texto{392.18}{322.10}{11.00}{000000}{\mdseries}{ N04: Revisar}
+\texto{392.18}{335.60}{11.00}{000000}{\mdseries}{constantemente los}
+\texto{392.18}{348.85}{11.00}{000000}{\mdseries}{productos disponibles.}
+\texto{78.03}{390.37}{11.00}{000000}{\bfseries}{ RF05. Acceso}
+\texto{78.03}{403.62}{11.00}{000000}{\bfseries}{para registrar}
+\texto{78.03}{417.12}{11.00}{000000}{\bfseries}{nuevos}
+\texto{78.03}{430.62}{11.00}{000000}{\bfseries}{productos.}
+\texto{159.33}{390.37}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{403.62}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{417.12}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{390.37}{11.00}{000000}{\mdseries}{ E05: En días de alta}
+\texto{266.38}{403.62}{11.00}{000000}{\mdseries}{afluencia se dificulta}
+\texto{266.38}{417.12}{11.00}{000000}{\mdseries}{registrar las ventas.}
+\texto{392.18}{390.37}{11.00}{000000}{\mdseries}{ N05: Reducir el tiempo}
+\texto{392.18}{403.62}{11.00}{000000}{\mdseries}{de registro.}
+\texto{78.03}{444.87}{11.00}{000000}{\bfseries}{ RF06. Registro}
+\texto{78.03}{458.37}{11.00}{000000}{\bfseries}{de productos}
+\texto{78.03}{471.90}{11.00}{000000}{\bfseries}{vendidos.}
+\texto{159.33}{444.87}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{458.37}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{471.90}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{444.87}{11.00}{000000}{\mdseries}{ E06: Los productos}
+\texto{266.38}{458.37}{11.00}{000000}{\mdseries}{pequeños tienen alta}
+\texto{266.38}{471.90}{11.00}{000000}{\mdseries}{rotación y no siempre se}
+\texto{266.38}{485.40}{11.00}{000000}{\mdseries}{registran.}
+\texto{392.18}{444.87}{11.00}{000000}{\mdseries}{ N06: Mejorar el registro}
+\texto{392.18}{458.37}{11.00}{000000}{\mdseries}{de ventas y productos}
+\texto{392.18}{471.90}{11.00}{000000}{\mdseries}{pequeños.}
+\texto{78.03}{499.65}{11.00}{000000}{\bfseries}{ RF07. Módulo}
+\texto{78.03}{513.15}{11.00}{000000}{\bfseries}{de registro de}
+\texto{78.03}{526.65}{11.00}{000000}{\bfseries}{gastos.}
+\texto{159.33}{499.65}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{513.15}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{526.65}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{499.65}{11.00}{000000}{\mdseries}{E07: Los gastos se}
+\texto{266.38}{513.15}{11.00}{000000}{\mdseries}{registran de memoria al}
+\texto{266.38}{526.65}{11.00}{000000}{\mdseries}{finalizar el día.}
+\texto{392.18}{499.65}{11.00}{000000}{\mdseries}{ N07: Registrar los gastos}
+\texto{392.18}{513.15}{11.00}{000000}{\mdseries}{diarios sin depender de}
+\texto{392.18}{526.65}{11.00}{000000}{\mdseries}{la memoria.}
+\texto{78.03}{554.40}{11.00}{000000}{\bfseries}{ RF08.}
+\texto{78.03}{567.92}{11.00}{000000}{\bfseries}{Generación de}
+\texto{78.03}{581.42}{11.00}{000000}{\bfseries}{reportes de}
+\texto{78.03}{594.67}{11.00}{000000}{\bfseries}{ventas y}
+\texto{78.03}{608.17}{11.00}{000000}{\bfseries}{rotación.}
+\texto{159.33}{554.40}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{567.92}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{581.42}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{554.40}{11.00}{000000}{\mdseries}{ E08: No existe un}
+\texto{266.38}{567.92}{11.00}{000000}{\mdseries}{historial de los productos}
+\texto{266.38}{581.42}{11.00}{000000}{\mdseries}{con mayor rotación.}
+\texto{392.18}{554.40}{11.00}{000000}{\mdseries}{ N08: Identificar los}
+\texto{392.18}{567.92}{11.00}{000000}{\mdseries}{productos más vendidos.}
+\texto{78.03}{622.67}{11.00}{000000}{\bfseries}{RF09.}
+\texto{78.03}{635.92}{11.00}{000000}{\bfseries}{Actualización}
+\texto{78.03}{649.45}{11.00}{000000}{\bfseries}{dinámica del}
+\texto{78.03}{662.95}{11.00}{000000}{\bfseries}{stock.}
+\texto{159.33}{622.67}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{635.92}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{649.45}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{622.67}{11.00}{000000}{\mdseries}{E09: El proceso manual}
+\texto{266.38}{635.92}{11.00}{000000}{\mdseries}{impide actualizar el stock}
+\texto{266.38}{649.45}{11.00}{000000}{\mdseries}{al instante.}
+\texto{392.18}{622.67}{11.00}{000000}{\mdseries}{N09: Disponer de una}
+\texto{392.18}{635.92}{11.00}{000000}{\mdseries}{actualización automática}
+\texto{392.18}{649.45}{11.00}{000000}{\mdseries}{del stock.}
+\texto{78.03}{677.45}{11.00}{000000}{\bfseries}{RF10. Registro}
+\texto{78.03}{690.70}{11.00}{000000}{\bfseries}{de entrada de}
+\texto{78.03}{704.20}{11.00}{000000}{\bfseries}{mercadería.}
+\texto{159.33}{677.45}{11.00}{000000}{\mdseries}{ Entrevista a la}
+\texto{159.33}{690.70}{11.00}{000000}{\mdseries}{administradora de la}
+\texto{159.33}{704.20}{11.00}{000000}{\mdseries}{licorera E35.}
+\texto{266.38}{677.45}{11.00}{000000}{\mdseries}{E10: Los pedidos tardíos}
+\texto{266.38}{690.70}{11.00}{000000}{\mdseries}{obligan a recurrir a}
+\texto{266.38}{704.20}{11.00}{000000}{\mdseries}{proveedores alternativos.}
+\texto{392.18}{677.45}{11.00}{000000}{\mdseries}{N10: Mejorar el control}
+\texto{392.18}{690.70}{11.00}{000000}{\mdseries}{de la mercadería}
+\texto{392.18}{704.20}{11.00}{000000}{\mdseries}{recibida.}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 9 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{9}
+\texto{72.03}{90.78}{15.00}{1F3864}{\bfseries}{10. Matriz de trazabilidad completa}
+\texto{72.03}{114.53}{11.00}{000000}{\mdseries}{Recorrido: Problema \ensuremath{\rightarrow} Necesidad \ensuremath{\rightarrow} Evidencia \ensuremath{\rightarrow} Requisito.}
+\texto{78.03}{135.55}{10.50}{FFFFFF}{\bfseries}{Problema}
+\texto{165.33}{135.55}{10.50}{FFFFFF}{\bfseries}{Necesidad}
+\texto{253.35}{135.55}{10.50}{FFFFFF}{\bfseries}{Evidencia}
+\texto{334.15}{135.55}{10.50}{FFFFFF}{\bfseries}{Requisito}
+\texto{414.42}{135.55}{10.50}{FFFFFF}{\bfseries}{Tipo}
+\texto{466.70}{135.55}{10.50}{FFFFFF}{\bfseries}{Stakeholde}
+\texto{466.70}{148.30}{10.50}{FFFFFF}{\bfseries}{r}
+\texto{78.03}{162.55}{11.00}{000000}{\bfseries}{ P01. Dificultad}
+\texto{78.03}{176.05}{11.00}{000000}{\bfseries}{en el control del}
+\texto{78.03}{189.55}{11.00}{000000}{\bfseries}{inventario.}
+\texto{165.33}{162.55}{11.00}{000000}{\mdseries}{ N01. Mantener}
+\texto{165.33}{176.05}{11.00}{000000}{\mdseries}{el inventario}
+\texto{165.33}{189.55}{11.00}{000000}{\mdseries}{actualizado.}
+\texto{253.35}{162.55}{11.00}{000000}{\mdseries}{ E01. No se}
+\texto{253.35}{176.05}{11.00}{000000}{\mdseries}{puede llevar un}
+\texto{253.35}{189.55}{11.00}{000000}{\mdseries}{control diario}
+\texto{253.35}{202.80}{11.00}{000000}{\mdseries}{de la}
+\texto{253.35}{216.33}{11.00}{000000}{\mdseries}{mercadería.}
+\texto{334.15}{162.55}{11.00}{000000}{\mdseries}{ RF01.}
+\texto{334.15}{176.05}{11.00}{000000}{\mdseries}{Inventario}
+\texto{334.15}{189.55}{11.00}{000000}{\mdseries}{digitalizado de}
+\texto{334.15}{202.80}{11.00}{000000}{\mdseries}{productos.}
+\texto{414.42}{176.05}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{189.55}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{162.55}{11.00}{000000}{\mdseries}{ María}
+\texto{466.70}{176.05}{11.00}{000000}{\mdseries}{Parreño}
+\texto{78.03}{230.83}{11.00}{000000}{\bfseries}{ P02. Falta de}
+\texto{78.03}{244.08}{11.00}{000000}{\bfseries}{control}
+\texto{78.03}{257.57}{11.00}{000000}{\bfseries}{periódico de}
+\texto{78.03}{271.07}{11.00}{000000}{\bfseries}{productos}
+\texto{78.03}{284.57}{11.00}{000000}{\bfseries}{disponibles.}
+\texto{165.33}{230.83}{11.00}{000000}{\mdseries}{ N02. Identificar}
+\texto{165.33}{244.08}{11.00}{000000}{\mdseries}{productos}
+\texto{165.33}{257.57}{11.00}{000000}{\mdseries}{faltantes.}
+\texto{253.35}{230.83}{11.00}{000000}{\mdseries}{ E02. No existe}
+\texto{253.35}{244.08}{11.00}{000000}{\mdseries}{un inventario}
+\texto{253.35}{257.57}{11.00}{000000}{\mdseries}{para consultar}
+\texto{253.35}{271.07}{11.00}{000000}{\mdseries}{productos}
+\texto{253.35}{284.57}{11.00}{000000}{\mdseries}{faltantes.}
+\texto{334.15}{230.83}{11.00}{000000}{\mdseries}{ RF02.}
+\texto{334.15}{244.08}{11.00}{000000}{\mdseries}{Notificación de}
+\texto{334.15}{257.57}{11.00}{000000}{\mdseries}{stock mínimo.}
+\texto{414.42}{244.08}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{257.57}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{230.83}{11.00}{000000}{\mdseries}{María}
+\texto{466.70}{244.08}{11.00}{000000}{\mdseries}{Parreño}
+\texto{78.03}{298.85}{11.00}{000000}{\bfseries}{ P02. Falta de}
+\texto{78.03}{312.35}{11.00}{000000}{\bfseries}{control de}
+\texto{78.03}{325.85}{11.00}{000000}{\bfseries}{productos}
+\texto{78.03}{339.10}{11.00}{000000}{\bfseries}{disponibles.}
+\texto{165.33}{298.85}{11.00}{000000}{\mdseries}{ N03. Mejorar la}
+\texto{165.33}{312.35}{11.00}{000000}{\mdseries}{gestión de}
+\texto{165.33}{325.85}{11.00}{000000}{\mdseries}{mercadería.}
+\texto{253.35}{298.85}{11.00}{000000}{\mdseries}{ E02. Dificultad}
+\texto{253.35}{312.35}{11.00}{000000}{\mdseries}{para consultar}
+\texto{253.35}{325.85}{11.00}{000000}{\mdseries}{los productos}
+\texto{253.35}{339.10}{11.00}{000000}{\mdseries}{disponibles.}
+\texto{334.15}{298.85}{11.00}{000000}{\mdseries}{ RF03.}
+\texto{334.15}{312.35}{11.00}{000000}{\mdseries}{Organización}
+\texto{334.15}{325.85}{11.00}{000000}{\mdseries}{de productos}
+\texto{334.15}{339.10}{11.00}{000000}{\mdseries}{por categorías.}
+\texto{414.42}{312.35}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{325.85}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{298.85}{11.00}{000000}{\mdseries}{María}
+\texto{466.70}{312.35}{11.00}{000000}{\mdseries}{Parreño}
+\texto{78.03}{353.60}{11.00}{000000}{\bfseries}{ P04.}
+\texto{78.03}{367.10}{11.00}{000000}{\bfseries}{Desconocimient}
+\texto{78.03}{380.60}{11.00}{000000}{\bfseries}{o de las}
+\texto{78.03}{393.87}{11.00}{000000}{\bfseries}{cantidades}
+\texto{78.03}{407.37}{11.00}{000000}{\bfseries}{disponibles.}
+\texto{165.33}{353.60}{11.00}{000000}{\mdseries}{ N04. Revisar}
+\texto{165.33}{367.10}{11.00}{000000}{\mdseries}{constantemente}
+\texto{165.33}{380.60}{11.00}{000000}{\mdseries}{los productos.}
+\texto{253.35}{353.60}{11.00}{000000}{\mdseries}{ E04. No existe}
+\texto{253.35}{367.10}{11.00}{000000}{\mdseries}{un reporte de}
+\texto{253.35}{380.60}{11.00}{000000}{\mdseries}{cantidades de}
+\texto{253.35}{393.87}{11.00}{000000}{\mdseries}{productos.}
+\texto{334.15}{353.60}{11.00}{000000}{\mdseries}{ RF04. Registro}
+\texto{334.15}{367.10}{11.00}{000000}{\mdseries}{de datos para}
+\texto{334.15}{380.60}{11.00}{000000}{\mdseries}{verificar el}
+\texto{334.15}{393.87}{11.00}{000000}{\mdseries}{abastecimiento}
+\texto{334.15}{407.37}{11.00}{000000}{\mdseries}{.}
+\texto{414.42}{367.10}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{380.60}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{353.60}{11.00}{000000}{\mdseries}{María}
+\texto{466.70}{367.10}{11.00}{000000}{\mdseries}{Parreño}
+\texto{78.03}{421.87}{11.00}{000000}{\bfseries}{ P05.}
+\texto{78.03}{435.12}{11.00}{000000}{\bfseries}{Confusiones al}
+\texto{78.03}{448.62}{11.00}{000000}{\bfseries}{registrar las}
+\texto{78.03}{462.12}{11.00}{000000}{\bfseries}{ventas.}
+\texto{165.33}{421.87}{11.00}{000000}{\mdseries}{ N05. Reducir el}
+\texto{165.33}{435.12}{11.00}{000000}{\mdseries}{tiempo de}
+\texto{165.33}{448.62}{11.00}{000000}{\mdseries}{registro.}
+\texto{253.35}{421.87}{11.00}{000000}{\mdseries}{ E05. Dificultad}
+\texto{253.35}{435.12}{11.00}{000000}{\mdseries}{para registrar}
+\texto{253.35}{448.62}{11.00}{000000}{\mdseries}{ventas en días}
+\texto{253.35}{462.12}{11.00}{000000}{\mdseries}{concurridos.}
+\texto{334.15}{421.87}{11.00}{000000}{\mdseries}{ RF05. Acceso}
+\texto{334.15}{435.12}{11.00}{000000}{\mdseries}{para registrar}
+\texto{334.15}{448.62}{11.00}{000000}{\mdseries}{nuevos}
+\texto{334.15}{462.12}{11.00}{000000}{\mdseries}{productos.}
+\texto{414.42}{435.12}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{448.62}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{421.87}{11.00}{000000}{\mdseries}{María}
+\texto{466.70}{435.12}{11.00}{000000}{\mdseries}{Parreño}
+\texto{78.03}{476.65}{11.00}{000000}{\bfseries}{ P06. Falta de}
+\texto{78.03}{489.90}{11.00}{000000}{\bfseries}{control de}
+\texto{78.03}{503.40}{11.00}{000000}{\bfseries}{productos}
+\texto{78.03}{516.90}{11.00}{000000}{\bfseries}{pequeños.}
+\texto{165.33}{476.65}{11.00}{000000}{\mdseries}{ N06. Mejorar el}
+\texto{165.33}{489.90}{11.00}{000000}{\mdseries}{registro de}
+\texto{165.33}{503.40}{11.00}{000000}{\mdseries}{ventas.}
+\texto{253.35}{476.65}{11.00}{000000}{\mdseries}{ E06. Los}
+\texto{253.35}{489.90}{11.00}{000000}{\mdseries}{productos}
+\texto{253.35}{503.40}{11.00}{000000}{\mdseries}{pequeños se}
+\texto{253.35}{516.90}{11.00}{000000}{\mdseries}{venden}
+\texto{253.35}{530.15}{11.00}{000000}{\mdseries}{frecuentement}
+\texto{253.35}{543.65}{11.00}{000000}{\mdseries}{e y no se}
+\texto{253.35}{557.17}{11.00}{000000}{\mdseries}{registran.}
+\texto{334.15}{476.65}{11.00}{000000}{\mdseries}{ RF06. Registro}
+\texto{334.15}{489.90}{11.00}{000000}{\mdseries}{de productos}
+\texto{334.15}{503.40}{11.00}{000000}{\mdseries}{vendidos.}
+\texto{414.42}{489.90}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{503.40}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{476.65}{11.00}{000000}{\mdseries}{María}
+\texto{466.70}{489.90}{11.00}{000000}{\mdseries}{Parreño}
+\texto{78.03}{571.67}{11.00}{000000}{\bfseries}{ P07. Falta de}
+\texto{78.03}{584.93}{11.00}{000000}{\bfseries}{registro formal}
+\texto{78.03}{598.43}{11.00}{000000}{\bfseries}{de gastos.}
+\texto{165.33}{571.67}{11.00}{000000}{\mdseries}{ N07. Registrar}
+\texto{165.33}{584.93}{11.00}{000000}{\mdseries}{los gastos}
+\texto{165.33}{598.43}{11.00}{000000}{\mdseries}{diarios.}
+\texto{253.35}{571.67}{11.00}{000000}{\mdseries}{ E07. Los gastos}
+\texto{253.35}{584.93}{11.00}{000000}{\mdseries}{se anotan de}
+\texto{253.35}{598.43}{11.00}{000000}{\mdseries}{memoria al}
+\texto{253.35}{611.93}{11.00}{000000}{\mdseries}{finalizar el día.}
+\texto{334.15}{571.67}{11.00}{000000}{\mdseries}{ RF07. Módulo}
+\texto{334.15}{584.93}{11.00}{000000}{\mdseries}{de registro de}
+\texto{334.15}{598.43}{11.00}{000000}{\mdseries}{gastos.}
+\texto{414.42}{584.93}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{598.43}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{571.67}{11.00}{000000}{\mdseries}{María}
+\texto{466.70}{584.93}{11.00}{000000}{\mdseries}{Parreño}
+\texto{78.03}{626.17}{11.00}{000000}{\bfseries}{ P08. Falta de}
+\texto{78.03}{639.67}{11.00}{000000}{\bfseries}{información}
+\texto{78.03}{653.20}{11.00}{000000}{\bfseries}{histórica de}
+\texto{78.03}{666.70}{11.00}{000000}{\bfseries}{ventas.}
+\texto{165.33}{626.17}{11.00}{000000}{\mdseries}{ N08. Identificar}
+\texto{165.33}{639.67}{11.00}{000000}{\mdseries}{los productos}
+\texto{165.33}{653.20}{11.00}{000000}{\mdseries}{con mayor}
+\texto{165.33}{666.70}{11.00}{000000}{\mdseries}{rotación.}
+\texto{253.35}{626.17}{11.00}{000000}{\mdseries}{ E08. No existe}
+\texto{253.35}{639.67}{11.00}{000000}{\mdseries}{un historial de}
+\texto{253.35}{653.20}{11.00}{000000}{\mdseries}{productos más}
+\texto{253.35}{666.70}{11.00}{000000}{\mdseries}{vendidos.}
+\texto{334.15}{626.17}{11.00}{000000}{\mdseries}{ RF08.}
+\texto{334.15}{639.67}{11.00}{000000}{\mdseries}{Reportes de}
+\texto{334.15}{653.20}{11.00}{000000}{\mdseries}{ventas y}
+\texto{334.15}{666.70}{11.00}{000000}{\mdseries}{rotación.}
+\texto{414.42}{639.67}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{653.20}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{626.17}{11.00}{000000}{\mdseries}{Caterine}
+\texto{466.70}{639.67}{11.00}{000000}{\mdseries}{Parreño}
+\texto{78.03}{680.95}{11.00}{000000}{\bfseries}{P09.}
+\texto{78.03}{694.45}{11.00}{000000}{\bfseries}{Desactualización}
+\texto{78.03}{707.95}{11.00}{000000}{\bfseries}{del stock por}
+\texto{78.03}{721.20}{11.00}{000000}{\bfseries}{procesos}
+\texto{78.03}{734.72}{11.00}{000000}{\bfseries}{manuales.}
+\texto{165.33}{680.95}{11.00}{000000}{\mdseries}{N09. Actualizar}
+\texto{165.33}{694.45}{11.00}{000000}{\mdseries}{automáticament}
+\texto{165.33}{707.95}{11.00}{000000}{\mdseries}{e el stock.}
+\texto{253.35}{680.95}{11.00}{000000}{\mdseries}{E09. El stock no}
+\texto{253.35}{694.45}{11.00}{000000}{\mdseries}{se actualiza al}
+\texto{253.35}{707.95}{11.00}{000000}{\mdseries}{instante.}
+\texto{334.15}{680.95}{11.00}{000000}{\mdseries}{RF09.}
+\texto{334.15}{694.45}{11.00}{000000}{\mdseries}{Actualización}
+\texto{334.15}{707.95}{11.00}{000000}{\mdseries}{dinámica de}
+\texto{334.15}{721.20}{11.00}{000000}{\mdseries}{entradas y}
+\texto{334.15}{734.72}{11.00}{000000}{\mdseries}{salidas.}
+\texto{414.42}{680.95}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{694.45}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{680.95}{11.00}{000000}{\mdseries}{María}
+\texto{466.70}{694.45}{11.00}{000000}{\mdseries}{Parreño}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 10 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{10}
+\texto{78.03}{88.03}{11.00}{000000}{\bfseries}{P10. Pérdida de}
+\texto{78.03}{101.28}{11.00}{000000}{\bfseries}{ventas por}
+\texto{78.03}{114.78}{11.00}{000000}{\bfseries}{planificación}
+\texto{78.03}{128.30}{11.00}{000000}{\bfseries}{inadecuada de}
+\texto{78.03}{141.80}{11.00}{000000}{\bfseries}{pedidos.}
+\texto{165.33}{88.03}{11.00}{000000}{\mdseries}{N10. Mejorar el}
+\texto{165.33}{101.28}{11.00}{000000}{\mdseries}{control de}
+\texto{165.33}{114.78}{11.00}{000000}{\mdseries}{mercadería}
+\texto{165.33}{128.30}{11.00}{000000}{\mdseries}{recibida.}
+\texto{253.35}{88.03}{11.00}{000000}{\mdseries}{E10. Se recurre}
+\texto{253.35}{101.28}{11.00}{000000}{\mdseries}{a proveedores}
+\texto{253.35}{114.78}{11.00}{000000}{\mdseries}{alternativos}
+\texto{253.35}{128.30}{11.00}{000000}{\mdseries}{con precios}
+\texto{253.35}{141.80}{11.00}{000000}{\mdseries}{más elevados.}
+\texto{334.15}{88.03}{11.00}{000000}{\mdseries}{RF10. Registro}
+\texto{334.15}{101.28}{11.00}{000000}{\mdseries}{de entrada de}
+\texto{334.15}{114.78}{11.00}{000000}{\mdseries}{mercadería.}
+\texto{414.42}{88.03}{11.00}{000000}{\mdseries}{Funciona}
+\texto{414.42}{101.28}{11.00}{000000}{\mdseries}{l}
+\texto{466.70}{88.03}{11.00}{000000}{\mdseries}{Caterine}
+\texto{466.70}{101.28}{11.00}{000000}{\mdseries}{Parreño}
+\texto{72.03}{178.05}{15.00}{1F3864}{\bfseries}{11. Preguntas y ambigüedades pendientes}
+\texto{78.03}{202.30}{10.50}{FFFFFF}{\bfseries}{ID}
+\texto{111.80}{202.30}{10.50}{FFFFFF}{\bfseries}{Requisito}
+\texto{111.80}{215.08}{10.50}{FFFFFF}{\bfseries}{relacionado}
+\texto{174.83}{202.30}{10.50}{FFFFFF}{\bfseries}{Duda / ambigüedad}
+\texto{295.63}{202.30}{10.50}{FFFFFF}{\bfseries}{Pregunta para el stakeholder}
+\texto{434.42}{202.30}{10.50}{FFFFFF}{\bfseries}{Estado}
+\texto{78.03}{229.08}{10.50}{000000}{\bfseries}{Q-01}
+\texto{111.80}{229.33}{11.00}{000000}{\mdseries}{ RF-16}
+\texto{174.83}{229.33}{11.00}{000000}{\mdseries}{ Se necesitan notas de}
+\texto{174.83}{242.83}{11.00}{000000}{\mdseries}{crédito para registrar}
+\texto{174.83}{256.33}{11.00}{000000}{\mdseries}{devoluciones a}
+\texto{174.83}{269.58}{11.00}{000000}{\mdseries}{proveedores}
+\texto{295.63}{229.33}{11.00}{000000}{\mdseries}{ ¿Considera necesario poder}
+\texto{295.63}{242.83}{11.00}{000000}{\mdseries}{registrar devoluciones de}
+\texto{295.63}{256.33}{11.00}{000000}{\mdseries}{proveedores?}
+\texto{434.42}{229.08}{10.50}{000000}{\mdseries}{Pendiente de}
+\texto{434.42}{241.83}{10.50}{000000}{\mdseries}{aclaracion}
+\texto{78.03}{283.58}{10.50}{000000}{\bfseries}{Q-02}
+\texto{111.80}{284.08}{11.00}{000000}{\mdseries}{ RF-13}
+\texto{174.83}{284.08}{11.00}{000000}{\mdseries}{ Se necesitan notas de}
+\texto{174.83}{297.60}{11.00}{000000}{\mdseries}{crédito para registrar}
+\texto{174.83}{311.10}{11.00}{000000}{\mdseries}{devoluciones a clientes}
+\texto{174.83}{324.35}{11.00}{000000}{\mdseries}{solo con factura con}
+\texto{174.83}{337.85}{11.00}{000000}{\mdseries}{datos}
+\texto{295.63}{284.08}{11.00}{000000}{\mdseries}{¿Considera necesario el}
+\texto{295.63}{297.60}{11.00}{000000}{\mdseries}{ingreso de devoluciones que}
+\texto{295.63}{311.10}{11.00}{000000}{\mdseries}{realizan los clientes?}
+\texto{434.42}{283.58}{10.50}{000000}{\mdseries}{ Pendiente de}
+\texto{434.42}{296.58}{10.50}{000000}{\mdseries}{aclaración}
+\texto{78.03}{351.85}{10.50}{000000}{\bfseries}{Q-03}
+\texto{111.80}{352.35}{11.00}{000000}{\mdseries}{ RF-11}
+\texto{174.83}{352.35}{11.00}{000000}{\mdseries}{ Aclarar si es de forma}
+\texto{174.83}{365.60}{11.00}{000000}{\mdseries}{de factura o manual}
+\texto{295.63}{352.35}{11.00}{000000}{\mdseries}{ ¿Qué tan complicado es el}
+\texto{295.63}{365.60}{11.00}{000000}{\mdseries}{ingreso mediante factura,}
+\texto{295.63}{379.10}{11.00}{000000}{\mdseries}{cómo se realiza?}
+\texto{434.42}{351.85}{10.50}{000000}{\mdseries}{ Pendiente de}
+\texto{434.42}{364.60}{10.50}{000000}{\mdseries}{aclaracion}
+\texto{78.03}{393.12}{10.50}{000000}{\bfseries}{Q-04}
+\texto{111.80}{393.62}{11.00}{000000}{\mdseries}{ RF-19}
+\texto{174.83}{393.62}{11.00}{000000}{\mdseries}{ Aclarar exactamente}
+\texto{174.83}{406.87}{11.00}{000000}{\mdseries}{cuales gastos no}
+\texto{174.83}{420.37}{11.00}{000000}{\mdseries}{corresponden al}
+\texto{174.83}{433.87}{11.00}{000000}{\mdseries}{inventario, pero}
+\texto{174.83}{447.37}{11.00}{000000}{\mdseries}{pertenecen a la caja}
+\texto{174.83}{460.62}{11.00}{000000}{\mdseries}{diaria}
+\texto{295.63}{393.62}{11.00}{000000}{\mdseries}{ ¿A qué se refiere con gastos}
+\texto{295.63}{406.87}{11.00}{000000}{\mdseries}{que no ingresa al inventario,}
+\texto{295.63}{420.37}{11.00}{000000}{\mdseries}{pero si a la caja diaria?}
+\texto{434.42}{393.12}{10.50}{000000}{\mdseries}{Pendiente de}
+\texto{434.42}{405.87}{10.50}{000000}{\mdseries}{aclaración}
+\texto{78.03}{474.65}{10.50}{000000}{\bfseries}{Q-05}
+\texto{111.80}{475.15}{11.00}{000000}{\mdseries}{ RF-10}
+\texto{174.83}{475.15}{11.00}{000000}{\mdseries}{ En el tema de reportes}
+\texto{174.83}{488.65}{11.00}{000000}{\mdseries}{hay que aclarar}
+\texto{174.83}{501.90}{11.00}{000000}{\mdseries}{exactamente que}
+\texto{174.83}{515.40}{11.00}{000000}{\mdseries}{incluirá y como será el}
+\texto{174.83}{528.90}{11.00}{000000}{\mdseries}{formato para PDF y para}
+\texto{174.83}{542.40}{11.00}{000000}{\mdseries}{XLS}
+\texto{295.63}{475.15}{11.00}{000000}{\mdseries}{ ¿Para los reportes nos}
+\texto{295.63}{488.65}{11.00}{000000}{\mdseries}{podría aclarar que debería}
+\texto{295.63}{501.90}{11.00}{000000}{\mdseries}{incluir un reporte?, ¿Qué}
+\texto{295.63}{515.40}{11.00}{000000}{\mdseries}{considera importante saber}
+\texto{295.63}{528.90}{11.00}{000000}{\mdseries}{al final del día?}
+\texto{434.42}{474.65}{10.50}{000000}{\mdseries}{Pendiente de}
+\texto{434.42}{487.65}{10.50}{000000}{\mdseries}{aclaración}
+\texto{72.03}{578.68}{15.00}{1F3864}{\bfseries}{12. Estado de los requisitos}
+\texto{72.03}{602.42}{11.00}{000000}{\mdseries}{Todos los requisitos inician como "Pendiente de validación". Estados posibles en versiones}
+\texto{72.03}{616.93}{11.00}{000000}{\mdseries}{posteriores:}
+\texto{78.03}{635.67}{10.50}{FFFFFF}{\bfseries}{Estado}
+\texto{220.35}{635.67}{10.50}{FFFFFF}{\bfseries}{Significado}
+\texto{78.03}{651.70}{10.50}{000000}{\bfseries}{Pendiente de validación}
+\texto{220.35}{651.70}{10.50}{000000}{\mdseries}{Aún no revisado por el stakeholder}
+\texto{78.03}{667.70}{10.50}{000000}{\bfseries}{Validado}
+\texto{220.35}{667.70}{10.50}{000000}{\mdseries}{Aprobado por el stakeholder}
+\texto{78.03}{683.70}{10.50}{000000}{\bfseries}{Requiere modificación}
+\texto{220.35}{683.70}{10.50}{000000}{\mdseries}{El stakeholder solicitó cambios}
+\texto{78.03}{699.70}{10.50}{000000}{\bfseries}{Rechazado}
+\texto{220.35}{699.70}{10.50}{000000}{\mdseries}{El stakeholder descartó el requisito}
+\texto{78.03}{715.70}{10.50}{000000}{\bfseries}{Pendiente de aclaración}
+\texto{220.35}{715.70}{10.50}{000000}{\mdseries}{Existe una duda que debe resolverse}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 11 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{11}
+\texto{78.03}{87.53}{10.50}{FFFFFF}{\bfseries}{ID}
+\texto{143.30}{87.53}{10.50}{FFFFFF}{\bfseries}{Requisito}
+\texto{403.17}{87.53}{10.50}{FFFFFF}{\bfseries}{Estado}
+\texto{78.03}{103.53}{10.50}{000000}{\bfseries}{RF-01}
+\texto{143.30}{104.03}{11.00}{000000}{\mdseries}{ El sistema deberá permitir consultar los productos del}
+\texto{143.30}{117.28}{11.00}{000000}{\mdseries}{inventario}
+\texto{403.17}{103.53}{10.50}{000000}{\mdseries}{Validado}
+\texto{78.03}{131.30}{10.50}{000000}{\bfseries}{RF-02}
+\texto{143.30}{131.80}{11.00}{000000}{\mdseries}{ El sistema deberá permitir al administrador registrar}
+\texto{143.30}{145.30}{11.00}{000000}{\mdseries}{un producto nuevo en el inventario}
+\texto{403.17}{131.30}{10.50}{000000}{\mdseries}{Validado}
+\texto{78.03}{159.30}{10.50}{000000}{\bfseries}{RF-03}
+\texto{143.30}{159.80}{11.00}{000000}{\mdseries}{El sistema deberá permitir al administrador modificar}
+\texto{143.30}{173.05}{11.00}{000000}{\mdseries}{los datos de un producto}
+\texto{403.17}{159.30}{10.50}{000000}{\mdseries}{Validado}
+\texto{78.03}{187.55}{11.00}{000000}{\bfseries}{ RF-04}
+\texto{143.30}{187.55}{11.00}{000000}{\mdseries}{ El sistema deberá permitir al usuario desactivar un}
+\texto{143.30}{201.05}{11.00}{000000}{\mdseries}{producto cuando este cuente con historial}
+\texto{403.17}{187.55}{11.00}{000000}{\mdseries}{ Validado}
+\texto{78.03}{215.33}{11.00}{000000}{\bfseries}{ RF-05}
+\texto{143.30}{215.33}{11.00}{000000}{\mdseries}{ El sistema deberá permitir al usuario Administrador}
+\texto{143.30}{228.83}{11.00}{000000}{\mdseries}{eliminar permanentemente un producto}
+\texto{403.17}{215.33}{11.00}{000000}{\mdseries}{Rechazado}
+\texto{78.03}{243.33}{11.00}{000000}{\bfseries}{RF-06}
+\texto{143.30}{243.33}{11.00}{000000}{\mdseries}{El sistema deberá permitir al administrador crear}
+\texto{143.30}{256.83}{11.00}{000000}{\mdseries}{categorías}
+\texto{403.17}{243.33}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{271.07}{11.00}{000000}{\bfseries}{RF-07}
+\texto{143.30}{271.07}{11.00}{000000}{\mdseries}{El sistema deberá permitir al administrador el precio de}
+\texto{143.30}{284.57}{11.00}{000000}{\mdseries}{venta de forma individual}
+\texto{403.17}{271.07}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{299.10}{11.00}{000000}{\bfseries}{RF-08}
+\texto{143.30}{299.10}{11.00}{000000}{\mdseries}{El sistema deberá permitir registrar bajas de inventario}
+\texto{143.30}{312.35}{11.00}{000000}{\mdseries}{por perdida, rotura o deterioro}
+\texto{403.17}{299.10}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{326.85}{11.00}{000000}{\bfseries}{RF-09}
+\texto{143.30}{326.85}{11.00}{000000}{\mdseries}{El sistema deberá permitir registrar una venta}
+\texto{403.17}{326.85}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{342.85}{11.00}{000000}{\bfseries}{RF-10}
+\texto{143.30}{342.85}{11.00}{000000}{\mdseries}{El sistema deberá mostrar al usuario las ventas por}
+\texto{143.30}{356.35}{11.00}{000000}{\mdseries}{método de pago}
+\texto{403.17}{342.85}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{370.85}{11.00}{000000}{\bfseries}{RF-11}
+\texto{143.30}{370.85}{11.00}{000000}{\mdseries}{El sistema deberá permitir registrar gastos que no}
+\texto{143.30}{384.12}{11.00}{000000}{\mdseries}{corresponden a pedidos a proveedores}
+\texto{403.17}{370.85}{11.00}{000000}{\mdseries}{Requiere modificación}
+\texto{78.03}{398.62}{11.00}{000000}{\bfseries}{RF-12}
+\texto{143.30}{398.62}{11.00}{000000}{\mdseries}{EL sistema deberá permitir realizar al cierre de cajas y}
+\texto{143.30}{412.12}{11.00}{000000}{\mdseries}{generar su reporte}
+\texto{403.17}{398.62}{11.00}{000000}{\mdseries}{Validado}
+\texto{78.03}{426.37}{11.00}{000000}{\bfseries}{RF-13}
+\texto{143.30}{426.37}{11.00}{000000}{\mdseries}{El sistema deberá requerir credenciales para iniciar}
+\texto{143.30}{439.87}{11.00}{000000}{\mdseries}{sesión}
+\texto{403.17}{426.37}{11.00}{000000}{\mdseries}{Validado}
+\texto{72.03}{492.15}{15.00}{1F3864}{\bfseries}{13. Observaciones del equipo}
+\texto{72.03}{516.15}{11.00}{000000}{\mdseries}{En esta versión se han identificado los siguientes aspectos que requieren aclaración durante la}
+\texto{72.03}{530.40}{11.00}{000000}{\mdseries}{próxima sesión con el stakeholder:}
+\texto{90.05}{550.90}{11.00}{000000}{\mdseries}{1.}
+\texto{108.05}{550.90}{11.00}{000000}{\mdseries}{ Aclarar con los stakeholders la normativa, los requisitos y el funcionamiento de integración}
+\texto{108.05}{565.17}{11.00}{000000}{\mdseries}{con el SRI para el diseño y correcto funcionamiento del módulo de facturación.}
+\texto{90.05}{579.67}{11.00}{000000}{\mdseries}{2.}
+\texto{108.05}{579.67}{11.00}{000000}{\mdseries}{Se debe detallar con precisión cuáles son los gastos operativos que no corresponden al}
+\texto{108.05}{593.93}{11.00}{000000}{\mdseries}{inventario pero que sí afectan directamente a la caja diaria (como la compra de vasos,}
+\texto{108.05}{608.42}{11.00}{000000}{\mdseries}{fundas o artículos de limpieza).}
+\texto{90.05}{622.67}{11.00}{000000}{\mdseries}{3.}
+\texto{108.05}{622.67}{11.00}{000000}{\mdseries}{Aclarar exactamente qué incluirá el reporte y cómo será el formato de diseño y}
+\texto{108.05}{637.18}{11.00}{000000}{\mdseries}{estructuración para las descargas en PDF y XLS (Excel).}
+\texto{72.03}{719.20}{15.00}{1F3864}{\bfseries}{14. Resumen de requisitos}
+\texto{78.03}{740.48}{10.50}{FFFFFF}{\bfseries}{Tipo}
+\texto{189.83}{740.48}{10.50}{FFFFFF}{\bfseries}{Cantidad}
+\texto{257.35}{740.48}{10.50}{FFFFFF}{\bfseries}{Estado}
+\end{tikzpicture}\null
+\newpage
+% ===== Página 12 =====
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\fondo{12}
+\texto{78.03}{87.53}{10.50}{000000}{\bfseries}{Requisitos de negocio}
+\texto{189.83}{88.03}{11.00}{000000}{\mdseries}{ 5}
+\texto{257.35}{87.53}{10.50}{000000}{\mdseries}{Validado}
+\texto{78.03}{103.53}{10.50}{000000}{\bfseries}{Funcionales}
+\texto{189.83}{104.03}{11.00}{000000}{\mdseries}{ 12}
+\texto{257.35}{103.53}{10.50}{000000}{\mdseries}{Validado / Con observaciones (Diversos estados: Validados,}
+\texto{257.35}{116.28}{10.50}{000000}{\mdseries}{Requieren modificación, etc.)}
+\texto{78.03}{130.30}{10.50}{000000}{\bfseries}{No funcionales}
+\texto{189.83}{130.55}{11.00}{000000}{\mdseries}{ 15}
+\texto{257.35}{130.30}{10.50}{000000}{\mdseries}{ Validado / Pendiente}
+\texto{78.03}{146.30}{10.50}{000000}{\bfseries}{Reglas de negocio}
+\texto{189.83}{146.55}{11.00}{000000}{\mdseries}{ 7}
+\texto{257.35}{146.30}{10.50}{000000}{\mdseries}{Validado}
+\texto{72.03}{190.55}{15.00}{002060}{\bfseries}{15. Declaración de Uso de Inteligencia Artificial}
+\texto{72.03}{216.08}{11.00}{000000}{\mdseries}{Para la elaboración de este documento se utilizó la herramienta de Inteligencia Artificial Gemini}
+\texto{72.03}{230.33}{11.00}{000000}{\mdseries}{exclusivamente como apoyo para la redacción de los requerimientos del sistema. Todo el contenido}
+\texto{72.03}{244.83}{11.00}{000000}{\mdseries}{fue revisado, analizado y validado por el equipo de trabajo antes de su entrega.}
+\end{tikzpicture}\null
+
+\end{document}
