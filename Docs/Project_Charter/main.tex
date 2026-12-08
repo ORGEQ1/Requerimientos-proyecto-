@@ -1,0 +1,124 @@
+\documentclass[12pt,letterpaper]{article}
+
+% Compilar con pdfLaTeX (Overleaf también funciona).
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+\definecolor{azul}{HTML}{17365D}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=azul,
+  urlcolor=azul,
+  pdftitle={Project Charter - Inventario E35},
+  pdfauthor={Equipo del proyecto Inventario E35}
+}
+\setlist[enumerate]{leftmargin=*, itemsep=0.35em}
+\setlist[itemize]{leftmargin=*, itemsep=0.25em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textit{Inventario E35}}
+\rhead{\textit{Project Charter}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\seccion}[1]{%
+  \vspace{0.7em}
+  {\large\bfseries\color{azul} #1}\par
+  \vspace{0.2em}\hrule\vspace{0.5em}
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\Large\bfseries Ingeniería de Requerimientos\par}
+  \vspace{0.4cm}
+  {\large Tercero - Sistemas de Información\par}
+  \vspace{2.2cm}
+  {\Huge\bfseries\color{azul} PROJECT CHARTER\par}
+  \vspace{0.5cm}
+  {\LARGE Inventario E35\par}
+  \vspace{2cm}
+
+  \begin{tabular}{rl}
+    \textbf{Fecha:} & 30/09/2026 \\
+    \textbf{Versión:} & 0.01 \\
+  \end{tabular}
+
+  \vfill
+  {\large Equipo del proyecto\par}
+  \vspace{0.5cm}
+  \begin{tabular}{ll}
+    Gabriel Guambo & Scrum Master \\
+    Naomi Vallejo & Tester / Product Owner \\
+    Katherine Santamaría & Backend \\
+    Paula Camacho & Frontend \\
+    Misael Quishpe & Full Stack \\
+    Doménica Viscarra & Diseñadora UX/UI \\
+    Alex Mora & Stakeholder \\
+  \end{tabular}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\seccion{Contexto}
+\begin{enumerate}
+  \item \textbf{Situación actual:} En la licorería E35 se lleva a cabo un inventario manual que resulta cansado y confuso. En ocasiones se omite pedir productos necesarios para mantener el stock.
+  \item \textbf{Problema:} El inventario actual presenta limitaciones operativas. La persona encargada experimenta complicaciones frecuentes al ordenar y reponer productos, lo que genera desabastecimiento.
+  \item \textbf{Necesidad:} Desarrollar un sistema de inventario digital basado en una página web para automatizar los procesos de la licorería. El sistema permitirá registrar de manera sencilla la entrada y salida de productos y ayudará a evitar desabastecimientos.
+\end{enumerate}
+
+\seccion{Dirección}
+\begin{enumerate}
+  \item \textbf{Propósito:} Implementar un sistema de gestión de inventario que optimice el rendimiento del negocio.
+  \item \textbf{Objetivos}
+    \begin{enumerate}[label*=\arabic*.]
+      \item \textbf{Objetivo general}
+        \begin{itemize}
+          \item Desarrollar una plataforma que permita controlar el inventario de la licorería E35.
+        \end{itemize}
+      \item \textbf{Objetivos específicos}
+        \begin{itemize}
+          \item Facilitar el acceso a la información de los productos en stock y generar alertas para los productos próximos a agotarse.
+          \item Notificar a los dueños sobre la falta de stock para evitar pérdidas en las ventas semanales.
+          \item Crear un inventario digital en el que se registre la entrada y salida de productos.
+        \end{itemize}
+    \end{enumerate}
+  \item \textbf{Solución propuesta:} Desarrollar una página web que reemplace el registro manual de inventario, mejore la organización de los productos y optimice el tiempo de las personas involucradas.
+\end{enumerate}
+
+\seccion{Contexto organizacional}
+\begin{enumerate}
+  \item \textbf{Stakeholders}
+    \begin{itemize}
+      \item Alex Mora
+      \item Naomi Vallejo
+    \end{itemize}
+  \item \textbf{Usuarios}
+    \begin{itemize}
+      \item Dueña de la licorería: Caterine Parreño
+      \item Persona de atención al cliente: María Parreño
+      \item Proveedores
+    \end{itemize}
+  \item \textbf{Beneficios}
+    \begin{itemize}
+      \item Mayor control del inventario.
+      \item Reducción de pérdidas en las ventas semanales por falta de productos.
+      \item Alertas por falta de stock.
+      \item Optimización del tiempo.
+    \end{itemize}
+\end{enumerate}
+
+\end{document}
