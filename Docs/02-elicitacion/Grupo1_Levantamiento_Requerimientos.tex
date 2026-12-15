@@ -1,0 +1,70 @@
+% Documento editable convertido del PDF original, sin revisión editorial del contenido.
+% Compilar con pdfLaTeX. No requiere imágenes ni otros archivos.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern,array,longtable,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Digitalización del Proceso de Levantamiento de Requerimiento}
+\end{center}
+
+\section*{1. Descripción de la Actividad}
+En base a la actividad práctica realizada el miércoles, cada grupo deberá digitalizar y documentar el proceso de levantamiento de información efectuado durante la sesión de trabajo.
+
+El documento debe evidenciar claramente los problemas identificados, las necesidades detectadas y los requerimientos obtenidos durante el proceso de análisis. Se recomienda organizar la información de forma estructurada utilizando tablas.
+
+\section*{2. Descripción del caso de estudio o contexto analizado}
+La licorera E35 presenta deficiencias críticas en la gestión de sus inventarios debido al uso de un control puramente manual, el cual pierde trazabilidad durante las horas de alta afluencia de clientes al priorizarse la atención al público sobre el registro de mercancía; esta falta de visibilidad en tiempo real y la consecuente restricción de tiempo para planificar las compras generan retrasos en los pedidos a proveedores, provocando recurrentes quiebres de stock, pérdida de oportunidades de venta y un impacto negativo en la satisfacción y fidelización de sus clientes
+
+\section*{3. Tabla de Evidencias y Problemas identificados}
+\begin{longtable}{|P{\dimexpr 0.16\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|P{\dimexpr 0.32\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|P{\dimexpr 0.20\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|P{\dimexpr 0.32\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|}
+\hline
+\textbf{Código de Evidencia} & \textbf{Evidencias} & \textbf{Código de Problema} & \textbf{Problemas} \\ \hline
+\endhead
+E01 & No se puede llevar un control diario de la mercadería. & P01 & Dificultad en el control del inventario. \\ \hline
+E02 & No tenemos un inventario en el cual podamos revisar productos faltantes. & P02 & Falta de control periódico de los productos disponible o no disponibles. \\ \hline
+E03 & Descoordinación al momento de realizar los pedidos. & P03 & Disminución de ventas debido a la mala gestión realizar al pedido. \\ \hline
+E04 & No tengo un reporte en el cual yo disponga de cantidad de producto. & P04 & El personal desconoce la cantidad del producto. \\ \hline
+E05 & Loss días con más afluencias son los fines de semana, y se complica anotar la gestión de las ventas. & P05 & Complicaciones y confusiones en el momento de registrar las ventas. \\ \hline
+E06 & Hay productos más pequeños que se vendan muchas veces al día y no hay tiempo para anotar & P06 & Falta de control en el inventario de los productos pequeños. \\ \hline
+E07 & No tenemos donde registrar nuestros gastos y hay que acordarse al final del dia & P07 & Los gastos no se registran de manera formal lo que altera el control de caja \\ \hline
+E08 & No hay historial de qué producto rota o se vende más y a veces se prioriza comprar una bebida energética cuando se necesita más agua & P08 & Falta de información histórica para decidir que comprar y en qué cantidad \\ \hline
+E09 & Proceso manual impide que el stock se actualice al instante & P09 & Desfase operativo por la ausencia de actualización automática en el flujo del stock \\ \hline
+E10 & Cuando no realizan un pedido a tiempo, se recurre a un proveedor alterno que ofrece precios más elevados. & P10 & Posibles pérdidas de ventas por una planificación inadecuada de abastecimiento. \\ \hline
+\end{longtable}
+
+\section*{4. Tabla de Necesidades detectadas y Pre-requerimientos}
+\begin{longtable}{|P{\dimexpr 0.16\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|P{\dimexpr 0.32\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|P{\dimexpr 0.20\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|P{\dimexpr 0.32\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|}
+\hline
+\textbf{Código de Necesidad} & \textbf{Necesidades} & \textbf{Código de Pre-requerimiento} & \textbf{Pre-requerimientos} \\ \hline
+\endhead
+N01 & Un inventario actualizado de los productos. & RF01 & Un sistema que cuente con un inventario digitalizado de los productos para una mejor gestión. \\ \hline
+N02 & Identificar los productos faltantes. & RF02 & El sistema notifica cuando el stock es mínimo de un producto para anticipar la escasez de un producto. \\ \hline
+N03 & Mejor gestión y control de la mercadería. & RF03 & El sistema debe organizar los productos por categoría para un mejor control de inventario. \\ \hline
+N04 & Revisión constante de productos disponibles. & RF04 & El personal se encarga de guardar los datos para verificar el abastecimiento diario. \\ \hline
+N05 & Reducir el tiempo de registro de ventas. & RF05 & El sistema contará con un acceso para el registro de nuevos productos. \\ \hline
+N06 & Mejorar la gestión de venta y registro de productos pequeños. & RF06 & El personal debe registrar los productos vendidos, todos con igual importancia. \\ \hline
+N07 & Registrar los gastos del día sin depender de la memoria. & RF07 & El sistema contará con un módulo de gastos que descuente automáticamente de la caja del día. \\ \hline
+N08 & Saber que producto rota más. & RF08 & El sistema generara reportes de rotación y ventas por producto, categoría y periodo \\ \hline
+N09 & Disponer de una actualización automática del stock. & RF09 & El sistema debe actualizar de manera dinámica la entrada y salida del stock. \\ \hline
+N10 & Mejorar el control de la mercadería que los proveedores entregan. & RF10 & El sistema deberá permitir la entrada de mercadería y la actualizando las cantidades disponibles. \\ \hline
+\end{longtable}
+
+\section*{5. Conclusiones del proceso de levantamiento}
+\begin{itemize}[leftmargin=*]
+\item La falta de un registro digital y periódico dificulta llevar un control diario de la mercadería, lo que genera problemas para identificar productos faltantes y desconcierto sobre la cantidad exacta de stock disponible.
+\item La descoordinación al realizar los pedidos y la complejidad para registrar las ventas en días de alta afluencia (fines de semana) o con productos pequeños de alta rotación provocan una disminución directa en las ventas.
+\item Para solventar la falta de control y las confusiones del personal, es indispensable implementar un sistema digitalizado que incluya alertas de stock mínimo, organización por categorías y accesos eficientes para el registro y gestión de productos.
+\end{itemize}
+\end{document}

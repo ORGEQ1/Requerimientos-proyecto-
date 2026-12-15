@@ -1,0 +1,437 @@
+% Inventario E35 2.0: conversión del contenido original a documento editable.
+% Compilar con pdfLaTeX desde esta carpeta. Conservar la carpeta imagenes junto al archivo.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern,array,longtable,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{graphicx}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\section{Inventario E35 --- Presentación
+2.0}\label{inventario-e35--presentaciuxf3n-20}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Grupo:} 1
+\item
+  \textbf{Fecha:} 25/11/2026
+\item
+  \textbf{Profesor:} Alex Mora
+\item
+  \textbf{Asignatura:} Ingeniería de Requerimientos
+\end{itemize}
+
+\subsection{Índice de la presentación
+original}\label{uxedndice-de-la-presentaciuxf3n-original}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Elicitación Versión 0.1.
+\item
+  Requisitos Versión 0.1.
+\item
+  Casos de uso Versión 0.2.
+\item
+  Modelado de procesos Versión 0.2.
+\end{enumerate}
+
+\subsection{La empresa}\label{la-empresa}
+
+La licorería E35 funciona desde 2024 y comercializa más de 200 productos
+con su inventario que se registra manualmente, lo que ocasiona omisiones
+de ventas, pedidos duplicados, desabastecimiento y diferencias en caja.
+
+El proyecto busca comprender el proceso actual y necesidades para
+desarrollar una plataforma, realizar registros, consultar existencias y
+generar alertas de productos próximos al agotarse.
+
+\begin{center}
+\includegraphics[width=0.4\linewidth]{imagenes/licoreria.png}
+\end{center}
+
+\subsection{Objetivo y participantes}\label{objetivo-y-participantes}
+
+\begin{itemize}
+\tightlist
+\item
+  Comprender los procesos, necesidades, reglas y restricciones del
+  negocio.
+\item
+  Administradora: Caterine Parreño; Atención al cliente: María Parreño;
+  y Stakeholder: Alex Mora.
+\item
+  El equipo distribuye funciones de coordinación, desarrollo, diseño y
+  pruebas.
+\end{itemize}
+
+\subsection{Técnicas utilizadas}\label{tuxe9cnicas-utilizadas}
+
+\begin{itemize}
+\tightlist
+\item
+  Entrevistas semiestructuradas.
+\item
+  Observación de registros.
+\item
+  Análisis documental parcial.
+\end{itemize}
+
+La entrevista se planificó en modalidad virtual, de 30 minutos para
+conocer problemas de inventario, ventas y abastecimiento.
+
+\subsection{Necesidades detectadas}\label{necesidades-detectadas}
+
+Mantener las existencias actualizadas, agilizar el registro de ventas y
+evitar el doble trabajo. También se necesita definir mínimos de stock,
+recibir alertas de reposición y mejorar el registro de gastos y el
+cuadre diario de caja.
+
+\subsection{Alcance y restricciones}\label{alcance-y-restricciones}
+
+El proyecto se centra en el control del inventario. Se deben considerar
+el presupuesto, los equipos disponibles y la experiencia tecnológica del
+personal.
+
+\subsection{Hallazgos y seguimiento}\label{hallazgos-y-seguimiento}
+
+La entrevista permitió conocer el funcionamiento de la licorería E35 y
+las necesidades de su personal. La información recopilada orientará la
+definición de los requerimientos de una plataforma para mejorar el
+control del inventario.
+
+\begin{longtable}{|P{\dimexpr 0.19\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.4\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.41\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|}
+\hline
+Aspecto & Hallazgo de la entrevista & Seguimiento propuesto \\ \hline
+\endhead
+\hline
+\endlastfoot
+Control del inventario & Las existencias se registran manualmente y los
+conteos se realizan cada 4 o 7 días. & Registrar en el sistema los
+productos que entran, salen y quedan disponibles. \\ \hline
+Reposición de productos & Los faltantes se comunican mediante mensajes o
+llamadas. & Definir cuándo avisar que quedan pocos productos y es
+necesario comprar más. \\ \hline
+Registro de ventas & En horas de alta demanda resulta difícil anotar
+todas las ventas. & Consultar cuánto tiempo debería tomar registrar una
+venta, incluyendo productos pequeños \\ \hline
+Abastecimiento & La propietaria realiza los pedidos y recurre a
+proveedores secundarios ante faltantes urgentes. & Registrar qué se
+compra, a qué proveedor y cuánto cuesta. \\ \hline
+Recepción de mercadería & Se revisan los productos contra la factura y
+se solicitan cambios por botellas rotas. & Definir cómo registrar
+productos dañados y cambios con el proveedor \\ \hline
+Caja y gastos & Se necesita un cuadre diario confiable y un registro de
+gastos. & Decidir qué información de caja y gastos se incluirá en el
+sistema. \\ \hline
+Tecnología y reportes & Está pendiente precisar los equipos disponibles
+y los reportes necesarios. & Revisar los equipos disponibles y preguntar
+qué reportes necesita la administradora. \\ \hline
+\end{longtable}
+
+\subsection{Requisitos funcionales}\label{requisitos-funcionales}
+
+\begin{longtable}{|P{\dimexpr 0.13\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.72\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.15\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|}
+\hline
+ID & Requisito & Estado \\ \hline
+\endhead
+\hline
+\endlastfoot
+RF-01 & El sistema deberá permitir al usuario consultar los productos
+del inventario. & Validado \\ \hline
+RF-02 & El sistema deberá permitir al administrador registrar un
+producto nuevo en el inventario (Código, Descripción, Precio, Margen
+ganancia, Categoría, IVA, Stock mínimo). & Validado \\ \hline
+RF-03 & El sistema deberá permitir al administrador modificar los datos
+de un producto. & Validado \\ \hline
+RF-04 & El sistema deberá permitir al administrador crear categorías y
+asignar opcionalmente una categoría a cada producto. & Validado \\ \hline
+RF-05 & El sistema deberá permitir al administrador configurar el umbral
+de stock mínimo de cada producto de forma individual y recibir una
+alerta al llegar al mínimo. & Validado \\ \hline
+RF-06 & El sistema deberá mostrar el reporte de movimientos del
+inventario en documento XLS y PDF. & Validado \\ \hline
+RF-07 & El sistema deberá permitir registrar el ingreso de la mercadería
+entregada por los proveedores. & Validado \\ \hline
+RF-08 & El sistema deberá permitir registrar una venta y anularla. &
+Validado \\ \hline
+RF-09 & El sistema deberá mostrar al usuario las ventas por método de
+pago. & Validado \\ \hline
+RF-10 & El sistema deberá permitir registrar gastos que no correspondan
+a pedidos a proveedores. & Validado \\ \hline
+RF-11 & El sistema deberá permitir realizar el cierre de caja y generar
+su reporte cuando sea necesario. & Validado \\ \hline
+RF-12 & El sistema deberá requerir al usuario el ingreso de sus
+credenciales (nombre de usuario y contraseña) para iniciar sesión. &
+Validado \\ \hline
+\end{longtable}
+
+\subsection{Requisitos no funcionales}\label{requisitos-no-funcionales}
+
+\begin{longtable}{|P{\dimexpr 0.13\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.72\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.15\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|}
+\hline
+ID & Requisito & Estado \\ \hline
+\endhead
+\hline
+\endlastfoot
+RNF-01 & El sistema deberá estar disponible las 24 horas del día. Se
+excluyen los mantenimientos programados y avisados al administrador y
+las fallas de internet. & Validado \\ \hline
+RNF-02 & El sistema deberá resaltar visualmente en la pantalla de
+inventario aquellos productos cuyo stock actual sea igual o menor al
+umbral mínimo establecido. & Validado \\ \hline
+RNF-03 & El sistema deberá encontrar productos por nombre, código o
+categoría sin distinguir mayúsculas, minúsculas ni tildes, y admitir
+coincidencia parcial. & Validado \\ \hline
+RNF-04 & El sistema deberá mostrar una notificación visual de
+confirmación al usuario tras el registro exitoso de cualquier
+transacción o cambio en el sistema. & Validado \\ \hline
+RNF-05 & El sistema requerirá una conexión a internet estable y fija de
+manera permanente para operar en línea, debido al alto porcentaje de
+clientes que pagan mediante transferencias. & Validado \\ \hline
+RNF-06 & El sistema deberá presentar todos los montos de dinero con el
+símbolo \$ y exactamente dos decimales. & Pendiente \\ \hline
+RNF-07 & El sistema deberá permitir descargar los reportes de
+movimientos de inventario en formato PDF y XLS. & Validado \\ \hline
+RNF-08 & El sistema deberá presentar una pantalla de inicio con un
+resumen visual que incluya gráficas, avisos y accesos directos antes de
+mostrar el resto de la información del inventario. & Validado \\ \hline
+RNF-09 & El sistema deberá procesar las transacciones de venta y las
+consultas de inventario en menos de 4 segundos. & Pendiente \\ \hline
+RNF-10 & El sistema deberá asignar la fecha y hora de registro de cada
+transacción desde el reloj del servidor, sin que el usuario pueda
+modificarla. & Pendiente \\ \hline
+RNF-11 & El sistema deberá poder usarse desde los navegadores (Chrome,
+Edge, Mozilla), en sus dos últimas versiones estables, en computadores
+de escritorio, portátiles y teléfonos. & Validado \\ \hline
+RNF-12 & El sistema deberá bloquear valores negativos, letras y
+decimales inválidos en cantidades de inventario y valores monetarios, y
+mostrar una ventana emergente de advertencia. & Pendiente \\ \hline
+RNF-13 & El sistema deberá almacenar las contraseñas cifradas. &
+Pendiente \\ \hline
+RNF-14 & El sistema deberá exigir un inicio de sesión individualizado
+mediante credenciales únicas (nombre de usuario y contraseña) para cada
+una de las 4 cuentas del sistema (1 cuenta de administrador y 3 cuentas
+de vendedores). & Validado \\ \hline
+RNF-15 & El sistema deberá evitar un stock negativo o inconsistente
+cuando dos usuarios operen sobre el mismo producto al mismo tiempo. &
+Pendiente \\ \hline
+\end{longtable}
+
+\subsection{Requisitos de negocio}\label{requisitos-de-negocio}
+
+Representan las necesidades principales que debe satisfacer el sistema
+para beneficiar al negocio.
+
+\begin{longtable}{|P{\dimexpr 0.13\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.72\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.15\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|}
+\hline
+ID & Requisito & Estado \\ \hline
+\endhead
+\hline
+\endlastfoot
+RB-01 & Control del stock en tiempo real mediante un registro digital y
+alertas de stock mínimo. & Validado \\ \hline
+RB-02 & Registrar las ventas con múltiples formas de pago y realizar el
+cierre de caja diario. & Validado \\ \hline
+RB-03 & Operar el sistema de manera ininterrumpida desde teléfonos
+móviles y laptops. & Validado \\ \hline
+RB-04 & Separación de gastos operativos de caja con el control del
+inventario. & Validado \\ \hline
+RB-05 & Respaldar la base de datos diariamente. & Validado \\ \hline
+\end{longtable}
+
+\subsection{Reglas de negocio}\label{reglas-de-negocio}
+
+Son las condiciones y restricciones que el sistema debe respetar según
+el funcionamiento de la licorería.
+
+\begin{longtable}{|P{\dimexpr 0.13\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.72\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.15\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|}
+\hline
+ID & Requisito & Estado \\ \hline
+\endhead
+\hline
+\endlastfoot
+RN-01 & Prohibir la eliminación definitiva de los productos, solo se
+permite su desactivación. & Validado \\ \hline
+RN-02 & Exigir nota de crédito obligatoria para habilitar la devolución
+del producto. & Validado \\ \hline
+RN-03 & Prohibir la anulación de facturas a consumidor final. &
+Validado \\ \hline
+RN-04 & Registrar insumos del local sin afectar el inventario. &
+Validado \\ \hline
+RN-05 & Limitar al rol de vendedor a la facturación y la consulta. &
+Validado \\ \hline
+RN-06 & La asignación de la categoría es opcional al registrar un
+producto. & Validado \\ \hline
+RN-07 & Exigir una justificación para el registro de bajas por rotura o
+deterioro. & Validado \\ \hline
+\end{longtable}
+
+\subsection{Roles y permisos del
+sistema}\label{roles-y-permisos-del-sistema}
+
+El sistema contará con cuatro cuentas: una de administrador y tres de
+vendedores.
+
+\begin{longtable}{|P{\dimexpr 0.2\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.13\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|P{\dimexpr 0.67\linewidth-2\tabcolsep-1.3333333333333333\arrayrulewidth\relax}|}
+\hline
+Rol & Cuentas & Permisos \\ \hline
+\endhead
+\hline
+\endlastfoot
+Administrador & 1 & Gestionar productos; crear categorías; configurar
+stock mínimo; gestionar ingresos de mercadería; registrar ventas y
+gastos; realizar cierres de caja; generar reportes. \\ \hline
+Vendedores & 3 & Iniciar sesión; consultar productos; verificar
+disponibilidad; realizar facturación; acceder a las funciones
+autorizadas. \\ \hline
+\end{longtable}
+
+\begin{center}
+\includegraphics[width=1.0\linewidth]{imagenes/roles_permisos.png}
+\end{center}
+
+\subsection{Principales módulos del
+sistema}\label{principales-muxf3dulos-del-sistema}
+
+Se presenta la estructura de los cinco módulos principales del sistema
+web Inventario E35.
+
+\begin{longtable}{|P{\dimexpr 0.22\linewidth-2\tabcolsep-1.5\arrayrulewidth\relax}|P{\dimexpr 0.78\linewidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\hline
+Módulo & Funciones principales \\ \hline
+\endhead
+\hline
+\endlastfoot
+Inicio & Panel de información, gráficas, alertas y accesos directos. \\ \hline
+Administración & Gestión de cuentas, autenticación y permisos. \\ \hline
+Inventario & Productos, categorías, entradas, bajas, stock mínimo y
+reportes de movimientos. \\ \hline
+Ventas & Registro de ventas, facturación, métodos de pago y anulaciones
+permitidas. \\ \hline
+Caja & Registro de gastos, cierre de caja y reportes. \\ \hline
+\end{longtable}
+
+\begin{center}
+\includegraphics[width=1.0\linewidth]{imagenes/modulos.png}
+\end{center}
+
+\subsection{Matriz de trazabilidad}\label{matriz-de-trazabilidad}
+
+{\small
+\begin{longtable}{|P{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|P{\dimexpr 0.23\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|P{\dimexpr 0.22\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|P{\dimexpr 0.21\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|P{\dimexpr 0.23\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline
+ID & Requisito & Problema & Necesidad & Evidencia \\ \hline
+\endhead
+\hline
+\endlastfoot
+RB-01 & Control del stock en tiempo real mediante un registro digital y
+alertas de stock mínimo. & Falta de control y actualización del
+inventario & Controlar el stock en tiempo real y evitar
+desabastecimientos & No existe un control diario ni un registro digital
+para revisar faltantes o actualizar el stock al instante \\ \hline
+RB-02 & Registrar las ventas con múltiples formas de pago y realizar el
+cierre de caja diario. & Confusiones al registrar ventas y falta de
+control en caja & Registrar ventas con múltiples pagos y realizar el
+cierre de caja diario & Dificultades en días de alta afluencia y alto
+porcentaje de pagos mediante transferencias \\ \hline
+RB-03 & Operar el sistema de manera ininterrumpida desde teléfonos
+móviles y laptops. & Limitaciones operativas del registro manual &
+Acceder al sistema desde teléfonos móviles y laptops & Necesidad de
+operación continua en el local para agilizar consultas y registros \\ \hline
+RB-04 & Separación de gastos operativos de caja con el control del
+inventario. & Mezcla o registro informal de gastos diarios & Separar los
+gastos operativos de caja del control del inventario & Los gastos se
+registran de memoria al final del día y se requiere aclarar qué gastos
+no ingresan al inventario \\ \hline
+RB-05 & Respaldar la base de datos diariamente. & Riesgo de pérdida o
+inconsistencia de datos & Proteger la información operativa del negocio
+& Ausencia de un respaldo digital diario sistematizado en el proceso
+manual actual \\ \hline
+\end{longtable}
+}
+
+\subsection{Casos de uso más
+extensos}\label{casos-de-uso-muxe1s-extensos}
+
+\begin{center}
+\includegraphics[width=1.0\linewidth]{imagenes/casos_uso.png}
+\end{center}
+
+\subsubsection{Módulo de ventas}\label{muxf3dulo-de-ventas}
+
+\begin{itemize}
+\tightlist
+\item
+  Actores: Vendedor y Administrador que hereda vendedor.
+\item
+  Generar factura \(\rightarrow\) incluye Seleccionar cliente y Descontar stock.
+\item
+  Gestionar contactos \(\rightarrow\) extiende a Crear, Consultar, Actualizar,
+  Deshabilitar.
+\item
+  Deshabilitar, no borrar \(\rightarrow\) para no perder historial.
+\item
+  Conexiones: Ventas \(\leftrightarrow\) Contactos, Ventas \(\leftrightarrow\) Inventario.
+\end{itemize}
+
+\subsubsection{Módulo de reportes}\label{muxf3dulo-de-reportes}
+
+\begin{itemize}
+\tightlist
+\item
+  Mismos actores, misma herencia.
+\item
+  3 reportes: ventas, inventario, compras.
+\item
+  Include: los tres usan Filtrar por fechas.
+\item
+  Extend: Exportar (PDF/Excel) es opcional.
+\end{itemize}
+
+\subsection{Diagrama de procesos:
+ventas}\label{diagrama-de-procesos-ventas}
+
+\begin{center}
+\includegraphics[width=1.0\linewidth]{imagenes/proceso_ventas.png}
+\end{center}
+
+\subsection{Diagrama de procesos: compra de
+productos}\label{diagrama-de-procesos-compra-de-productos}
+
+\begin{center}
+\includegraphics[width=1.0\linewidth]{imagenes/proceso_compras.png}
+\end{center}
+
+\subsection{Conclusiones}\label{conclusiones}
+
+El levantamiento de requerimientos permitió identificar las principales
+dificultades de la licorera E35 donde, partir de esta información se
+establecieron los requerimientos necesarios para el desarrollo del
+sistema y posterior validación.
+
+La elaboración de los casos de uso permitió representar los módulos que
+facilitan la comprensión de las actividades que realizará el personal.
+
+Los diagramas de procesos permitieron representar de manera gráfica para
+una mejor comprensión por parte de todas las personas involucradas de
+cómo se desarrollarán los procesos de ventas e inventario.
+
+\subsection{Cierre}\label{cierre}
+
+\textbf{Muchas gracias.}
+
+\end{document}
