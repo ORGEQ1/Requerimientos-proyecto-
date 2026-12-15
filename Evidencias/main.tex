@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+
+\geometry{margin=2.5cm}
+\definecolor{azul}{HTML}{17365D}
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul,pdftitle={Entrevista 2 - Validacion de requerimientos}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textit{Entrevista 2}}
+\rhead{\textit{Validación de requerimientos}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\turno}[2]{\par\noindent{\color{azul}\bfseries #1:}\enspace #2\par}
+
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{azul} Entrevista 2\par}
+\vspace{0.25em}
+{\large Validación de requerimientos\par}
+\end{center}
+\vspace{0.8em}
+
+\turno{Rol A -- Equipo entrevistador}{El día de hoy vamos a hacer la entrevista de validación. Y vamos a empezar con nuestra solución propuesta para esto. Es una página web que reemplace el registro manual de inventario. Mejorando la organización de los productos. Y optimizando el tiempo de las personas involucradas. En nuestro proyecto que es el inventario 35. Voy a ir leyendo los requerimientos. Y la representante del negocio nos puede ayudar validando si cumplen o no con las necesidades. Que presenta su negocio. Me confirma. Está bien.}
+\turno{Rol A -- Equipo entrevistador}{En el primer requerimiento tenemos que el sistema va a permitir consultar los productos del inventario.}
+\turno{Rol B -- Representante del negocio}{Sí, es correcto. Es lo que estoy necesitando.}
+\turno{Rol A -- Equipo entrevistador}{Muchas gracias. Nuestro sistema también va a permitir registrar un nuevo producto en el inventario. Ya sea nombre, categoría, precio de compra y precio de vent a.}
+\turno{Rol B -- Representante del negocio}{Sí, es correcto. Está muy bien.}
+\turno{Rol A -- Equipo entrevistador}{Va a permitir modificar los datos de un producto.}
+\turno{Rol B -- Representante del negocio}{¿Se puede modificar precio y los datos del producto o solo los datos del producto?}
+\turno{Rol A -- Equipo entrevistador}{El precio iría entre los datos del producto, así que sí.}
+\turno{Rol A -- Equipo entrevistador}{Perfecto. Está bien. El sistema va a permitir eliminar también permanentemente un producto de la base si es que este registra transacc iones y movimientos en el sistema. Si este no registra, perdón.}
+\turno{Rol A -- Equipo entrevistador}{Si este producto no es regist rado y no tiene un movimiento, se va a permitir eliminar. Eso estaría en su control.}
+\turno{Rol B -- Representante del negocio}{No, eso no desearía. Porque necesito que tenga todo un historial de los productos. No desearía que se los elimine. Así no se ocupe.}
+\turno{Rol A -- Equipo entrevistador}{El sistema va a permitir crear categorías, asignar obligatoriamente a una categoría a cada producto.}
+\turno{Rol B -- Representante del negocio}{Sí, eso me parece muy bien.}
+\turno{Rol A -- Equipo entrevistador}{Se va a permitir configurar el umbral del stock mínimo para cada producto.}
+\turno{Rol A -- Equipo entrevistador}{¿Qué me refiero con esto? hacer pedido para hacer un mayor stock? ¿Eso es lo que me está indicando?}
+\turno{Rol A -- Equipo entrevistador}{Sí, usted va a ser la encargada de establecer cada producto el stock mínimo para que le genere una alerta al sistema.}
+\turno{Rol B -- Representante del negocio}{Ya, perfecto. ¿El sistema va a ser capaz de mostrar un reporte de movimientos del inventario?}
+\turno{Rol B -- Representante del negocio}{Sí, me parece muy bien que sea un reporte. Quisiera saber en qué formato se va a entregar, por favor.}
+\turno{Rol A -- Equipo entrevistador}{Sí, justo eso es una de mis preguntas. ¿Puede ser en forma de PDF o tal vez si maneja hojas de Excel que sería en XLS? ¿En qué formato?}
+\turno{Rol B -- Representante del negocio}{Los dos serían muy prudentes, tanto en el Excel como en el PDF.}
+\turno{Rol A -- Equipo entrevistador}{Ya, muchas gracias. ¿El sistema va a permitir registrar el ingreso de mercader ía entregada por los proveedores? Únicamente proveedores.}
+\turno{Rol B -- Representante del negocio}{Lo siento, si me puede repetir porque no le comprendo esa parte.}
+\turno{Rol A -- Equipo entrevistador}{Que el sistema va a permitir registrar el ingreso de la mercadería entregada por los proveedores. Es decir, ingreso por factura.}
+\turno{Rol B -- Representante del negocio}{Sí. Sí, porque cuando llega la mercadería, obviamente llega por una factura. Entonces, así nosotros podemos ingresar. Esa sería la una opción. O la otra es ingresar manualmente, pero no sé cuál de las opciones, dos opciones es la que me está indicando.}
+\turno{Rol A -- Equipo entrevistador}{Por factura, porque tengo entendido que de manera manual se refiere a, si esto también de manera manual registran los proveedores.}
+\turno{Rol B -- Representante del negocio}{Bueno, si es en el tema de ingreso por los proveedores sería el tema de la factura, pero tendríamos también que tener un ingreso manual al momento de hacer la toma física inicial de los productos. Entonces, para eso necesitamos tener un ingreso de los productos de forma manual también.}
+\turno{Rol A -- Equipo entrevistador}{Ya. El sistema va a permitir registrar bajas de inventario por pérdida o deterioro de producto.}
+\turno{Rol B -- Representante del negocio}{Sí, eso también es correcto.}
+\turno{Rol A -- Equipo entrevistador}{El sistema va a permitir registrar devoluciones de productos a los proveedores.}
+\turno{Rol B -- Representante del negocio}{Sí, pero en el tema de las devoluciones se lo realiza net amente por el sistema de nota de crédito. Es la única forma en la que se puede devolver un producto. No simplemente se puede devolver sin que haya un documento físico que indique que hay una devolución al proveedor.}
+\turno{Rol A -- Equipo entrevistador}{Ya. Muchas gracias por esa información. El sistema va a permitir registrar una venta.}
+\turno{Rol B -- Representante del negocio}{Ya, perfecto. Es correcto.}
+\turno{Rol A -- Equipo entrevistador}{y el sistema va a permitir Al usuario anular esa venta.}
+\turno{Rol B -- Representante del negocio}{No se boda, pero se queda como anulado. Y devuelve el stock. Y no se suma a los reportes.}
+\turno{Rol A -- Equipo entrevistador}{Claro, en este caso sí debería tener una validación ahí. Porque el SRI no permite anular facturas a consumidor final. Se puede hacer notas de crédito cuando exista un nombre y un número de cédula. Si una factura está consumida al final, esa factura no se puede anular. Es decir, ya no existen anulaciones. Solo notas de crédito siempre y cuando exista un nombre y un número de cédula. Eso deberían tenerlo en consideración para que no existan después errores al momento de generar estas notas de créd ito.}
+\turno{Rol A -- Equipo entrevistador}{Sí, el tema con el SRI tendríamos presente en una próxima entrevista. Porque sí es un poco complicado conectarnos con el SRI. Y hablaríamos con nuestro otro stakeholder cómo realizar íamos todo este proceso. Para las notas de crédito, facturación, etc. Que involucra el SRI.}
+\turno{Rol B -- Representante del negocio}{Ok, perfecto.}
+\turno{Rol A -- Equipo entrevistador}{¿El sistema va a permitir mostrar al usuario las ventas por métodos de pago?}
+\turno{Rol B -- Representante del negocio}{Sí, está muy bien. Porque hay varios métodos de pago.}
+\turno{Rol A -- Equipo entrevistador}{¿Podría ayudarnos con cuáles?}
+\turno{Rol B -- Representante del negocio}{Claro, el pago en efectivo, a crédito, con tarjeta de créd ito, con transferencia.}
+\turno{Rol A -- Equipo entrevistador}{El sistema, muchas gracias, el sistema va a permitir regist rar gastos que no correspondan a pedidos de proveedores.}
+\turno{Rol B -- Representante del negocio}{¿O sea, como gastos de caja?}
+\turno{Rol A -- Equipo entrevistador}{Sí, que estén involucrados en donde mencionaron, buscaban a mayoristas para productos pequeños, en el caso de que sean estos productos en específico.}
+\turno{Rol B -- Representante del negocio}{En este caso, hay facturas, cuando se realiza una compra para el local, que serían facturas de gastos. Es decir, no ingresarían al inventario, simplemente son gastos que genera en las ventas diarias, como un ejemplo, compra de fundas, compra de vasos. Eso no ingresa al inventario, pero sí es un gasto a la caja diaria. Entonces, eso es independiente del tema de los gastos por compra de mercadería que va directo al inventario.}
+\turno{Rol A -- Equipo entrevistador}{Entonces, ¿sí consideraría que vaya en el inventario y se registren esos gastos?}
+\turno{Rol B -- Representante del negocio}{Es que no tendría que registrarse el gasto al inventario porque no tendría que ingresar al inventario si es un producto que no ingresa al inventario, igual a reglamento. recalcar. Como le menciono, si son vasos, si son fundas, si son materiales de limpieza, son gastos a la caja, más no al inventar.}
+\turno{Rol A -- Equipo entrevistador}{Está bien. Muchas gracias por esa aclaración.}
+\turno{Rol B -- Representante del negocio}{No se preocupe.}
+\turno{Rol A -- Equipo entrevistador}{El sistema va a permitir realizar el cierre de caja y gener ar el reporte.}
+\turno{Rol B -- Representante del negocio}{Sí, eso me parece muy bien. Eso lo haría de manera diaria.}
+\turno{Rol A -- Equipo entrevistador}{¿Tal vez considera necesario que el sistema genere de manera automática? ¿Un reporte mensual o semanal tal vez? ¿O es suficiente con que usted le genere de manera diaria?}
+\turno{Rol B -- Representante del negocio}{¿Un reporte de qué discute?}
+\turno{Rol A -- Equipo entrevistador}{Del cierre de caja del inventario de los productos.}
+\turno{Rol B -- Representante del negocio}{Como le mencionaba, tanto del cierre de caja como del inventario necesitaría diario, ya que las ventas son diarias y yo necesitaría tener a di ario la información para poder hacer las compras para el inventario o a su vez saber cuánto tengo el dinero de la caja diaria.}
+\turno{Rol A -- Equipo entrevistador}{Bien, está bien. Muchas gracias. El sistema va a adquirir el usuario y sus credenciales para iniciar sesión.}
+\turno{Rol B -- Representante del negocio}{Sí, eso está muy bien.}
+\turno{Rol A -- Equipo entrevistador}{Incluimos en el módulo de reporte un desglose de los productos dados de baja por pérdida, rotura o deterioro.}
+\turno{Rol B -- Representante del negocio}{Sí, me parece también aceptable.}
+\turno{Rol A -- Equipo entrevistador}{Esa fue la parte de requerimientos funcionales. Vamos a pasar brevemente a los requerimientos no funcionales, que es lo que complementaría estas partes del sistema.}
+\turno{Rol A -- Equipo entrevistador}{Lo más importante es que el sistema va a estar disponible las 24 horas.}
+\turno{Rol B -- Representante del negocio}{Y me parece muy bien, ya que en el negocio, que es la lic orería, trabajamos 24 horas al día, 7 días a la semana.}
+\turno{Rol A -- Equipo entrevistador}{Le gustaría que resalte visualmente en la pantalla de inventario aquellos productos cuyo estado actual sea igual o menor al establecido, que salga en la pantalla principal.}
+\turno{Rol B -- Representante del negocio}{Sería muy bien, ya que por ese lado podría yo saber qué productos son los que me están requiriendo para reabastecer los.}
+\turno{Rol A -- Equipo entrevistador}{Aquí en este requerimiento mencionamos cuál es el dispositivo que utiliza más, este, computadora de escritorio, portátiles o teléfono.}
+\turno{Rol B -- Representante del negocio}{El teléfono es el que más se ocupa y complementando con la portátil.}
+\turno{Rol A -- Equipo entrevistador}{El sistema va a mostrar una notificación visual de confirm ación cuando se haya completado un registro exitoso en el cambio del sistema.}
+\turno{Rol B -- Representante del negocio}{Mira, está perfecto.}
+\turno{Rol A -- Equipo entrevistador}{El sistema va a permitir encontrar productos por nombre. código categoría y muy bien}
+\turno{Rol A -- Equipo entrevistador}{y bueno eso sería todo por los requerimientos funcionales}
+\turno{Rol A -- Equipo entrevistador}{este procedo con algunas pequeñas preguntas que me gustaría ac larar en su negocio y lugar de trabajo donde va a utilizar este sistema con una buena conexión internet estable o hay situaciones en donde va a utilizarla de manera online}
+\turno{Rol B -- Representante del negocio}{no en ningún momento utilizamos online ya que por la misma situación de que ahora se ha actualizado mucho en los pagos en la forma de pago entonces el mayor porcentaje de clientes para con transferencia entonces necesitamos la conexión a internet estable y fija así que siempre estamos conectados}
+\turno{Rol A -- Equipo entrevistador}{me podría ayudar con cuántas personas en total tendrían acceso al sistema}
+\turno{Rol B -- Representante del negocio}{serían cuatro personas y usted sería como en este caso tendría que tener un administrador y un usuario administrador es decir que el usuario administrador pueda y tenga acceso a todos los módulos en los cuales se pueda hacer los ingresos evitar eliminar y tres usuarios vendedores estos usuarios vendedores tendrían solo acceso de visualización y obviamente en el tema de facturación ellos podrían hacer la factura, pero no tendrían acceso a todos los módulos, ya que ellos solo son usuarios de venta nada más.}
+\turno{Rol A -- Equipo entrevistador}{Está bien, muchísimas gracias. En la parte del sistema, ¿usted prefiere ver primero una pantalla de inicio con un resumen visual? Ya sean los gráficos, avisos y accesos directos, o prefiere una lista completa de inventario al ingresar al sistema.}
+\turno{Rol B -- Representante del negocio}{No, desearía primero las gráficas en las cuales se detalle las ventas diarias y después el resto de la información.}
+\turno{Rol A -- Equipo entrevistador}{Para poder ayudarle a configurar las alertas del sistema, tal vez nos pueden compartir el registro de los artículos en donde ya tengan claro su número mínimo o tope para hacer el pedido.}
+\turno{Rol B -- Representante del negocio}{Claro, podría facilitarle el detalle completo de nuestro inventario y en los stocks mínimos de cada uno.}
+\turno{Rol A -- Equipo entrevistador}{Está bien, muchísimas gracias. Pues eso sería todo. Tal vez alguien alguna pregunta.}
+\turno{Rol B -- Representante del negocio}{No, bueno, nuevamente muchas gracias al equipo entrevistador y a todas las personas presentes. Les agradezco mucho por darse cita en este momento; ha sido un gusto. De cualquier cosa de la misma forma estoy a las horas. Muchas gracias, hasta luego. Tengan una linda tarde. Un linda tarde.}
+
+\end{document}
+
