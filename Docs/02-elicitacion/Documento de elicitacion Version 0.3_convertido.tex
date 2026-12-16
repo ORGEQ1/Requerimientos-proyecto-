@@ -1,0 +1,629 @@
+% Text extracted from the source PDF; original page layout is not retained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries DOCUMENTO DE ELICITACIÓN DE REQUERIMIENTOS}\\[0.5em]
+{\large Versión 0.3 --- Planificación y Resultados de la Elicitación}
+\end{center}
+\medskip
+\section*{1. Información general del proyecto}
+\noindent Campo Información\par
+\noindent Nombre del proyecto Inventario E35\par
+\noindent Equipo Equipo N° 1\par
+\noindent Fecha 16/11/2026\par
+\noindent Versión del documento 0.3\par
+\noindent Stakeholder Caterine Parreño\par
+\subsection*{1.1 Integrantes y roles}
+\noindent Integrante Rol dentro del\par
+\noindent equipo\par
+\noindent Responsabilidad durante la elicitación\par
+\noindent Gabriel\par
+\noindent Guambo\par
+\noindent SCRUM Master Planifica el trabajo, gestiona el flujo del equipo y\par
+\noindent mantiene informado al cliente o a los stakeholders.\par
+\noindent Naomi Vallejo Tester / Product\par
+\noindent Owner\par
+\noindent Revisa que el sistema funcione correctamente y sin\par
+\noindent errores antes de llegar al cliente.\par
+\noindent Katherine\par
+\noindent Santamaría\par
+\noindent Backend Desarrolla la lógica del sistema y la gestión de los\par
+\noindent datos.\par
+\noindent Paula Camacho Frontend Construye la parte visible del sistema, con la que\par
+\noindent interactúa la persona usuaria.\par
+\noindent Misael Quishpe Full Stack Cubre tanto frontend como backend, aportando\par
+\noindent flexibilidad al equipo.\par
+\noindent Doménica\par
+\noindent Viscarra\par
+\noindent Diseñadora\par
+\noindent UX/UI\par
+\noindent Define cómo se ve el sistema y cómo se comporta\par
+\noindent para quien lo usa.\par
+\section*{2. Contexto del proyecto}
+\subsection*{2.1 Descripción inicial}
+\noindent Conocer el proceso existente de inventario de la licorería E35 y profundizar en las reglas de\par
+\noindent caja, ventas, devoluciones, gastos, compras y facturación que debe cubrir la solución web\par
+\noindent propuesta (Inventario 35).\par
+\noindent ¿Qué problema general busca abordar el proyecto?\par
+\noindent El inventario llevado actualmente de forma manual presenta limitaciones operativas; la\par
+\noindent persona encargada experimenta complicaciones frecuentes al momento de ordenar y\par
+\noindent reponer los productos, lo que genera desabastecimiento, duplicación de pedidos y\par
+\noindent descuadres diarios en caja.\par
+\subsection*{2.2 Contexto}
+\noindent Describir el entorno en el que se presenta el problema.\par
+\noindent Considerar:\par
+\noindent Organización o contexto.\par
+\noindent Personas involucradas.\par
+\noindent Proceso actual conocido.\par
+\noindent Situación que motivó la propuesta.\par
+\noindent Información disponible hasta el momento.\par
+\noindent Descripción:\par
+\noindent La licorería E35 opera las 24 horas del día, los 7 días de la semana (24/7) y lleva un\par
+\noindent inventario manual que resulta cansado y confuso. Tras las entrevistas 1 y 2 se propuso y\par
+\noindent validó una aplicación web para reemplazar el registro manual. En la tercera entrevista se\par
+\noindent resolvieron las preguntas pendientes sobre descuentos, caja, devoluciones, gastos y pagos,\par
+\noindent y se presentó una primera versión del sistema, sobre la cual la representante del negocio\par
+\noindent señaló los módulos que faltan.\par
+\subsection*{2.3 Situación actual conocida}
+\noindent ¿Qué conoce actualmente el equipo sobre el problema?\par
+\noindent Aspecto Información conocida Fuente\par
+\noindent Proceso actual Inventario manual. El local atiende 24/7, usa\par
+\noindent principalmente teléfono móvil y portátil, y\par
+\noindent requiere internet estable. El cuadre de caja se\par
+\noindent realiza contando el dinero; los faltantes se\par
+\noindent descuentan al vendedor de turno y se hacen\par
+\noindent inventarios periódicos.\par
+\noindent Entrevistas 1, 2 y 3\par
+\noindent Aspecto Información conocida Fuente\par
+\noindent Actores\par
+\noindent involucrados\par
+\noindent Caterine Parreño (Administradora), María\par
+\noindent Parreño (Atención al cliente), Alex Mora\par
+\noindent (Stakeholder). En el sistema: administrador,\par
+\noindent vendedores y un contador con los mismos\par
+\noindent permisos del administrador.\par
+\noindent Entrevistas 1, 2 y 3\par
+\noindent Problema\par
+\noindent observado\par
+\noindent Inventario manual confuso, omisión de\par
+\noindent pedidos, gastos mezclados con la caja diaria y\par
+\noindent necesidad de conservar el historial sin borrar\par
+\noindent registros.\par
+\noindent Entrevistas 1, 2 y 3\par
+\noindent Consecuencias Desabastecimiento, pérdida de ventas,\par
+\noindent duplicación de compras y descuadres en el\par
+\noindent cierre de caja.\par
+\noindent Entrevistas 1 y 2\par
+\noindent Información\par
+\noindent disponible\par
+\noindent Base de productos entregada en PDF (128\par
+\noindent productos; 125 cargados en la versión\par
+\noindent presentada del sistema). La representante\par
+\noindent dispone de los datos de sus proveedores.\par
+\noindent Entrevista 3\par
+\section*{3. Objetivo de la elicitación}
+\subsection*{3.1 Objetivo general}
+\noindent Resolver las preguntas pendientes de la Versión 0.2 sobre la operación de caja, ventas y\par
+\noindent devoluciones, y recoger observaciones de la representante del negocio sobre la primera\par
+\noindent versión del sistema Inventario 35.\par
+\noindent Objetivo del equipo:\par
+\noindent Desarrollar una plataforma web disponible 24/7 que permita el control del inventario,\par
+\noindent ventas, compras, gastos de caja y reportes de la licorería E35.\par
+\subsection*{3.2 Objetivos específicos}
+\noindent La elicitación deberá permitir:\par
+\begin{enumerate}[leftmargin=*]
+\item Definir las reglas de descuentos, apertura y cierre de caja en operación 24/7, fondo
+inicial y diferencias de caja.
+\item Precisar el flujo de devoluciones de clientes, gastos de caja, pagos divididos y cálculo
+del vuelto.
+\end{enumerate}
+\begin{enumerate}[leftmargin=*]
+\item Validar los módulos presentados e identificar los que faltan, así como los permisos
+por rol.
+\item Alcance de la elicitación
+\end{enumerate}
+\subsection*{4.1 Temas que se investigarán}
+\noindent Tema ¿Qué queremos conocer?\par
+\noindent Proceso actual ¿Cómo se realiza actualmente? Apertura y cierre de caja, cuadre por\par
+\noindent denominaciones, registro de gastos y devoluciones.\par
+\noindent Actores ¿Quién participa? Administrador, vendedores, contador, clientes y\par
+\noindent proveedores.\par
+\noindent Información ¿Qué datos se utilizan? Billetes y monedas, fondo inicial, motivos de\par
+\noindent devolución, gastos, datos de clientes y proveedores, facturas de\par
+\noindent compra y último precio de costo.\par
+\noindent Problemas ¿Qué dificultades existen? Sobrantes y faltantes, ventas de\par
+\noindent madrugada que cruzan de día y atención de varios clientes a la vez.\par
+\noindent Necesidades ¿Qué debería mejorar? Interfaz ágil, cálculo del vuelto, pagos\par
+\noindent divididos, módulos de contactos, gastos, compras, ajustes,\par
+\noindent movimientos, usuarios y reportes.\par
+\noindent Reglas ¿Qué condiciones deben cumplirse? No borrar registros, control de\par
+\noindent precios por el administrador, facturación electrónica y costo según la\par
+\noindent última compra.\par
+\noindent Excepciones ¿Qué ocurre cuando algo sale mal? Devoluciones, roturas, productos\par
+\noindent dañados y descuadres de caja.\par
+\noindent Restricciones ¿Qué limitaciones existen? Normativa de protección de datos y\par
+\noindent obligaciones tributarias con el SRI.\par
+\subsection*{4.2 Temas fuera del alcance inicial}
+\noindent Indicar qué aspectos no serán investigados en esta interacción.\par
+\noindent Tema Motivo\par
+\noindent Venta online /\par
+\noindent Comercio electrónico\par
+\noindent El sistema está diseñado para controlar el inventario, las ventas\par
+\noindent presenciales y la caja de la licorería E35.\par
+\noindent Tema Motivo\par
+\noindent Integración\par
+\noindent automática con\par
+\noindent sistema de\par
+\noindent proveedores\par
+\noindent externos\par
+\noindent Requiere coordinación técnica avanzada e infraestructura\par
+\noindent externa.\par
+\noindent Integración directa\par
+\noindent con el SRI en esta\par
+\noindent etapa\par
+\noindent Requiere análisis técnico y validación específica sobre\par
+\noindent facturación electrónica y notas de crédito.\par
+\noindent Estados financieros El sistema abarca la gestión operativa; los estados financieros\par
+\noindent contables quedan para etapas futuras.\par
+\section*{5. Stakeholder}
+\subsection*{5.1 Identificación}
+\noindent Nombre Rol Organización Relación con el\par
+\noindent proceso\par
+\noindent Nivel de\par
+\noindent conocimiento\par
+\noindent Caterine\par
+\noindent Parreño\par
+\noindent Administradora de\par
+\noindent la licorería\par
+\noindent Licorería Administración Alto\par
+\noindent María\par
+\noindent Parreño\par
+\noindent Personal Licorería Atención al cliente Alto\par
+\noindent Alex Mora Personal Licorería Stakeholder Medio\par
+\noindent En la Entrevista 3 participó como entrevistada Caterine Parreño.\par
+\subsection*{5.2 Información que se espera obtener del stakeholder}
+\noindent El equipo considera que el stakeholder puede proporcionar información relacionada con:\par
+\noindent Reglas de descuentos y autorizaciones.\par
+\noindent Apertura, cierre y cuadre de caja.\par
+\noindent Devoluciones de clientes y ajustes de inventario.\par
+\noindent Gastos de caja, pagos divididos y vuelto.\par
+\noindent Módulos faltantes, roles y permisos.\par
+\noindent Facturación electrónica, clientes y proveedores.\par
+\noindent Forma de calcular el costo de los productos.\par
+\section*{6. Técnica de elicitación}
+\subsection*{6.1 Técnica seleccionada}
+\noindent Técnica principal: Entrevista\par
+\noindent La entrevista permite una interacción directa con el stakeholder y esto facilita:\par
+\noindent Profundizar: resolver las preguntas pendientes de la versión anterior.\par
+\noindent Aclaración en tiempo real: repreguntar sobre reglas como el cierre de caja o el\par
+\noindent último costo.\par
+\noindent Comprensión de expectativas: recibir observaciones directas sobre el sistema\par
+\noindent presentado.\par
+\subsection*{6.2 Técnicas complementarias}
+\noindent \(\square\) Observación.\par
+\noindent \(\square\) Cuestionario.\par
+\noindent \(\checkmark\) Análisis documental.\par
+\noindent \(\square\) Brainstorming.\par
+\noindent \(\square\) Workshop.\par
+\noindent \(\checkmark\) Prototipado.\par
+\noindent \(\checkmark\) Otra: Entrevista semiestructurada.\par
+\noindent Justificación:\par
+\noindent Análisis documental: se utilizó la base de productos entregada en PDF por la\par
+\noindent representante del negocio.\par
+\noindent Prototipado: se presentó en pantalla la primera versión del sistema para detectar\par
+\noindent módulos faltantes.\par
+\noindent Entrevista semiestructurada: se siguieron las preguntas pendientes de la Versión\par
+\noindent 0.2, con repreguntas según las respuestas.\par
+\section*{7. Plan de la entrevista}
+\noindent Elemento Planificación\par
+\noindent Fecha 16/11/2026\par
+\noindent Hora 20:00 - 21:00\par
+\noindent Duración 60 minutos\par
+\noindent Modalidad Virtual\par
+\noindent Entrevistado Caterine Parreño\par
+\noindent Elemento Planificación\par
+\noindent Entrevistadores Paula Camacho (Moderadora), Gabriel\par
+\noindent Guambo\par
+\noindent Responsable de dirigir Paula Camacho\par
+\noindent Responsable de registrar Misael Quishpe\par
+\noindent Responsable de controlar tiempo Naomi Vallejo\par
+\section*{8. Roles durante la entrevista}
+\noindent Definir qué integrante será responsable de cada actividad.\par
+\noindent Responsabilidad Integrante\par
+\noindent Dirigir la entrevista Paula Camacho\par
+\noindent Realizar preguntas Gabriel Guambo (principal), Paula\par
+\noindent Camacho\par
+\noindent Tomar notas Misael Quishpe\par
+\noindent Controlar el tiempo Naomi Vallejo\par
+\noindent Registrar información importante Naomi Vallejo, Katherine Santamaría\par
+\noindent Observar y detectar temas pendientes Doménica Viscarra\par
+\noindent Nota: los roles pueden combinarse cuando sea necesario.\par
+\section*{9. Estructura de la entrevista}
+\noindent La entrevista se organizó en las siguientes etapas:\par
+\subsection*{9.1 Introducción}
+\noindent Saludo y presentación (entrevista virtual):\par
+\noindent Equipo entrevistador: saludo e inicio de las preguntas pendientes sobre descuentos, caja,\par
+\noindent devoluciones, gastos y pagos.\par
+\noindent Caterine Parreño (Representante del negocio): confirmación de su participación y\par
+\noindent respuesta a cada pregunta.\par
+\subsection*{9.2 Comprensión del contexto}
+\noindent Investigar:\par
+\noindent ¿Se manejan descuentos o promociones y quién puede aplicarlos?\par
+\noindent Se aplican muy pocos. La representante considera que el vendedor no debe modificar\par
+\noindent precios ni aplicar descuentos; solo en casos especiales el administrador podría hacerlo con\par
+\noindent sus permisos.\par
+\noindent ¿Cómo se maneja la apertura y el cierre de caja?\par
+\noindent Como las ventas continúan en la noche y la madrugada, el cierre no sigue un día calendario.\par
+\noindent La administradora cierra la caja contabilizando lo vendido hasta ese momento; la siguiente\par
+\noindent venta pasa automáticamente a la nueva caja.\par
+\noindent ¿Se exige un fondo de caja inicial?\par
+\noindent El fondo inicial es fijo, pero también se puede trabajar con fondo cero. El sistema debe\par
+\noindent permitir ambas opciones.\par
+\noindent ¿Qué pasos son obligatorios antes de la primera venta?\par
+\noindent Ninguno: tras el cierre anterior, el vendedor empieza a vender y el sistema abre la nueva\par
+\noindent caja automáticamente.\par
+\subsection*{9.3 Identificación de problemas}
+\noindent Investigar:\par
+\noindent ¿Qué ocurre cuando la caja no cuadra?\par
+\noindent El sistema muestra el sobrante o faltante. El faltante se descuenta al vendedor de turno y el\par
+\noindent sobrante se registra. Luego se revisa con inventarios periódicos qué producto sobra o falta.\par
+\noindent ¿Cuál es la parte más lenta o propensa a errores del cierre?\par
+\noindent La representante indicó que no tiene inconvenientes con el cierre. Lo importante es que la\par
+\noindent venta sea muy intuitiva, porque llegan varios clientes y el vendedor debe elegir el producto\par
+\noindent sin demorarse.\par
+\subsection*{9.4 Identificación de necesidades}
+\noindent Investigar:\par
+\noindent ¿Cómo se gestionan las diferencias al cuadrar la caja?\par
+\noindent Con casillas para ingresar la cantidad de billetes de cada denominación (20, 10, 5 y 1 dólar)\par
+\noindent y de monedas; el sistema calcula automáticamente si hay sobrante o faltante y lo registra al\par
+\noindent cerrar.\par
+\noindent ¿Cómo se registran los retiros de dinero de caja?\par
+\noindent En un módulo de gastos, con el detalle de si es consumo interno o pago a proveedores con\par
+\noindent dinero de la caja.\par
+\noindent ¿Cómo se registra un pago dividido y el vuelto?\par
+\noindent El sistema debe permitir dividir el pago entre efectivo, transferencia o tarjeta. Además, el\par
+\noindent vendedor ingresa el dinero recibido y el sistema calcula el cambio a entregar.\par
+\noindent ¿Qué módulos faltan en el sistema presentado?\par
+\noindent Los módulos presentados fueron administración, inventario, venta, cajas y reportes. La\par
+\noindent representante indicó lo siguiente:\par
+\noindent Módulo Lo que debe permitir\par
+\noindent Contactos (clientes y\par
+\noindent proveedores)\par
+\noindent Registrar y editar cédula o identificación, dirección, teléfono y\par
+\noindent correo electrónico.\par
+\noindent Caja y gastos Registro de gastos y cuadro de caja con fondo inicial (si existe) y\par
+\noindent casillas para billetes y monedas.\par
+\noindent Reportes Descarga en PDF y Excel de productos, proveedores, clientes y\par
+\noindent cuadros de caja.\par
+\noindent Inventario Ingreso de productos y consulta de los movimientos de cada\par
+\noindent uno (ingresos, ventas).\par
+\noindent Ajustes de inventario Ajustes manuales por pérdida, rotura o devolución de un\par
+\noindent cliente.\par
+\noindent Compras Seleccionar el proveedor e ingresar productos, cantidad y\par
+\noindent precio; mostrar automáticamente el último precio de compra.\par
+\noindent Administración Crear usuarios y configurar los permisos de cada uno.\par
+\subsection*{9.5 Excepciones y reglas}
+\noindent Investigar:\par
+\noindent ¿Qué ocurre si un cliente devuelve o cambia un producto?\par
+\noindent No se borra ningún registro. Se usa un módulo de devoluciones, con un motivo autorizado\par
+\noindent por el administrador (por ejemplo, producto dañado o roto), y la mercadería vuelve a\par
+\noindent ingresar al inventario.\par
+\noindent ¿Qué roles y permisos se manejan?\par
+\noindent Administrador y vendedor. El administrador puede editar productos, proveedores y\par
+\noindent clientes; el vendedor tiene capacidades distintas y limitadas. El contador tiene los mismos\par
+\noindent permisos que el administrador y revisa las facturas.\par
+\noindent ¿Qué regla de costo se aplica?\par
+\noindent Se usa el último precio de compra, no el promedio ponderado. La cerveza tiene alta\par
+\noindent rotación, se compra casi a diario y su precio sube o baja; por ejemplo, de \$2,50 a \$2,60, o\par
+\noindent de \$2,50 a \$2,00 por una rebaja decretada. El precio de venta sigue al último costo.\par
+\noindent ¿Cómo se manejan la facturación y los datos de clientes y proveedores?\par
+\noindent El negocio emite facturas electrónicas (no notas de venta) y declara mensualmente. Se\par
+\noindent registran solo los datos que el cliente proporciona, para enviarle la factura a su correo. Se\par
+\noindent deben poder crear y editar clientes y proveedores, porque hay proveedores nuevos y datos\par
+\noindent que cambian.\par
+\subsection*{9.6 Cierre}
+\noindent Resumir lo entendido:\par
+\noindent El vendedor no aplica descuentos; la caja se cierra sin depender del día calendario y con\par
+\noindent fondo fijo o cero; el cuadre se hace por denominaciones; los faltantes los asume el\par
+\noindent vendedor de turno; las devoluciones requieren motivo y autorización; los gastos tienen su\par
+\noindent propio módulo; se admiten pagos divididos con cálculo de vuelto; y el costo se toma de la\par
+\noindent última compra.\par
+\noindent Confirmar información importante:\par
+\noindent La representante confirmó que dispone de los datos completos de sus proveedores.\par
+\noindent Compromisos acordados:\par
+\noindent El equipo enviará una grabación del sistema para que la representante la revise con calma y\par
+\noindent envíe observaciones sobre lo que se debe agregar o quitar.\par
+\noindent Identificar temas que deberán investigarse posteriormente:\par
+\noindent Proveedores y pedidos, compras a crédito, identificación y precios de productos, fechas de\par
+\noindent vencimiento, contenido de los reportes, facturación electrónica, rol del contador y\par
+\noindent validación de los diagramas de proceso (ver Sección 15).\par
+\section*{10. Banco de preguntas}
+\subsection*{10.1 Contexto}
+\noindent ID Pregunta Objetivo\par
+\noindent P-01 ¿Se manejan descuentos o promociones aplicables al\par
+\noindent momento del cobro y quién tiene autorización para\par
+\noindent aplicarlos?\par
+\noindent Definir reglas de precios\par
+\noindent P-02 ¿Cómo se maneja la apertura y el cierre de caja? Comprender la operación\par
+\noindent 24/7\par
+\noindent P-03 ¿Se exige un fondo de caja inicial fijo o variable por\par
+\noindent turno?\par
+\noindent Definir el fondo inicial\par
+\subsection*{10.2 Problemas}
+\noindent ID Pregunta Objetivo\par
+\noindent P-04 ¿Qué pasa cuando el cierre de caja no cuadra?\par
+\noindent ¿Cómo se investiga, quién asume y cómo se registra\par
+\noindent la diferencia?\par
+\noindent Trazar descuadres\par
+\noindent P-05 ¿Cuál es la parte más lenta o propensa a errores al\par
+\noindent hacer el cierre de caja?\par
+\noindent Detectar cuellos de\par
+\noindent botella\par
+\subsection*{10.3 Necesidades}
+\noindent ID Pregunta Objetivo\par
+\noindent P-06 ¿Cómo se gestionan los faltantes o sobrantes al\par
+\noindent cuadrar la caja?\par
+\noindent Definir el conteo de caja\par
+\noindent P-07 ¿Se hacen retiros de dinero de la caja durante el día y\par
+\noindent cómo se anota esa salida?\par
+\noindent Definir el módulo de\par
+\noindent gastos\par
+\subsection*{10.4 Proceso y comportamiento}
+\noindent ID Pregunta Objetivo\par
+\noindent P-08 ¿Qué pasos previos son obligatorios antes de la\par
+\noindent primera venta del día?\par
+\noindent Definir el inicio de la\par
+\noindent jornada\par
+\noindent P-09 ¿Cómo se registra un pago parte en efectivo y parte\par
+\noindent en transferencia?\par
+\noindent Definir pagos divididos\par
+\subsection*{10.5 Reglas y restricciones}
+\noindent ID Pregunta Objetivo\par
+\noindent P-10 Si un cliente devuelve o cambia un producto, ¿cómo\par
+\noindent se ajusta el dinero y cómo se avisa al inventario si\par
+\noindent vuelve disponible o está dañado?\par
+\noindent Definir devoluciones de\par
+\noindent clientes\par
+\subsection*{10.6 Preguntas de profundización}
+\noindent Estas preguntas se utilizaron cuando una respuesta requirió mayor detalle:\par
+\noindent ¿Hay ocasiones específicas en las que aplican descuentos, por ejemplo a clientes o\par
+\noindent empresas?\par
+\noindent ¿Hay contador en algún momento?\par
+\noindent ¿Puede explicar con un ejemplo el manejo del último precio frente al precio\par
+\noindent promedio?\par
+\noindent ¿Cuenta con los datos completos de los proveedores?\par
+\section*{11. Buenas prácticas consideradas}
+\noindent Buena práctica ¿Cómo la aplicaremos?\par
+\noindent Utilizar preguntas\par
+\noindent abiertas\par
+\noindent Preguntar cómo se realiza cada proceso de caja y venta.\par
+\noindent No asumir\par
+\noindent información\par
+\noindent Confirmar roles, permisos y forma de calcular costos.\par
+\noindent Escuchar activamente Permitir que la representante explique casos como el precio de\par
+\noindent la cerveza.\par
+\noindent Solicitar ejemplos Pedir un ejemplo concreto cuando una regla no quede clara.\par
+\noindent Realizar preguntas de\par
+\noindent seguimiento\par
+\noindent Repreguntar sobre descuentos, contador y último costo.\par
+\noindent Evitar imponer\par
+\noindent soluciones\par
+\noindent Permitir que la representante indique qué agregar o quitar del\par
+\noindent sistema.\par
+\noindent Confirmar\par
+\noindent información\par
+\noindent Repetir y validar las respuestas clave.\par
+\noindent Registrar información Tomar apuntes completos durante toda la entrevista virtual.\par
+\noindent Mantener neutralidad Consultar preferencias sin sesgar la respuesta.\par
+\section*{12. Riesgos durante la elicitación}
+\noindent Identificar posibles dificultades.\par
+\noindent Riesgo Consecuencia Acción preventiva\par
+\noindent Problemas de\par
+\noindent conexión en la\par
+\noindent entrevista virtual\par
+\noindent Se pierden\par
+\noindent explicaciones o la\par
+\noindent demostración se\par
+\noindent interrumpe\par
+\noindent Probar la conexión antes y enviar una\par
+\noindent grabación del sistema\par
+\noindent Información\par
+\noindent incompleta del\par
+\noindent stakeholder\par
+\noindent Requerimientos\par
+\noindent ambiguos\par
+\noindent Realizar preguntas de profundización\par
+\noindent El equipo asume una\par
+\noindent solución\par
+\noindent Requerimientos\par
+\noindent sesgados\par
+\noindent Validar cada propuesta y aceptar\par
+\noindent correcciones\par
+\noindent Riesgo Consecuencia Acción preventiva\par
+\noindent Pregunta que no se\par
+\noindent comprende\par
+\noindent Respuestas\par
+\noindent imprecisas\par
+\noindent Reformular la pregunta con palabras\par
+\noindent sencillas\par
+\noindent Falta de tiempo Temas sin investigar Priorizar preguntas y registrar\par
+\noindent pendientes\par
+\noindent Se pierde información Información no\par
+\noindent trazable\par
+\noindent Asignar responsable de\par
+\noindent documentación\par
+\section*{13. Criterios para finalizar la entrevista}
+\noindent La entrevista no necesariamente termina cuando se acaban las preguntas.\par
+\noindent Antes de finalizar, el equipo deberá verificar:\par
+\noindent \(\checkmark\) Comprendemos el problema principal.\par
+\noindent \(\checkmark\) Identificamos los actores principales.\par
+\noindent \(\checkmark\) Comprendemos el proceso actual.\par
+\noindent \(\checkmark\) Identificamos las principales dificultades.\par
+\noindent \(\checkmark\) Identificamos necesidades.\par
+\noindent \(\checkmark\) Identificamos reglas de negocio relevantes.\par
+\noindent \(\checkmark\) Identificamos restricciones conocidas.\par
+\noindent \(\checkmark\) Investigamos situaciones excepcionales.\par
+\noindent \(\checkmark\) Registramos información que requiere aclaración.\par
+\noindent \(\checkmark\) Confirmamos con el stakeholder los puntos principales.\par
+\section*{14. Preparación para el análisis posterior}
+\noindent Después de la entrevista, la información será organizada en una nueva versión del\par
+\noindent documento.\par
+\noindent El equipo deberá transformar progresivamente:\par
+\noindent Información obtenida\par
+\noindent \(\downarrow\)\par
+\noindent Problemas identificados\par
+\noindent \(\downarrow\)\par
+\noindent Necesidades\par
+\noindent \(\downarrow\)\par
+\noindent Requerimientos\par
+\noindent \(\downarrow\)\par
+\noindent Validación\par
+\noindent \(\downarrow\)\par
+\noindent Priorización\par
+\section*{15. Preguntas pendientes antes de la entrevista}
+\noindent Registrar aspectos que el equipo considera importantes pero que todavía necesita\par
+\noindent investigar en la próxima entrevista (Entrevista 4).\par
+\noindent ID Tema Pregunta Motivo\par
+\noindent PND-01 Datos de\par
+\noindent proveedores\par
+\noindent ¿Dispone de los datos completos\par
+\noindent de los proveedores y puede\par
+\noindent compartirlos en un documento?\par
+\noindent Cargar la información\par
+\noindent inicial del módulo de\par
+\noindent contactos.\par
+\noindent PND-02 Proveedores\par
+\noindent por producto\par
+\noindent ¿Un mismo producto lo surten\par
+\noindent varios proveedores o cada uno\par
+\noindent tiene un proveedor exclusivo?\par
+\noindent Definir la relación entre\par
+\noindent productos y\par
+\noindent proveedores.\par
+\noindent PND-03 Pedidos ¿Cómo realiza actualmente los\par
+\noindent pedidos (WhatsApp, llamada,\par
+\noindent correo)?\par
+\noindent Conocer el proceso\par
+\noindent previo a la compra.\par
+\noindent PND-04 Ingreso de\par
+\noindent mercadería\par
+\noindent ¿Qué información necesita\par
+\noindent registrar cuando llega mercadería\par
+\noindent nueva?\par
+\noindent Definir los campos del\par
+\noindent módulo de compras.\par
+\noindent PND-05 Crédito con\par
+\noindent proveedores\par
+\noindent ¿Maneja crédito con algún\par
+\noindent proveedor?\par
+\noindent Definir las formas de\par
+\noindent pago de las compras.\par
+\noindent ID Tema Pregunta Motivo\par
+\noindent PND-06 Identificación\par
+\noindent de productos\par
+\noindent ¿Con qué datos se identifica cada\par
+\noindent producto (código interno, código\par
+\noindent de barras, nombre, marca, sabor),\par
+\noindent tanto en bebidas como en\par
+\noindent productos pequeños?\par
+\noindent Definir la búsqueda y el\par
+\noindent registro del catálogo.\par
+\noindent PND-07 Unidades de\par
+\noindent inventario\par
+\noindent Cuando compra por jabas, cajas o\par
+\noindent pacas, ¿el sistema debe sumar al\par
+\noindent inventario por unidades o por\par
+\noindent cajas?\par
+\noindent Definir la unidad de\par
+\noindent control del stock.\par
+\noindent PND-08 Precios de\par
+\noindent venta\par
+\noindent ¿Un producto tiene un único\par
+\noindent precio de venta o cambia según la\par
+\noindent cantidad (por mayor o por paca)?\par
+\noindent Definir la estructura de\par
+\noindent precios.\par
+\noindent PND-09 Fechas de\par
+\noindent vencimiento\par
+\noindent ¿Necesita registrar fechas de\par
+\noindent vencimiento de snacks y bebidas\par
+\noindent para recibir alertas?\par
+\noindent Evaluar alertas de\par
+\noindent caducidad.\par
+\noindent PND-10 Reportes ¿Qué información es la más\par
+\noindent importante en cada reporte y qué\par
+\noindent debe incluir el reporte de\par
+\noindent productos?\par
+\noindent Definir el contenido de\par
+\noindent los reportes.\par
+\noindent PND-11 Reportes de\par
+\noindent contactos\par
+\noindent ¿Necesita reportes de clientes y\par
+\noindent proveedores? ¿Qué información\par
+\noindent deben tener?\par
+\noindent Definir esos reportes.\par
+\noindent PND-12 Facturación y\par
+\noindent cuadro de caja\par
+\noindent ¿Puede compartir un ejemplo de\par
+\noindent cómo lleva la facturación\par
+\noindent electrónica, el cuadro de caja en\par
+\noindent Excel y las declaraciones?\par
+\noindent Entender el proceso\par
+\noindent actual frente al SRI.\par
+\noindent PND-13 Rol de\par
+\noindent contador\par
+\noindent ¿Qué permisos debe tener el\par
+\noindent contador y en qué se diferencia\par
+\noindent del administrador? ¿Necesita\par
+\noindent ingresar al sistema?\par
+\noindent En la Entrevista 3 se\par
+\noindent indicó que tiene los\par
+\noindent mismos permisos del\par
+\noindent administrador.\par
+\noindent ID Tema Pregunta Motivo\par
+\noindent PND-14 Diagramas de\par
+\noindent proceso\par
+\noindent ¿Los diagramas de proceso de\par
+\noindent cada módulo reflejan el\par
+\noindent funcionamiento esperado o\par
+\noindent requieren cambios?\par
+\noindent Validar los flujos antes\par
+\noindent de especificar\par
+\noindent requerimientos.\par
+\section*{16. Checklist final del documento v0.3}
+\noindent Antes de realizar la siguiente entrevista, comprobar:\par
+\noindent \(\checkmark\) El problema inicial está descrito.\par
+\noindent \(\checkmark\) El objetivo de la entrevista está definido.\par
+\noindent \(\checkmark\) El stakeholder está identificado.\par
+\noindent \(\checkmark\) Los temas que se investigarán están definidos.\par
+\noindent \(\checkmark\) La técnica de elicitación está justificada.\par
+\noindent \(\checkmark\) Los roles están asignados.\par
+\noindent \(\checkmark\) Existe un banco de preguntas.\par
+\noindent \(\checkmark\) Las preguntas están organizadas por temas.\par
+\noindent \(\checkmark\) Existen preguntas de profundización.\par
+\noindent \(\checkmark\) Se consideraron excepciones.\par
+\noindent \(\checkmark\) Se identificaron buenas prácticas.\par
+\noindent \(\checkmark\) Se identificaron posibles riesgos.\par
+\noindent \(\checkmark\) Se definieron preguntas pendientes.\par
+\noindent \(\square\) El documento fue revisado por otro equipo.\par
+\section*{17. Estado del documento}
+\noindent Versión: 0.3\par
+\noindent Estado: Resultados de la elicitación (Entrevista 3).\par
+\noindent Importante:\par
+\noindent Este documento consolida la planificación y los hallazgos obtenidos durante la Entrevista 3,\par
+\noindent manteniendo la estructura base de elicitación sin detallar aún la especificación definitiva de\par
+\noindent requerimientos.\par
+\noindent Las preguntas pendientes registradas en la Sección 15 servirán como base para la siguiente\par
+\noindent interacción con el stakeholder (Entrevista 4).\par
+\end{document}

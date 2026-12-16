@@ -1,0 +1,711 @@
+% Text extracted from the source PDF; original page layout is not retained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries DOCUMENTO DE ELICITACIÓN DE REQUERIMIENTOS}\\[0.5em]
+{\large Versión 0.2 --- Planificación y Validación de la Elicitación}
+\end{center}
+\medskip
+\section*{1. Información general del proyecto}
+\noindent Campo Información\par
+\noindent Nombre del proyecto Inventario E35\par
+\noindent Equipo Equipo N° 1\par
+\noindent Fecha 03/11/2026\par
+\noindent Versión del documento 0.2\par
+\noindent Stakeholder Caterine Parreño / Alex Mora\par
+\subsection*{1.1 Integrantes y roles}
+\noindent Integrante Rol dentro del\par
+\noindent equipo\par
+\noindent Responsabilidad durante la elicitación\par
+\noindent Gabriel\par
+\noindent Guambo\par
+\noindent SCRUM Master Planifica el trabajo, gestiona el flujo del equipo y\par
+\noindent mantiene informado al cliente o a los\par
+\noindent stakeholders.\par
+\noindent Naomi Vallejo Tester / Product\par
+\noindent Owner\par
+\noindent Revisa que el sistema funcione correctamente y\par
+\noindent sin errores antes de llegar al cliente.\par
+\noindent Katherine\par
+\noindent Santamaría\par
+\noindent Backend Desarrolla la lógica del sistema y la gestión de los\par
+\noindent datos.\par
+\noindent Paula Camacho Frontend Construye la parte visible del sistema, con la que\par
+\noindent interactúa la persona usuaria.\par
+\noindent Misael\par
+\noindent Quishpe\par
+\noindent Full Stack Cubre tanto frontend como backend, aportando\par
+\noindent flexibilidad al equipo.\par
+\noindent Doménica\par
+\noindent Viscarra\par
+\noindent Diseñadora\par
+\noindent UX/UI\par
+\noindent Define cómo se ve el sistema y cómo se comporta\par
+\noindent para quien lo usa.\par
+\section*{2. Contexto del proyecto}
+\subsection*{2.1 Descripción inicial}
+\noindent Conocer el proceso existente de inventario de la licorería E35; validar la propuesta de\par
+\noindent solución web (Inventario 35) y profundizar en las necesidades, reglas y restricciones\par
+\noindent presentes en el negocio que limitan las ventas diarias y el manejo de productos.\par
+\noindent ¿Qué problema general busca abordar el proyecto?\par
+\noindent El inventario llevado actualmente de forma manual presenta limitaciones operativas; la\par
+\noindent persona encargada experimenta complicaciones frecuentes al momento de ordenar y\par
+\noindent reponer los productos, lo que genera desabastecimiento, duplicación de pedidos y\par
+\noindent descuadres diarios en caja.\par
+\subsection*{2.2 Contexto}
+\noindent Describir el entorno en el que se presenta el problema.\par
+\noindent Considerar:\par
+\noindent Organización o contexto.\par
+\noindent Personas involucradas.\par
+\noindent Proceso actual conocido.\par
+\noindent Situación que motivó la propuesta.\par
+\noindent Información disponible hasta el momento.\par
+\noindent Descripción:\par
+\noindent La licorería E35 opera las 24 horas del día, los 7 días de la semana (24/7) y lleva un\par
+\noindent inventario manual que resulta cansado y confuso, donde se llega a omitir el pedido de\par
+\noindent productos necesarios para el stock y se dificulta el cuadre diario de caja. Tras la primera\par
+\noindent entrevista se propuso una aplicación web para reemplazar el registro manual, la cual fue\par
+\noindent sometida a validación en una segunda entrevista con las representantes del negocio.\par
+\subsection*{2.3 Situación actual conocida}
+\noindent ¿Qué conoce actualmente el equipo sobre el problema?\par
+\noindent Aspecto Información conocida Fuente\par
+\noindent Proceso actual En la licorería E35 se lleva a cabo un\par
+\noindent inventario manual para gestionar el stock y el\par
+\noindent control de entrada/salida de productos. El\par
+\noindent local atiende 24/7, cuenta con conexión a\par
+\noindent internet fija y estable (sin operación offline\par
+\noindent debido al alto uso de transferencias) y utiliza\par
+\noindent principalmente teléfono móvil\par
+\noindent complementado con portátil.\par
+\noindent Entrevistas 1 y 2\par
+\noindent realizadas a\par
+\noindent Caterine Parreño y\par
+\noindent María Parreño\par
+\noindent Actores\par
+\noindent involucrados\par
+\noindent Caterine Parreño (Administradora del\par
+\noindent negocio), María Parreño (Atención al cliente),\par
+\noindent Alex Mora (Stakeholder). Para el sistema se\par
+\noindent consideran 4 usuarios: 1 administrador con\par
+\noindent acceso total y 3 vendedores con acceso de\par
+\noindent visualización y facturación.\par
+\noindent Entrevistas 1 y 2\par
+\noindent con Stakeholders\par
+\noindent de la Licorería E35\par
+\noindent Problema\par
+\noindent observado\par
+\noindent El inventario manual resulta confuso, omite\par
+\noindent pedidos necesarios y mezcla gastos operativos\par
+\noindent menores (fundas, vasos, artículos de limpieza)\par
+\noindent con la caja diaria; además, se requiere\par
+\noindent conservar historial completo de productos sin\par
+\noindent eliminarlos.\par
+\noindent Observación y\par
+\noindent validación realizada\par
+\noindent en las entrevistas\par
+\noindent Consecuencias Desabastecimiento de productos clave,\par
+\noindent pérdida de ventas diarias, duplicación de\par
+\noindent compras y descuadres en el cierre de caja\par
+\noindent diario.\par
+\noindent Entrevista realizada\par
+\noindent al personal y\par
+\noindent administradora de\par
+\noindent la licorería E35\par
+\noindent Soluciones\par
+\noindent actuales\par
+\noindent El personal comunica verbalmente o por\par
+\noindent mensajes de texto la falta de producto. Se\par
+\noindent validó una propuesta de página web\par
+\noindent (Inventario 35) con reportes diarios en PDF y\par
+\noindent Excel, alertas de stock mínimo y control por\par
+\noindent método de pago (efectivo, tarjeta de crédito y\par
+\noindent transferencia).\par
+\noindent Respuestas\par
+\noindent obtenidas\par
+\noindent mediante la\par
+\noindent Entrevista 2\par
+\section*{3. Objetivo de la elicitación}
+\subsection*{3.1 Objetivo general}
+\noindent Validar la propuesta de solución web (Inventario 35) con las representantes del negocio,\par
+\noindent precisando las reglas operativas, excepciones, roles de acceso y restricciones reales del\par
+\noindent sistema actual mediante una entrevista estructurada de validación.\par
+\noindent Objetivo del equipo:\par
+\noindent Desarrollar una plataforma web disponible 24/7 que permita el control del inventario,\par
+\noindent ventas, gastos de caja y reportes diarios de la licorería E35.\par
+\subsection*{3.2 Objetivos específicos}
+\noindent La elicitación deberá permitir:\par
+\begin{enumerate}[leftmargin=*]
+\item Validar las capacidades propuestas para consulta, registro y modificación de
+productos, categorías obligatorias, alertas de stock mínimo e ingresos por factura
+y toma física inicial manual.
+\item Precisar las reglas de negocio sobre historial de productos (no eliminación),
+devoluciones a proveedores con nota de crédito, anulación de ventas ante el SRI
+y separación entre gastos de caja e inventario.
+\item Confirmar los métodos de pago aceptados (efectivo, tarjeta de crédito y
+transferencia), los perfiles de acceso (1 administrador y 3 vendedores), la
+frecuencia diaria de reportes (PDF y Excel) y los dispositivos utilizados.
+\item Alcance de la elicitación
+\end{enumerate}
+\subsection*{4.1 Temas que se investigarán}
+\noindent Tema ¿Qué queremos conocer?\par
+\noindent Proceso\par
+\noindent actual\par
+\noindent ¿Cómo se realiza actualmente? Reemplazo del registro manual en\par
+\noindent cuadernos y hojas por una plataforma web; ingreso de mercadería\par
+\noindent mediante factura de proveedores e ingreso manual para toma física\par
+\noindent inicial.\par
+\noindent Actores ¿Quién participa? 4 usuarios en total: 1 administrador (acceso\par
+\noindent completo a todos los módulos) y 3 vendedores (acceso de\par
+\noindent visualización y facturación/ventas), además de los proveedores.\par
+\noindent Tema ¿Qué queremos conocer?\par
+\noindent Información ¿Qué datos se utilizan? Nombre, código, categoría obligatoria, precio\par
+\noindent de compra, precio de venta, stock mínimo, métodos de pago (efectivo,\par
+\noindent tarjeta de crédito y transferencia), notas de crédito y gastos de caja.\par
+\noindent Problemas ¿Qué dificultades existen? Pérdida de tiempo en conteos manuales,\par
+\noindent falta de alertas de stock mínimo, necesidad de conservar historial\par
+\noindent completo sin eliminar productos, separación de gastos menores de\par
+\noindent caja y restricciones del SRI al anular facturas.\par
+\noindent Necesidades ¿Qué debería mejorar? Reportes diarios de cierre de caja e inventario\par
+\noindent en PDF y Excel (XLS), pantalla de inicio con gráficas de ventas diarias,\par
+\noindent alertas visuales de stock mínimo, búsqueda por\par
+\noindent nombre/código/categoría y notificaciones de confirmación.\par
+\noindent Reglas ¿Qué condiciones deben cumplirse? Operación 24/7; no eliminar\par
+\noindent productos de la base para preservar su historial; devoluciones a\par
+\noindent proveedor solo con nota de crédito física; ventas anuladas devuelven\par
+\noindent stock sin sumarse a reportes (respetando reglas del SRI); gastos\par
+\noindent operativos van a caja y no al inventario.\par
+\noindent Excepciones ¿Qué ocurre cuando algo sale mal? Bajas de inventario por pérdida,\par
+\noindent rotura o deterioro con desglose en reportes; manejo de anulaciones\par
+\noindent frente a notas de crédito según el SRI; toma física inicial manual.\par
+\noindent Restricciones ¿Qué limitaciones existen? Uso principal en teléfono móvil y\par
+\noindent complementario en portátil; dependencia de conexión a internet fija y\par
+\noindent estable (sin modo offline por pagos con transferencia); gestión\par
+\noindent tributaria con el SRI pendiente de profundizar.\par
+\subsection*{4.2 Temas fuera del alcance inicial}
+\noindent Indicar qué aspectos no serán investigados en esta interacción.\par
+\noindent Tema Motivo\par
+\noindent Venta online / Comercio\par
+\noindent electrónico\par
+\noindent El sistema está diseñado con el fin de controlar el\par
+\noindent inventario, ventas presenciales y caja de la licorería E35.\par
+\noindent Tema Motivo\par
+\noindent Integración automática\par
+\noindent con sistema de\par
+\noindent proveedores externos\par
+\noindent Se requiere una coordinación técnica avanzada al igual\par
+\noindent que una infraestructura externa.\par
+\noindent Integración directa con\par
+\noindent el SRI en esta etapa\par
+\noindent Requiere análisis técnico y validación específica con otro\par
+\noindent stakeholder sobre facturación electrónica y notas de\par
+\noindent crédito.\par
+\noindent Estados financieros El sistema abarca la gestión operativa del inventario,\par
+\noindent entradas/salidas, gastos de caja, cierre diario y alertas de\par
+\noindent stock, dejando los estados financieros contables para\par
+\noindent etapas futuras.\par
+\section*{5. Stakeholder}
+\subsection*{5.1 Identificación}
+\noindent Nombre Rol Organización Relación con el\par
+\noindent proceso\par
+\noindent Nivel de\par
+\noindent conocimiento\par
+\noindent Caterine\par
+\noindent Parreño\par
+\noindent Administradora de\par
+\noindent la licorería\par
+\noindent Licorería Administración Alto\par
+\noindent María\par
+\noindent Parreño\par
+\noindent Personal Licorería Atención al\par
+\noindent cliente\par
+\noindent Alto\par
+\noindent Alex Mora Personal Licorería Stakeholder Medio\par
+\subsection*{5.2 Información que se espera obtener del stakeholder}
+\noindent El equipo considera que el stakeholder puede proporcionar información relacionada\par
+\noindent con:\par
+\noindent Proceso actual y validación de la propuesta web.\par
+\noindent Problemas y cuellos de botella operativos.\par
+\noindent Necesidades de reportes, gráficas y alertas.\par
+\noindent Actores, roles y permisos de acceso.\par
+\noindent Reglas de negocio (historial, devoluciones, gastos de caja).\par
+\noindent Excepciones (bajas por pérdida/deterioro, anulaciones).\par
+\noindent Restricciones (conectividad, dispositivos, normativa SRI).\par
+\noindent Prioridades y expectativas de uso diario.\par
+\section*{6. Técnica de elicitación}
+\subsection*{6.1 Técnica seleccionada}
+\noindent Técnica principal: Entrevista\par
+\noindent La entrevista es una técnica ideal para el proyecto ya que permite una interacción\par
+\noindent directa con los Stakeholders y esto facilita:\par
+\noindent Profundizar: Validar con la administradora y el personal si las funcionalidades\par
+\noindent propuestas responden a la realidad diaria del negocio.\par
+\noindent Aclaración en tiempo real: Realizar preguntas de profundización sobre\par
+\noindent excepciones concretas (anulaciones, gastos de caja, toma física inicial y notas de\par
+\noindent crédito) para evitar ambigüedades.\par
+\noindent Comprensión de expectativas: Confirmar prioridades visuales, formatos de\par
+\noindent reporte, dispositivos de uso y permisos de cada rol.\par
+\subsection*{6.2 Técnicas complementarias}
+\noindent \(\checkmark\)  Observación.\par
+\noindent \(\square\)  Cuestionario.\par
+\noindent \(\checkmark\)  Análisis documental.\par
+\noindent \(\square\)  Brainstorming.\par
+\noindent \(\square\)  Workshop.\par
+\noindent \(\square\)  Prototipado.\par
+\noindent \(\checkmark\)  Otra: Entrevista semiestructurada de validación.\par
+\noindent Justificación:\par
+\noindent Observación: Permitió identificar la dinámica real de atención, la prioridad del\par
+\noindent uso desde teléfono móvil y la necesidad de una interfaz ágil con gráficas de\par
+\noindent ventas diarias al inicio.\par
+\noindent Análisis documental: Se confirmó el uso de facturas de proveedores para el\par
+\noindent ingreso de mercadería, facturas de gastos operativos del local y notas de crédito\par
+\noindent físicas para devoluciones, además del compromiso de entregar el listado\par
+\noindent completo de productos con sus stocks mínimos.\par
+\noindent Entrevista semiestructurada de validación: Se presentó de forma ordenada cada\par
+\noindent capacidad de la solución web propuesta y se formularon preguntas de\par
+\noindent seguimiento ante las aclaraciones de las entrevistadas sobre historial, SRI, gastos\par
+\noindent de caja y conectividad.\par
+\section*{7. Plan de la entrevista}
+\noindent Elemento Planificación\par
+\noindent Fecha 03/11/2026\par
+\noindent Hora 21:00 pm - 22:00 pm\par
+\noindent Duración 60 minutos\par
+\noindent Modalidad Virtual\par
+\noindent Entrevistado Caterine Parreño / María Parreño\par
+\noindent Entrevistadores Paula Camacho (Moderadora)\par
+\noindent Responsable de dirigir Paula Camacho\par
+\noindent Responsable de registrar Misael Quishpe\par
+\noindent Responsable de controlar tiempo Naomi Vallejo\par
+\section*{8. Roles durante la entrevista}
+\noindent Definir qué integrante será responsable de cada actividad.\par
+\noindent Responsabilidad Integrante\par
+\noindent Dirigir la entrevista Paula Camacho\par
+\noindent Realizar preguntas Paula Camacho\par
+\noindent Tomar notas Misael Quishpe\par
+\noindent Controlar el tiempo Naomi Vallejo\par
+\noindent Registrar información importante Naomi Vallejo, Katherine Santamaría\par
+\noindent Observar y detectar temas pendientes Doménica Viscarra, Gabriel Guambo\par
+\noindent Nota: los roles pueden combinarse cuando sea necesario.\par
+\section*{9. Estructura de la entrevista}
+\noindent La entrevista se organizará en las siguientes etapas:\par
+\subsection*{9.1 Introducción}
+\noindent Saludo y presentación (Diálogo entrevista virtual):\par
+\noindent Paula Camacho (Moderadora --- Equipo entrevistador): Presentación de la entrevista\par
+\noindent de validación para la solución web propuesta (Inventario 35), orientada a reemplazar el\par
+\noindent registro manual de inventario, optimizar el tiempo del personal y confirmar si las\par
+\noindent capacidades planteadas cubren las necesidades reales del negocio.\par
+\noindent Caterine Parreño y María Parreño (Representantes del negocio): Confirmación de\par
+\noindent disponibilidad y participación en la validación punto por punto.\par
+\subsection*{9.2 Comprensión del contexto}
+\noindent Investigar:\par
+\noindent ¿El negocio requiere disponibilidad continua del sistema?\par
+\noindent Sí, la licorería opera 24 horas al día, los 7 días de la semana (24/7), por lo que el\par
+\noindent sistema debe estar disponible de manera continua.\par
+\noindent ¿Qué dispositivos y conectividad utilizan para operar?\par
+\noindent El dispositivo más utilizado es el teléfono móvil, complementado con computadora\par
+\noindent portátil. Además, requieren una conexión a internet fija y estable en todo momento\par
+\noindent (sin modo offline), ya que un alto porcentaje de clientes paga mediante transferencia\par
+\noindent bancaria.\par
+\noindent ¿Cuántas personas tendrán acceso al sistema y con qué roles?\par
+\noindent Cuatro personas en total: 1 usuario administrador con acceso completo a todos los\par
+\noindent módulos (ingresos, edición, configuración y reportes) y 3 usuarios vendedores con\par
+\noindent acceso de visualización y facturación/ventas.\par
+\subsection*{9.3 Identificación de problemas}
+\noindent Investigar:\par
+\noindent ¿Qué problema surge si se permite eliminar productos sin movimientos?\par
+\noindent Las representantes rechazaron la eliminación de productos porque necesitan conservar\par
+\noindent un historial completo de todos los artículos, incluso si ya no se comercializan o no\par
+\noindent tienen movimiento.\par
+\noindent ¿Qué confusión existe respecto a los gastos operativos del local?\par
+\noindent Compras menores como fundas, vasos o materiales de limpieza cuentan con facturas de\par
+\noindent gastos que afectan a la caja diaria, pero no deben ingresar al inventario de mercadería.\par
+\noindent ¿Qué dificultad tributaria aparece al anular ventas?\par
+\noindent Ante el SRI, las facturas emitidas a consumidor final no pueden anularse directamente;\par
+\noindent únicamente proceden notas de crédito cuando existe un nombre y número de cédula\par
+\noindent registrados, lo cual requiere análisis específico en una siguiente sesión.\par
+\subsection*{9.4 Identificación de necesidades}
+\noindent Investigar:\par
+\noindent ¿Qué operaciones básicas de catálogo necesitan?\par
+\noindent Consultar productos, registrar nuevos productos (nombre, categoría, precio de compra\par
+\noindent y precio de venta), modificar datos y precios, crear categorías y asignar\par
+\noindent obligatoriamente una categoría a cada producto, además de buscar por nombre, código\par
+\noindent y categoría.\par
+\noindent ¿Cómo desean gestionar el stock mínimo y las alertas?\par
+\noindent Configurar el umbral de stock mínimo por cada producto y resaltar visualmente en la\par
+\noindent pantalla principal aquellos productos cuyo stock sea igual o menor al mínimo\par
+\noindent establecido, junto con notificaciones visuales de confirmación al completar registros.\par
+\noindent ¿Qué reportes, formatos y vista inicial prefieren?\par
+\noindent Generar reportes diarios de movimientos de inventario (incluyendo desglose de bajas\par
+\noindent por pérdida, rotura o deterioro) y cierre de caja diario en formatos PDF y Excel (XLS). Al\par
+\noindent ingresar al sistema, prefieren visualizar primero una pantalla de inicio con gráficas de\par
+\noindent ventas diarias antes del resto de la información.\par
+\noindent ¿Qué medios de pago y entradas de mercadería deben registrarse?\par
+\noindent Registrar ventas únicamente en efectivo, tarjeta de crédito y transferencia; registrar el\par
+\noindent ingreso de mercadería por factura de proveedores y contar con ingreso manual para la\par
+\noindent toma física inicial de productos.\par
+\subsection*{9.5 Excepciones y reglas}
+\noindent Investigar:\par
+\noindent ¿Qué ocurre al anular una venta o registrar bajas de inventario?\par
+\noindent Una venta anulada no se borra del sistema: permanece marcada como anulada,\par
+\noindent devuelve el stock al inventario y no se suma en los reportes (sujeto a las reglas del SRI\par
+\noindent sobre consumidor final y notas de crédito). Las pérdidas, roturas o deterioros deben\par
+\noindent registrarse como bajas de inventario con desglose en reportes.\par
+\noindent ¿Qué regla aplica para devoluciones a proveedores?\par
+\noindent Las devoluciones a proveedores se realizan únicamente mediante el documento físico\par
+\noindent de nota de crédito; no se puede devolver mercadería sin dicho respaldo.\par
+\noindent ¿Qué regla aplica para los gastos que no son de inventario?\par
+\noindent Los gastos operativos del local (fundas, vasos, materiales de limpieza) se registran como\par
+\noindent gastos de caja diaria y nunca como ingreso al inventario.\par
+\subsection*{9.6 Cierre}
+\noindent Resumir lo entendido:\par
+\noindent La licorería E35 opera 24/7, atiende con 4 usuarios (1 administrador y 3 vendedores),\par
+\noindent utiliza principalmente teléfono móvil y portátil con internet fijo y estable, y acepta\par
+\noindent pagos únicamente en efectivo, tarjeta de crédito y transferencia. Se validaron las\par
+\noindent capacidades de gestión de catálogo sin eliminación de productos, alertas de stock\par
+\noindent mínimo, ingreso por factura y toma física inicial, devoluciones con nota de crédito, bajas\par
+\noindent por deterioro/pérdida, gastos de caja separados del inventario, cierre de caja diario,\par
+\noindent gráficas iniciales de ventas diarias y exportación de reportes en PDF y Excel.\par
+\noindent Confirmar información importante:\par
+\noindent Las representantes del negocio confirmaron que facilitarán el detalle completo de su\par
+\noindent inventario actual junto con los stocks mínimos de cada producto para configurar las\par
+\noindent alertas del sistema.\par
+\noindent Preguntar si existe algún aspecto relevante que no haya sido tratado:\par
+\noindent Las entrevistadas indicaron no tener observaciones adicionales en la sesión y\par
+\noindent agradecieron al equipo entrevistador.\par
+\noindent Identificar temas que deberán investigarse posteriormente:\par
+\noindent Para la siguiente entrevista queda pendiente profundizar en la gestión de descuentos, el\par
+\noindent funcionamiento operativo de apertura y cierre de caja en horario 24/7 (madrugada), el\par
+\noindent manejo de faltantes o sobrantes, las devoluciones de clientes, los retiros de dinero de\par
+\noindent caja, los pagos divididos con cálculo de vuelto y el manejo de facturación electrónica,\par
+\noindent SRI y datos de clientes y proveedores.\par
+\section*{10. Banco de preguntas}
+\subsection*{10.1 Contexto}
+\noindent ID Pregunta Objetivo\par
+\noindent P-01 ¿Cuál es el dispositivo que utiliza más:\par
+\noindent computadora de escritorio, portátiles o\par
+\noindent teléfono?\par
+\noindent Identificar la plataforma\par
+\noindent principal de uso\par
+\noindent P-02 ¿Cuentan con una buena conexión a internet\par
+\noindent estable o hay situaciones en donde utilizarían el\par
+\noindent sistema sin conexión?\par
+\noindent Identificar restricciones y\par
+\noindent necesidades de\par
+\noindent conectividad\par
+\noindent P-03 ¿Cuántas personas en total tendrían acceso al\par
+\noindent sistema y qué permisos requiere cada rol?\par
+\noindent Identificar usuarios y\par
+\noindent niveles de acceso\par
+\noindent P-04 ¿El negocio requiere que el sistema esté\par
+\noindent disponible las 24 horas del día?\par
+\noindent Confirmar horario operativo\par
+\noindent y disponibilidad\par
+\subsection*{10.2 Problemas}
+\noindent ID Pregunta Objetivo\par
+\noindent P-05 ¿Desea permitir la eliminación permanente de\par
+\noindent productos que no registran transacciones ni\par
+\noindent movimientos?\par
+\noindent Validar la necesidad de\par
+\noindent conservar historial\par
+\noindent completo\par
+\noindent P-06 ¿Cómo se registran los gastos que no corresponden\par
+\noindent a pedidos de proveedores, como compras de\par
+\noindent insumos menores para el local?\par
+\noindent Evitar confusión entre\par
+\noindent gastos de caja e\par
+\noindent inventario\par
+\subsection*{10.3 Necesidades}
+\noindent ID Pregunta Objetivo\par
+\noindent P-07 ¿El sistema debe permitir consultar, registrar y\par
+\noindent modificar productos (incluyendo precio) y asignar\par
+\noindent obligatoriamente una categoría?\par
+\noindent Validar gestión básica del\par
+\noindent catálogo\par
+\noindent P-08 ¿En qué formato desea obtener el reporte de\par
+\noindent movimientos del inventario (PDF o Excel/XLS)?\par
+\noindent Definir formatos de\par
+\noindent exportación\par
+\noindent ID Pregunta Objetivo\par
+\noindent P-09 ¿Considera necesario generar el reporte de cierre\par
+\noindent de caja e inventario de manera diaria, semanal o\par
+\noindent mensual?\par
+\noindent Definir periodicidad de\par
+\noindent los reportes\par
+\noindent P-10 ¿Prefiere ver primero una pantalla de inicio con\par
+\noindent resumen visual (gráficos y avisos) o una lista\par
+\noindent completa de inventario?\par
+\noindent Definir la vista principal\par
+\noindent del sistema\par
+\noindent P-11 ¿Le gustaría resaltar visualmente en la pantalla\par
+\noindent principal los productos en stock mínimo y recibir\par
+\noindent notificaciones de confirmación?\par
+\noindent Validar alertas visuales y\par
+\noindent retroalimentación\par
+\subsection*{10.4 Proceso y comportamiento}
+\noindent ID Pregunta Objetivo\par
+\noindent P-12 ¿El ingreso de mercadería se realizará por\par
+\noindent factura de proveedores o también de manera\par
+\noindent manual?\par
+\noindent Definir flujos de entrada al\par
+\noindent inventario\par
+\noindent P-13 ¿El sistema debe permitir registrar ventas y\par
+\noindent mostrarlas por métodos de pago? ¿Cuáles\par
+\noindent métodos utilizan?\par
+\noindent Validar flujo de ventas y\par
+\noindent medios de pago\par
+\noindent P-14 ¿Qué debe suceder en el sistema al anular una\par
+\noindent venta respecto al stock y los reportes?\par
+\noindent Comprender\par
+\noindent comportamiento de\par
+\noindent anulaciones\par
+\subsection*{10.5 Reglas y restricciones}
+\noindent ID Pregunta Objetivo\par
+\noindent P-15 ¿Cómo se realizan las devoluciones de productos a los\par
+\noindent proveedores y qué documento se exige?\par
+\noindent Identificar regla de\par
+\noindent nota de crédito\par
+\noindent P-16 ¿Qué validaciones o restricciones existen frente al SRI\par
+\noindent para la anulación de facturas y notas de crédito?\par
+\noindent Identificar\par
+\noindent restricciones\par
+\noindent tributarias\par
+\noindent ID Pregunta Objetivo\par
+\noindent P-17 ¿Se debe incluir bajas de inventario por pérdida, rotura\par
+\noindent o deterioro con desglose en reportes y credenciales de\par
+\noindent inicio de sesión?\par
+\noindent Validar reglas de\par
+\noindent control y seguridad\par
+\subsection*{10.6 Preguntas de profundización}
+\noindent Estas preguntas se utilizaron durante la validación cuando una respuesta requirió mayor\par
+\noindent detalle:\par
+\noindent ¿Se puede modificar el precio y los datos del producto o solo los datos del\par
+\noindent producto?\par
+\noindent ¿Al ingresar mercadería por factura de proveedores, también se requiere ingreso\par
+\noindent manual para la toma física inicial?\par
+\noindent ¿Los gastos de compras para el local (vasos, fundas, materiales de limpieza)\par
+\noindent ingresan al inventario o únicamente a la caja diaria?\par
+\noindent ¿Nos pueden compartir el registro de los artículos donde ya tengan claro su\par
+\noindent número mínimo para configurar las alertas del sistema?\par
+\section*{11. Buenas prácticas consideradas}
+\noindent Buena práctica ¿Cómo la aplicaremos?\par
+\noindent Utilizar preguntas\par
+\noindent abiertas\par
+\noindent Formular preguntas amplias sobre excepciones operativas\par
+\noindent para obtener explicaciones detalladas.\par
+\noindent No asumir\par
+\noindent información\par
+\noindent Confirmar formatos de reporte, dispositivos de uso y métodos\par
+\noindent de pago sin dar por sentadas las opciones.\par
+\noindent Escuchar\par
+\noindent activamente\par
+\noindent Prestar atención sin interrumpir mientras las entrevistadas\par
+\noindent explican reglas como el historial o el uso de notas de crédito.\par
+\noindent Solicitar ejemplos Pedir casos concretos, como los gastos menores de caja\par
+\noindent (fundas, vasos) o la toma física inicial.\par
+\noindent Realizar preguntas\par
+\noindent de seguimiento\par
+\noindent Usar repreguntas de profundización para aclarar dudas sobre\par
+\noindent facturas, SRI y roles de usuario.\par
+\noindent Investigar\par
+\noindent excepciones\par
+\noindent Averiguar qué ocurre ante anulaciones, devoluciones a\par
+\noindent proveedores y bajas por pérdida o deterioro.\par
+\noindent Buena práctica ¿Cómo la aplicaremos?\par
+\noindent Evitar imponer\par
+\noindent soluciones\par
+\noindent Permitir que la representante rechace propuestas (como la\par
+\noindent eliminación de productos) y ajuste el alcance según su\par
+\noindent necesidad real.\par
+\noindent Confirmar\par
+\noindent información\par
+\noindent Repetir y validar las respuestas clave para evitar\par
+\noindent malentendidos.\par
+\noindent Registrar\par
+\noindent información\par
+\noindent Tomar apuntes completos durante toda la entrevista virtual.\par
+\noindent Mantener\par
+\noindent neutralidad\par
+\noindent Consultar preferencias visuales y operativas sin sesgar la\par
+\noindent elección de la entrevistada.\par
+\section*{12. Riesgos durante la elicitación}
+\noindent Identificar posibles dificultades.\par
+\noindent Riesgo Consecuencia Acción preventiva\par
+\noindent El stakeholder\par
+\noindent proporciona información\par
+\noindent incompleta\par
+\noindent Requerimientos\par
+\noindent ambiguos\par
+\noindent Realizar preguntas de\par
+\noindent profundización\par
+\noindent El equipo asume una\par
+\noindent solución\par
+\noindent Requerimientos\par
+\noindent sesgados\par
+\noindent Validar cada propuesta y aceptar\par
+\noindent correcciones del stakeholder\par
+\noindent Falta de tiempo Temas sin investigar Priorizar preguntas y registrar\par
+\noindent temas pendientes para la\par
+\noindent siguiente entrevista\par
+\noindent Respuestas\par
+\noindent contradictorias\par
+\noindent Requerimientos\par
+\noindent inconsistentes\par
+\noindent Registrar y solicitar aclaración (ej.\par
+\noindent horario de atención)\par
+\noindent Se pierde información Información no\par
+\noindent trazable\par
+\noindent Asignar responsable de\par
+\noindent documentación\par
+\section*{13. Criterios para finalizar la entrevista}
+\noindent La entrevista no necesariamente termina cuando se acaban las preguntas.\par
+\noindent Antes de finalizar, el equipo deberá verificar:\par
+\noindent \(\checkmark\)  Comprendemos el problema principal.\par
+\noindent \(\checkmark\)  Identificamos los actores principales.\par
+\noindent \(\checkmark\)  Comprendemos el proceso actual.\par
+\noindent \(\checkmark\)  Identificamos las principales dificultades.\par
+\noindent \(\checkmark\)  Identificamos necesidades.\par
+\noindent \(\checkmark\)  Identificamos reglas de negocio relevantes.\par
+\noindent \(\checkmark\)  Identificamos restricciones conocidas.\par
+\noindent \(\checkmark\)  Investigamos situaciones excepcionales.\par
+\noindent \(\checkmark\)  Registramos información que requiere aclaración.\par
+\noindent \(\checkmark\)  Confirmamos con el stakeholder los puntos principales.\par
+\section*{14. Preparación para el análisis posterior}
+\noindent Después de la entrevista, la información será organizada en una nueva versión del\par
+\noindent documento.\par
+\noindent El equipo deberá transformar progresivamente:\par
+\noindent Información obtenida\par
+\noindent \(\downarrow\)\par
+\noindent Problemas identificados\par
+\noindent \(\downarrow\)\par
+\noindent Necesidades\par
+\noindent \(\downarrow\)\par
+\noindent Requerimientos\par
+\noindent \(\downarrow\)\par
+\noindent Validación\par
+\noindent \(\downarrow\)\par
+\noindent Priorización\par
+\section*{15. Preguntas pendientes antes de la entrevista}
+\noindent Registrar aspectos que el equipo considera importantes pero que todavía necesita\par
+\noindent investigar en la próxima entrevista (Entrevista 3).\par
+\noindent ID Tema Pregunta Motivo\par
+\noindent PND-01 Descuentos y\par
+\noindent promociones\par
+\noindent ¿Se manejan descuentos o\par
+\noindent promociones aplicables al\par
+\noindent momento del cobro y quién\par
+\noindent tiene autorización para\par
+\noindent aplicarlos?\par
+\noindent Es necesario definir si el\par
+\noindent vendedor puede\par
+\noindent modificar precios o si\par
+\noindent requiere autorización del\par
+\noindent administrador.\par
+\noindent PND-02 Apertura y\par
+\noindent cierre de caja\par
+\noindent 24/7\par
+\noindent ¿Cómo se maneja la apertura\par
+\noindent y cierre de caja considerando\par
+\noindent las ventas de madrugada y si\par
+\noindent se exige un fondo inicial fijo o\par
+\noindent variable por turno?\par
+\noindent Al operar 24/7, el cierre\par
+\noindent no sigue un horario\par
+\noindent tradicional de un solo día\par
+\noindent calendario.\par
+\noindent PND-03 Cuadre de caja\par
+\noindent y diferencias\par
+\noindent ¿Cómo se gestionan los\par
+\noindent faltantes o sobrantes al\par
+\noindent cuadrar la caja, cómo se\par
+\noindent investiga el error y quién\par
+\noindent asume la diferencia?\par
+\noindent Se requiere conocer el\par
+\noindent proceso de conteo por\par
+\noindent denominaciones y la\par
+\noindent trazabilidad de\par
+\noindent descuadres.\par
+\noindent PND-04 Devoluciones\par
+\noindent de clientes\par
+\noindent Si un cliente devuelve un\par
+\noindent producto o realiza un cambio,\par
+\noindent ¿cómo se ajusta el dinero y\par
+\noindent cómo se notifica al inventario\par
+\noindent si vuelve disponible o\par
+\noindent dañado?\par
+\noindent En la Entrevista 2 solo se\par
+\noindent abordaron devoluciones a\par
+\noindent proveedores, quedando\par
+\noindent pendiente el flujo con\par
+\noindent clientes.\par
+\noindent PND-05 Retiros de\par
+\noindent dinero de caja\par
+\noindent ¿Se realizan retiros de dinero\par
+\noindent de la caja durante la jornada\par
+\noindent y cómo se registra esa salida\par
+\noindent (consumo interno o pago a\par
+\noindent proveedores)?\par
+\noindent Se necesita precisar el\par
+\noindent detalle que debe registrar\par
+\noindent el módulo de gastos.\par
+\noindent ID Tema Pregunta Motivo\par
+\noindent PND-06 Flujo de venta y\par
+\noindent pagos divididos\par
+\noindent ¿Qué pasos previos son\par
+\noindent obligatorios antes de la\par
+\noindent primera venta del día, cómo\par
+\noindent se registra un pago dividido\par
+\noindent (efectivo, transferencia,\par
+\noindent tarjeta) y cómo se calcula el\par
+\noindent vuelto?\par
+\noindent En horas pico el vendedor\par
+\noindent necesita agilidad sin\par
+\noindent depender de cálculos\par
+\noindent manuales externos.\par
+\noindent PND-07 Facturación, SRI\par
+\noindent y protección de\par
+\noindent datos\par
+\noindent ¿Cómo se gestionarán las\par
+\noindent facturas electrónicas, notas\par
+\noindent de crédito ante el SRI y el\par
+\noindent registro de datos de clientes\par
+\noindent y proveedores?\par
+\noindent En la Entrevista 2 surgió\par
+\noindent la restricción del SRI y es\par
+\noindent necesario aclarar el flujo\par
+\noindent de datos bajo la\par
+\noindent normativa vigente.\par
+\section*{16. Checklist final del documento v0.2}
+\noindent Antes de realizar la siguiente entrevista, comprobar:\par
+\noindent \(\checkmark\)  El problema inicial está descrito.\par
+\noindent \(\checkmark\)  El objetivo de la entrevista está definido.\par
+\noindent \(\checkmark\)  El stakeholder está identificado.\par
+\noindent \(\checkmark\)  Los temas que se investigarán están definidos.\par
+\noindent \(\checkmark\)  La técnica de elicitación está justificada.\par
+\noindent \(\checkmark\)  Los roles están asignados.\par
+\noindent \(\checkmark\)  Existe un banco de preguntas.\par
+\noindent \(\checkmark\)  Las preguntas están organizadas por temas.\par
+\noindent \(\checkmark\)  Existen preguntas de profundización.\par
+\noindent \(\checkmark\)  Se consideraron excepciones.\par
+\noindent \(\checkmark\)  Se identificaron buenas prácticas.\par
+\noindent \(\checkmark\)  Se identificaron posibles riesgos.\par
+\noindent \(\checkmark\)  Se definieron preguntas pendientes.\par
+\noindent \(\checkmark\)  El documento fue revisado por otro equipo.\par
+\section*{17. Estado del documento}
+\noindent Versión: 0.2\par
+\noindent Estado: Validación de la elicitación (Entrevista 2).\par
+\noindent Importante:\par
+\noindent Este documento consolida la planificación y los hallazgos obtenidos durante la\par
+\noindent Entrevista 2 de validación, manteniendo la estructura base de elicitación sin detallar aún\par
+\noindent la especificación definitiva de requerimientos.\par
+\noindent Las preguntas pendientes registradas en la Sección 15 servirán como base para la\par
+\noindent siguiente interacción con el stakeholder (Entrevista 3).\par
+\end{document}
