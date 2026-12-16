@@ -27,7 +27,7 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 
 | Versión | Fecha | Autor | Descripción del cambio | Tarea Jira |
 |---|---|---|---|---|
-| 0.1 | [16/12/2026] | [Naomi Vallejo] | Elaboracion inicial del documento: Punto 1: Introduccion y Punto 2: Insumos de la estimación | [PROY-00] |
+| 0.1 | [16/12/2026] | [Naomi Vallejo] | Elaboracion inicial del documento: Punto 1: Introduccion y Punto 2: Insumos de la estimación | [IR1-51] |
 | | | | | |
 
 ---
