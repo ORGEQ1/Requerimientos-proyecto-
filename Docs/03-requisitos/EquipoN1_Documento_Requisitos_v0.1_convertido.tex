@@ -1,0 +1,784 @@
+% Text extracted from the source PDF; original page layout is not retained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries DOCUMENTO DE REQUISITOS v0.1}
+\end{center}
+\medskip
+\noindent Asignatura Ingeniería de Requerimientos\par
+\noindent Proyecto Inventario E35\par
+\noindent Equipo Equipo N° 1\par
+\noindent Integrantes\par
+\noindent Gabriel Guambo - SCRUM Master\par
+\noindent Naomi Vallejo - Tester/Product Owner\par
+\noindent Katherine Santamaria - Backend\par
+\noindent Paula Camacho - Frontend\par
+\noindent Misael Quishpe -- Full Stack\par
+\noindent Doménica Viscarra - Diseñadora UX/UI.\par
+\noindent Alex Mora - Stakeholder\par
+\noindent Stakeholder principal Caterine Parreño / Administradora del negocio\par
+\noindent Versión 0.1\par
+\noindent Fecha 03/11/2026\par
+\noindent Estado Borrador --- Pendiente de validación\par
+\section*{1. Control de versiones}
+\noindent Versión Fecha Responsable Descripción\par
+\noindent 0.1  16/10/2026 Equipo Primera versión de requisitos obtenidos mediante\par
+\noindent el proceso de elicitación\par
+\noindent 0.2  20/10/2026  Equipo\par
+\noindent Segunda versión de requisitos obtenidos mediante\par
+\noindent el proceso de Levantamiento de Requerimientos\par
+\noindent 0.3  03/11/2026  Equipo\par
+\noindent Tercera versión de Requisitos v0.1, complemento\par
+\noindent del Project Charter, elaborado por el equipo.\par
+\section*{2. Relación con el Project Charter}
+\subsection*{2.1 Propósito}
+\noindent Este documento complementa el Project Charter mediante la identificación y documentación inicial\par
+\noindent de los requisitos que deberá satisfacer la solución propuesta.\par
+\subsection*{2.2 Relación con el Charter}
+\noindent El Project Charter define principalmente:\par
+\begin{itemize}[leftmargin=*]
+\item problema;
+\item necesidad;
+\item objetivo;
+\item alcance inicial;
+\item stakeholders;
+\item contexto del proyecto.
+\end{itemize}
+\noindent El presente documento profundiza en:\par
+\begin{itemize}[leftmargin=*]
+\item requisitos de negocio;
+\item requisitos funcionales;
+\item requisitos no funcionales;
+\item reglas de negocio;
+\item trazabilidad de los requisitos.
+\end{itemize}
+\noindent Importante: los requisitos contenidos en esta versión aún no han sido validados formalmente por\par
+\noindent el stakeholder.\par
+\section*{3. Contexto del proyecto}
+\subsection*{3.1 Problema}
+\noindent Descripción\par
+\noindent El inventario llevado actualmente presenta limitaciones operativas, la persona encargada\par
+\noindent experimente complicaciones frecuentes al momento de ordenar y reponer los productos, lo que\par
+\noindent genera desabastecimiento.\par
+\subsection*{3.2 Necesidad}
+\noindent Descripción\par
+\noindent Desarrollar un sistema de inventario digitalizado basado en una página web para automatizar los\par
+\noindent procesos de la licenciaría, que permita registrar de manera sencilla la entrada y salida de productos\par
+\noindent necesarios en la licorería además de evitar desabastecimientos.\par
+\subsection*{3.3 Objetivo}
+\noindent Descripción\par
+\noindent Desarrollar una plataforma digital para el control del inventario de la licorería E35 que registre la\par
+\noindent entrada y salida de productos y notifique a los dueños la falta de stock mediante alertas de\par
+\noindent productos por acabarse, evitando así pérdidas en las ventas semanales.\par
+\subsection*{3.4 Solución propuesta}
+\noindent Descripción\par
+\noindent Una página web que reemplace el registro manual de inventario, mejorando la organización de\par
+\noindent productos y optimizando el tiempo de las personas involucradas.\par
+\section*{4. Stakeholders relacionados con los requisitos}
+\noindent ID Stakeholder Rol Interés / necesidad\par
+\noindent ST-01 Caterine Parreño Administradora del\par
+\noindent negocio\par
+\noindent Supervisar las ventas, controlar el\par
+\noindent inventario y generar reportes\par
+\noindent ST-02 María Parreño Atención del cliente Registrar pedidos y ventas, verificar\par
+\noindent disponibilidad de los productos\par
+\noindent ST-03  Alex Mora Stakeholder Especificaciones claras y requerimientos\par
+\noindent viables\par
+\section*{5. Requisitos de negocio}
+\noindent ID Descripción (objetivo o necesidad de\par
+\noindent negocio)\par
+\noindent Fuente Prioridad Estado\par
+\noindent RB-01 Control del stock en tiempo real mediante\par
+\noindent un registro digital y alertas de stock mínimo\par
+\noindent Entrevista 3 Pendiente  Validado\par
+\noindent RB-02 Registrar las ventas con múltiples formas\par
+\noindent de pago y realizar el cierre de caja diario\par
+\noindent Entrevista 3 Pendiente Validado\par
+\noindent RB-03 Operar el sistema de manera\par
+\noindent ininterrumpida desde teléfonos móviles y\par
+\noindent laptops\par
+\noindent Entrevista 3 Pendiente Validado\par
+\noindent RB-04 Separación de gastos operativos de caja\par
+\noindent con el control del inventario\par
+\noindent Entrevista 3 Pendiente\par
+\noindent Validado\par
+\noindent RB-05 Respaldar la base de datos diariamente Entrevista 3 Pendiente\par
+\noindent Validado\par
+\section*{6. Requisitos funcionales}
+\subsection*{6.1 Convención de identificación}
+\noindent Los requisitos funcionales se identifican como RF-01, RF-02, RF-03, etc.\par
+\subsection*{6.2 Matriz de requisitos funcionales}
+\noindent ID Requisito funcional Actor / usuario Fuente Estado\par
+\noindent RF-01  El sistema deberá permitir al usuario\par
+\noindent consultar los productos del\par
+\noindent inventario.\par
+\noindent Administrador  Entrevista 2 Validado\par
+\noindent RF-02 El sistema deberá permitir al\par
+\noindent administrador registrar un producto\par
+\noindent nuevo en el inventario (Código,\par
+\noindent Descripción, Precio, Margen\par
+\noindent ganancia, Categoría, IVA, Stock\par
+\noindent mínimo).\par
+\noindent Administrador\par
+\noindent Entrevista 3 Validado\par
+\noindent RF-03  El sistema deberá permitir al\par
+\noindent administrador modificar los datos de\par
+\noindent un producto.\par
+\noindent Administrador  Entrevista 2\par
+\noindent Validado\par
+\noindent RF-04  El sistema deberá permitir al\par
+\noindent administrador crear categorías y\par
+\noindent asignar opcionalmente una categoría\par
+\noindent a cada producto\par
+\noindent Administrador  Entrevista 2\par
+\noindent Validado\par
+\noindent RF-05  El sistema deberá permitir al\par
+\noindent administrador configurar el umbral\par
+\noindent de stock mínimo de cada producto de\par
+\noindent forma individual y recibir una alerta\par
+\noindent al llegar al mínimo.\par
+\noindent Administrador  Entrevista 2\par
+\noindent Validado\par
+\noindent RF-06 El sistema deberá mostrar el reporte\par
+\noindent de movimientos del inventario en\par
+\noindent documento XLS y PDF\par
+\noindent Administrador  Entrevista 2  Validado\par
+\noindent RF-07 El sistema deberá permitir registrar\par
+\noindent el ingreso de la mercadería\par
+\noindent entregada por los proveedores.\par
+\noindent Administrador  Entrevista 2\par
+\noindent Requiere\par
+\noindent modificación\par
+\noindent RF-08  El sistema deberá permitir registrar\par
+\noindent una venta y anularla.\par
+\noindent Administrador  Entrevista 2\par
+\noindent Validado\par
+\noindent RF-09  El sistema deberá mostrar al usuario\par
+\noindent las ventas por método de pago.\par
+\noindent Administrador  Entrevista 2\par
+\noindent Validado\par
+\noindent RF-10  El sistema deberá permitir registrar\par
+\noindent gastos que no correspondan a\par
+\noindent pedidos a proveedores\par
+\noindent Administrador  Entrevista 2\par
+\noindent Validado\par
+\noindent RF-11 El sistema deberá permitir realizar el\par
+\noindent cierre de caja y generar su reporte\par
+\noindent cuando sea necesario.\par
+\noindent Administrador  Entrevista 2\par
+\noindent Validado\par
+\noindent RF-12 El sistema deberá requerir al usuario\par
+\noindent el ingreso de sus credenciales\par
+\noindent (nombre de usuario y contraseña)\par
+\noindent para iniciar sesión.\par
+\noindent Administrador/\par
+\noindent vendedores\par
+\noindent Entrevista 3 Validado\par
+\section*{7. Requisitos no funcionales}
+\subsection*{7.1 Convención}
+\noindent Los requisitos no funcionales se identifican como RNF-01, RNF-02, RNF-03, etc.\par
+\subsection*{7.2 Matriz de requisitos no funcionales}
+\noindent ID Categoría Requisito Fuente Estado\par
+\noindent RNF-01  Disponibilidad  El sistema deberá estar\par
+\noindent disponible las 24 horas del día. Se\par
+\noindent excluyen los mantenimientos\par
+\noindent programados y avisados al\par
+\noindent administrador y las fallas de\par
+\noindent internet\par
+\noindent Entrevista 2\par
+\noindent Validado\par
+\noindent RNF-02  Usabilidad El sistema deberá resaltar\par
+\noindent visualmente en la pantalla de\par
+\noindent inventario aquellos productos\par
+\noindent cuyo stock actual sea igual o\par
+\noindent menor al umbral mínimo\par
+\noindent establecido\par
+\noindent Entrevista 2\par
+\noindent Validado\par
+\noindent RNF-03  Usabilidad\par
+\noindent El sistema deberá encontrar\par
+\noindent productos por nombre, código o\par
+\noindent categoría sin distinguir\par
+\noindent mayúsculas, minúsculas ni tildes,\par
+\noindent y admitir coincidencia parcial.\par
+\noindent Entrevista 2 Validado\par
+\noindent RNF-04  Accesibilidad  El sistema deberá mostrar una\par
+\noindent notificación visual de\par
+\noindent confirmación al usuario tras el\par
+\noindent registro exitoso de cualquier\par
+\noindent transacción o cambio en el\par
+\noindent sistema\par
+\noindent Entrevista 2\par
+\noindent Validado\par
+\noindent RNF-05  Disponibilidad  El sistema requerirá una\par
+\noindent conexión a internet estable y fija\par
+\noindent de manera permanente para\par
+\noindent operar en línea, debido al alto\par
+\noindent porcentaje de clientes que pagan\par
+\noindent mediante transferencias.\par
+\noindent Entrevista 2\par
+\noindent Validado\par
+\noindent RNF-06 Usabilidad   El sistema deberá presentar\par
+\noindent todos los montos de dinero con el\par
+\noindent símbolo \$ y exactamente dos\par
+\noindent decimales.\par
+\noindent Entrevista 1 Pendiente\par
+\noindent RNF-07 Compatibilidad El sistema deberá permitir\par
+\noindent descargar los reportes de\par
+\noindent movimientos de inventario en\par
+\noindent formato PDF y XLS.\par
+\noindent Entrevista 2 Validado\par
+\noindent RNF-08 Usabilidad El sistema deberá presentar una\par
+\noindent pantalla de inicio con un resumen\par
+\noindent visual que incluya gráficas, avisos\par
+\noindent y accesos directos antes de\par
+\noindent mostrar el resto de la información\par
+\noindent del inventario.\par
+\noindent Entrevista 2 Validado\par
+\noindent RNF-09 Rendimiento El sistema deberá procesar las\par
+\noindent transacciones de venta y las\par
+\noindent consultas de inventario en menos\par
+\noindent de 4 segundos.\par
+\noindent Entrevista 1 Pendiente\par
+\noindent RNF-10 Seguridad El sistema deberá asignar la fecha\par
+\noindent y hora de registro de cada\par
+\noindent transacción desde el reloj del\par
+\noindent servidor, sin que el usuario pueda\par
+\noindent modificarla.\par
+\noindent Entrevista 1 Pendiente\par
+\noindent RNF-11 Compatibilidad El sistema deberá poder usarse\par
+\noindent desde los navegadores (Chrome,\par
+\noindent Edge, Mozilla), en sus dos últimas\par
+\noindent versiones estables, en\par
+\noindent computadores de escritorio,\par
+\noindent portátiles y teléfonos.\par
+\noindent Entrevista 2 Validado\par
+\noindent parcialmente\par
+\noindent RNF-12 Rendimiento El sistema deberá bloquear\par
+\noindent valores negativos, letras y\par
+\noindent decimales inválidos en cantidades\par
+\noindent de inventario y valores\par
+\noindent monetarios, y mostrar una\par
+\noindent ventana emergente de\par
+\noindent advertencia.\par
+\noindent Entrevista 1 Pendiente\par
+\noindent RNF-13 Seguridad\par
+\noindent El sistema deberá almacenar las\par
+\noindent contraseñas cifradas.\par
+\noindent Entrevista 1 Pendiente\par
+\noindent RNF-14\par
+\noindent Seguridad\par
+\noindent El sistema deberá exigir un inicio\par
+\noindent de sesión individualizado\par
+\noindent mediante credenciales únicas\par
+\noindent (nombre de usuario y contraseña)\par
+\noindent para cada una de las 4 cuentas del\par
+\noindent sistema (1 cuenta de\par
+\noindent administrador y 3 cuentas de\par
+\noindent vendedores).\par
+\noindent Entrevista 3\par
+\noindent Validado\par
+\noindent RNF-15 Confiabilidad El sistema deberá evitar un stock\par
+\noindent negativo o inconsistente cuando\par
+\noindent dos usuarios operen sobre el\par
+\noindent mismo producto al mismo tiempo\par
+\noindent Entrevista 1 Pendiente\par
+\noindent Categorías posibles: rendimiento, seguridad, usabilidad, disponibilidad, compatibilidad, mantenibilidad,\par
+\noindent escalabilidad y accesibilidad.\par
+\section*{8. Reglas de negocio}
+\noindent Convención: RN-01, RN-02, RN-03, etc.\par
+\noindent ID Regla de negocio Fuente Requisitos\par
+\noindent relacionados\par
+\noindent RN-01 Prohibir la eliminación definitiva de los\par
+\noindent productos, solo se permite su\par
+\noindent desactivación\par
+\noindent Entrevista 3  RF-04, RF-05\par
+\noindent RN-02 Exigir nota de crédito obligatoria para\par
+\noindent habilitar la devolución del producto\par
+\noindent Entrevista 3  RF-13\par
+\noindent RN-03 Prohibir la anulación de facturas a\par
+\noindent consumidor final\par
+\noindent Entrevista 3  RF-16\par
+\noindent RN-04 Registrar insumos del local sin afectar el\par
+\noindent inventario\par
+\noindent Entrevista 3  RF-19\par
+\noindent RN-05 Limitar al rol de vendedor a la facturación y\par
+\noindent la consulta\par
+\noindent Entrevista 3  RF-08, RF-14\par
+\noindent RN-06 La asignación de la categoría es opcional al\par
+\noindent registrar un producto\par
+\noindent Entrevista 3 RF-02, RF-05, RNF-01\par
+\noindent RN-07 Exigir una justificación para el registro de\par
+\noindent bajas por rotura o deterioro\par
+\noindent Entrevista 3 RF-12, RF-22\par
+\section*{9. Matriz de trazabilidad}
+\subsection*{9.1 Trazabilidad hacia la fuente}
+\noindent Requisito Fuente Pregunta / evidencia Necesidad relacionada\par
+\noindent RF01.\par
+\noindent Inventario\par
+\noindent digitalizado de\par
+\noindent productos.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E01: No se puede llevar\par
+\noindent un control diario de la\par
+\noindent mercadería.\par
+\noindent N01: Disponer de un\par
+\noindent inventario actualizado.\par
+\noindent RF02.\par
+\noindent Notificación de\par
+\noindent stock mínimo.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E02: No existe un\par
+\noindent inventario para revisar\par
+\noindent los productos faltantes.\par
+\noindent N02: Identificar los\par
+\noindent productos faltantes.\par
+\noindent RF03.\par
+\noindent Organización\par
+\noindent de productos\par
+\noindent por categorías.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E02: Existe dificultad\par
+\noindent para controlar los\par
+\noindent productos disponibles.\par
+\noindent N03: Mejorar la gestión\par
+\noindent y el control de\par
+\noindent mercadería.\par
+\noindent RF04. Registro\par
+\noindent de datos para\par
+\noindent verificar el\par
+\noindent abastecimiento\par
+\noindent diario.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E04: El personal no\par
+\noindent dispone de un reporte\par
+\noindent con las cantidades de\par
+\noindent productos.\par
+\noindent N04: Revisar\par
+\noindent constantemente los\par
+\noindent productos disponibles.\par
+\noindent RF05. Acceso\par
+\noindent para registrar\par
+\noindent nuevos\par
+\noindent productos.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E05: En días de alta\par
+\noindent afluencia se dificulta\par
+\noindent registrar las ventas.\par
+\noindent N05: Reducir el tiempo\par
+\noindent de registro.\par
+\noindent RF06. Registro\par
+\noindent de productos\par
+\noindent vendidos.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E06: Los productos\par
+\noindent pequeños tienen alta\par
+\noindent rotación y no siempre se\par
+\noindent registran.\par
+\noindent N06: Mejorar el registro\par
+\noindent de ventas y productos\par
+\noindent pequeños.\par
+\noindent RF07. Módulo\par
+\noindent de registro de\par
+\noindent gastos.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E07: Los gastos se\par
+\noindent registran de memoria al\par
+\noindent finalizar el día.\par
+\noindent N07: Registrar los gastos\par
+\noindent diarios sin depender de\par
+\noindent la memoria.\par
+\noindent RF08.\par
+\noindent Generación de\par
+\noindent reportes de\par
+\noindent ventas y\par
+\noindent rotación.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E08: No existe un\par
+\noindent historial de los productos\par
+\noindent con mayor rotación.\par
+\noindent N08: Identificar los\par
+\noindent productos más vendidos.\par
+\noindent RF09.\par
+\noindent Actualización\par
+\noindent dinámica del\par
+\noindent stock.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E09: El proceso manual\par
+\noindent impide actualizar el stock\par
+\noindent al instante.\par
+\noindent N09: Disponer de una\par
+\noindent actualización automática\par
+\noindent del stock.\par
+\noindent RF10. Registro\par
+\noindent de entrada de\par
+\noindent mercadería.\par
+\noindent Entrevista a la\par
+\noindent administradora de la\par
+\noindent licorera E35.\par
+\noindent E10: Los pedidos tardíos\par
+\noindent obligan a recurrir a\par
+\noindent proveedores alternativos.\par
+\noindent N10: Mejorar el control\par
+\noindent de la mercadería\par
+\noindent recibida.\par
+\section*{10. Matriz de trazabilidad completa}
+\noindent Recorrido: Problema \(\rightarrow\) Necesidad \(\rightarrow\) Evidencia \(\rightarrow\) Requisito.\par
+\noindent Problema Necesidad Evidencia Requisito Tipo Stakeholde\par
+\noindent r\par
+\noindent P01. Dificultad\par
+\noindent en el control del\par
+\noindent inventario.\par
+\noindent N01. Mantener\par
+\noindent el inventario\par
+\noindent actualizado.\par
+\noindent E01. No se\par
+\noindent puede llevar un\par
+\noindent control diario\par
+\noindent de la\par
+\noindent mercadería.\par
+\noindent RF01.\par
+\noindent Inventario\par
+\noindent digitalizado de\par
+\noindent productos.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent María\par
+\noindent Parreño\par
+\noindent P02. Falta de\par
+\noindent control\par
+\noindent periódico de\par
+\noindent productos\par
+\noindent disponibles.\par
+\noindent N02. Identificar\par
+\noindent productos\par
+\noindent faltantes.\par
+\noindent E02. No existe\par
+\noindent un inventario\par
+\noindent para consultar\par
+\noindent productos\par
+\noindent faltantes.\par
+\noindent RF02.\par
+\noindent Notificación de\par
+\noindent stock mínimo.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent María\par
+\noindent Parreño\par
+\noindent P02. Falta de\par
+\noindent control de\par
+\noindent productos\par
+\noindent disponibles.\par
+\noindent N03. Mejorar la\par
+\noindent gestión de\par
+\noindent mercadería.\par
+\noindent E02. Dificultad\par
+\noindent para consultar\par
+\noindent los productos\par
+\noindent disponibles.\par
+\noindent RF03.\par
+\noindent Organización\par
+\noindent de productos\par
+\noindent por categorías.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent María\par
+\noindent Parreño\par
+\noindent P04.\par
+\noindent Desconocimient\par
+\noindent o de las\par
+\noindent cantidades\par
+\noindent disponibles.\par
+\noindent N04. Revisar\par
+\noindent constantemente\par
+\noindent los productos.\par
+\noindent E04. No existe\par
+\noindent un reporte de\par
+\noindent cantidades de\par
+\noindent productos.\par
+\noindent RF04. Registro\par
+\noindent de datos para\par
+\noindent verificar el\par
+\noindent abastecimiento\par
+\noindent .\par
+\noindent Funciona\par
+\noindent l\par
+\noindent María\par
+\noindent Parreño\par
+\noindent P05.\par
+\noindent Confusiones al\par
+\noindent registrar las\par
+\noindent ventas.\par
+\noindent N05. Reducir el\par
+\noindent tiempo de\par
+\noindent registro.\par
+\noindent E05. Dificultad\par
+\noindent para registrar\par
+\noindent ventas en días\par
+\noindent concurridos.\par
+\noindent RF05. Acceso\par
+\noindent para registrar\par
+\noindent nuevos\par
+\noindent productos.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent María\par
+\noindent Parreño\par
+\noindent P06. Falta de\par
+\noindent control de\par
+\noindent productos\par
+\noindent pequeños.\par
+\noindent N06. Mejorar el\par
+\noindent registro de\par
+\noindent ventas.\par
+\noindent E06. Los\par
+\noindent productos\par
+\noindent pequeños se\par
+\noindent venden\par
+\noindent frecuentement\par
+\noindent e y no se\par
+\noindent registran.\par
+\noindent RF06. Registro\par
+\noindent de productos\par
+\noindent vendidos.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent María\par
+\noindent Parreño\par
+\noindent P07. Falta de\par
+\noindent registro formal\par
+\noindent de gastos.\par
+\noindent N07. Registrar\par
+\noindent los gastos\par
+\noindent diarios.\par
+\noindent E07. Los gastos\par
+\noindent se anotan de\par
+\noindent memoria al\par
+\noindent finalizar el día.\par
+\noindent RF07. Módulo\par
+\noindent de registro de\par
+\noindent gastos.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent María\par
+\noindent Parreño\par
+\noindent P08. Falta de\par
+\noindent información\par
+\noindent histórica de\par
+\noindent ventas.\par
+\noindent N08. Identificar\par
+\noindent los productos\par
+\noindent con mayor\par
+\noindent rotación.\par
+\noindent E08. No existe\par
+\noindent un historial de\par
+\noindent productos más\par
+\noindent vendidos.\par
+\noindent RF08.\par
+\noindent Reportes de\par
+\noindent ventas y\par
+\noindent rotación.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent Caterine\par
+\noindent Parreño\par
+\noindent P09.\par
+\noindent Desactualización\par
+\noindent del stock por\par
+\noindent procesos\par
+\noindent manuales.\par
+\noindent N09. Actualizar\par
+\noindent automáticament\par
+\noindent e el stock.\par
+\noindent E09. El stock no\par
+\noindent se actualiza al\par
+\noindent instante.\par
+\noindent RF09.\par
+\noindent Actualización\par
+\noindent dinámica de\par
+\noindent entradas y\par
+\noindent salidas.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent María\par
+\noindent Parreño\par
+\noindent P10. Pérdida de\par
+\noindent ventas por\par
+\noindent planificación\par
+\noindent inadecuada de\par
+\noindent pedidos.\par
+\noindent N10. Mejorar el\par
+\noindent control de\par
+\noindent mercadería\par
+\noindent recibida.\par
+\noindent E10. Se recurre\par
+\noindent a proveedores\par
+\noindent alternativos\par
+\noindent con precios\par
+\noindent más elevados.\par
+\noindent RF10. Registro\par
+\noindent de entrada de\par
+\noindent mercadería.\par
+\noindent Funciona\par
+\noindent l\par
+\noindent Caterine\par
+\noindent Parreño\par
+\section*{11. Preguntas y ambigüedades pendientes}
+\noindent ID Requisito\par
+\noindent relacionado\par
+\noindent Duda / ambigüedad Pregunta para el stakeholder Estado\par
+\noindent Q-01  RF-16\par
+\noindent Se necesitan notas de\par
+\noindent crédito para registrar\par
+\noindent devoluciones a\par
+\noindent proveedores\par
+\noindent ¿Considera necesario poder\par
+\noindent registrar devoluciones de\par
+\noindent proveedores?\par
+\noindent Pendiente de\par
+\noindent aclaracion\par
+\noindent Q-02  RF-13  Se necesitan notas de\par
+\noindent crédito para registrar\par
+\noindent devoluciones a clientes\par
+\noindent solo con factura con\par
+\noindent datos\par
+\noindent ¿Considera necesario el\par
+\noindent ingreso de devoluciones que\par
+\noindent realizan los clientes?\par
+\noindent Pendiente de\par
+\noindent aclaración\par
+\noindent Q-03  RF-11  Aclarar si es de forma\par
+\noindent de factura o manual\par
+\noindent ¿Qué tan complicado es el\par
+\noindent ingreso mediante factura,\par
+\noindent cómo se realiza?\par
+\noindent Pendiente de\par
+\noindent aclaracion\par
+\noindent Q-04  RF-19  Aclarar exactamente\par
+\noindent cuales gastos no\par
+\noindent corresponden al\par
+\noindent inventario, pero\par
+\noindent pertenecen a la caja\par
+\noindent diaria\par
+\noindent ¿A qué se refiere con gastos\par
+\noindent que no ingresa al inventario,\par
+\noindent pero si a la caja diaria?\par
+\noindent Pendiente de\par
+\noindent aclaración\par
+\noindent Q-05  RF-10  En el tema de reportes\par
+\noindent hay que aclarar\par
+\noindent exactamente que\par
+\noindent incluirá y como será el\par
+\noindent formato para PDF y para\par
+\noindent XLS\par
+\noindent ¿Para los reportes nos\par
+\noindent podría aclarar que debería\par
+\noindent incluir un reporte?, ¿Qué\par
+\noindent considera importante saber\par
+\noindent al final del día?\par
+\noindent Pendiente de\par
+\noindent aclaración\par
+\begin{enumerate}[leftmargin=*]
+\item Estado de los requisitos
+Todos los requisitos inician como "Pendiente de validación". Estados posibles en versiones
+posteriores:
+Estado Significado
+Pendiente de validación Aún no revisado por el stakeholder
+Validado Aprobado por el stakeholder
+Requiere modificación El stakeholder solicitó cambios
+Rechazado El stakeholder descartó el requisito
+Pendiente de aclaración Existe una duda que debe resolverse
+\end{enumerate}
+\noindent ID Requisito Estado\par
+\noindent RF-01  El sistema deberá permitir consultar los productos del\par
+\noindent inventario\par
+\noindent Validado\par
+\noindent RF-02  El sistema deberá permitir al administrador registrar\par
+\noindent un producto nuevo en el inventario\par
+\noindent Validado\par
+\noindent RF-03 El sistema deberá permitir al administrador modificar\par
+\noindent los datos de un producto\par
+\noindent Validado\par
+\noindent RF-04  El sistema deberá permitir al usuario desactivar un\par
+\noindent producto cuando este cuente con historial\par
+\noindent Validado\par
+\noindent RF-05  El sistema deberá permitir al usuario Administrador\par
+\noindent eliminar permanentemente un producto\par
+\noindent Rechazado\par
+\noindent RF-06 El sistema deberá permitir al administrador crear\par
+\noindent categorías\par
+\noindent Validado\par
+\noindent RF-07 El sistema deberá permitir al administrador el precio de\par
+\noindent venta de forma individual\par
+\noindent Validado\par
+\noindent RF-08 El sistema deberá permitir registrar bajas de inventario\par
+\noindent por perdida, rotura o deterioro\par
+\noindent Validado\par
+\noindent RF-09 El sistema deberá permitir registrar una venta Validado\par
+\noindent RF-10 El sistema deberá mostrar al usuario las ventas por\par
+\noindent método de pago\par
+\noindent Validado\par
+\noindent RF-11 El sistema deberá permitir registrar gastos que no\par
+\noindent corresponden a pedidos a proveedores\par
+\noindent Requiere modificación\par
+\noindent RF-12 EL sistema deberá permitir realizar al cierre de cajas y\par
+\noindent generar su reporte\par
+\noindent Validado\par
+\noindent RF-13 El sistema deberá requerir credenciales para iniciar\par
+\noindent sesión\par
+\noindent Validado\par
+\begin{enumerate}[leftmargin=*]
+\item Observaciones del equipo
+En esta versión se han identificado los siguientes aspectos que requieren aclaración durante la
+próxima sesión con el stakeholder:
+\item Aclarar con los stakeholders la normativa, los requisitos y el funcionamiento de integración
+con el SRI para el diseño y correcto funcionamiento del módulo de facturación.
+\item Se debe detallar con precisión cuáles son los gastos operativos que no corresponden al
+inventario pero que sí afectan directamente a la caja diaria (como la compra de vasos,
+fundas o artículos de limpieza).
+\item Aclarar exactamente qué incluirá el reporte y cómo será el formato de diseño y
+estructuración para las descargas en PDF y XLS (Excel).
+\item Resumen de requisitos
+Tipo Cantidad Estado
+\end{enumerate}
+\noindent Requisitos de negocio  5 Validado\par
+\noindent Funcionales  12 Validado / Con observaciones (Diversos estados: Validados,\par
+\noindent Requieren modificación, etc.)\par
+\noindent No funcionales  15  Validado / Pendiente\par
+\noindent Reglas de negocio  7 Validado\par
+\begin{enumerate}[leftmargin=*]
+\item Declaración de Uso de Inteligencia Artificial
+Para la elaboración de este documento se utilizó la herramienta de Inteligencia Artificial Gemini
+exclusivamente como apoyo para la redacción de los requerimientos del sistema. Todo el contenido
+fue revisado, analizado y validado por el equipo de trabajo antes de su entrega.
+\end{enumerate}
+\end{document}
