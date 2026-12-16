@@ -1,0 +1,487 @@
+% Text extracted from the source PDF; original page layout is not retained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries DOCUMENTO DE REQUISITOS v0.3}
+\end{center}
+\medskip
+\noindent Asignatura Ingeniería de Requerimientos\par
+\noindent Proyecto Inventario E35 -- Licorería E35 (Riobamba, Ecuador)\par
+\noindent Equipo Equipo N° 1\par
+\noindent Integrantes\par
+\noindent Gabriel Guambo -- SCRUM Master\par
+\noindent Naomi Vallejo -- Tester / Product Owner\par
+\noindent Katherine Santamaria -- Backend\par
+\noindent Paula Camacho -- Frontend\par
+\noindent Misael Quishpe -- Full Stack\par
+\noindent Doménica Viscarra -- Diseñadora UX/UI\par
+\noindent Alex Mora -- Stakeholder\par
+\noindent Stakeholder principal Caterine Parreño / Administradora del negocio\par
+\noindent Documento base Documento de Requisitos v0.2\par
+\noindent Versión 0.3\par
+\noindent Fecha 16/11/2026\par
+\noindent Estado Validación (Entrevista 3)\par
+\section*{1. Control de versiones}
+\noindent Versión Fecha Responsable Descripción\par
+\noindent 0.1 16/10/2026 Equipo N° 1 Levantamiento inicial tras la Entrevista 1 (planificación y diagnóstico del\par
+\noindent proceso manual).\par
+\noindent 0.2 03/11/2026 Equipo N° 1 Validación de requisitos en la Entrevista 2 con Caterine Parreño\par
+\noindent (inventario, ventas, gastos, cierre y restricciones).\par
+\noindent 0.3 16/11/2026 Equipo N° 1 Integración de la Entrevista 3 (revisión de demo, reglas de caja por\par
+\noindent denominaciones, pago dividido, devoluciones, compras, contactos y\par
+\noindent ajustes).\par
+\section*{2. Relación con el Project Charter}
+\subsection*{2.1 Propósito}
+\noindent Este documento amplía el encuadre del Project Charter y consolida los requisitos del sistema web para la licorería\par
+\noindent E35 tras las tres sesiones de levantamiento, validación y revisión de demo realizadas con la administración.\par
+\subsection*{2.2 Relación con el Charter}
+\noindent El Project Charter recoge el marco general del proyecto (problema, necesidad, objetivo, alcance inicial, actores y\par
+\noindent contexto), mientras que aquí se detallan:\par
+\begin{itemize}[leftmargin=*]
+\item requisitos de negocio y criterios operativos del local en su horario de 14:00 a 01:30;
+\item requisitos funcionales y no funcionales validados entre la Entrevista 2 (03/11/2026) y la Entrevista 3
+(16/11/2026);
+\item reglas de negocio para caja, inventario, compras, devoluciones y registro interno de ventas;
+\item roles de acceso vigentes en esta versión, trazabilidad y puntos abiertos para la v0.4.
+\end{itemize}
+\section*{3. Contexto del proyecto}
+\subsection*{3.1 Problema}
+\noindent Descripción\par
+\noindent La licorería registra manualmente sus entradas, salidas, ventas y gastos en cuadernos y hojas sueltas. En horarios nocturnos y\par
+\noindent fines de semana (de 14:00 a 01:30) la alta rotación dificulta anotar cada operación, generando descuadres de caja al cierre,\par
+\noindent omisiones en transferencias y faltantes o duplicaciones al reponer mercadería.\par
+\subsection*{3.2 Necesidad}
+\noindent Descripción\par
+\noindent Disponer de un sistema web ágil, usable desde teléfono y portátil, que controle el inventario al instante, agilice el cobro con pago\par
+\noindent dividido y cálculo de vuelto, permita cuadrar la caja por denominaciones sin depender del día calendario y organice compras,\par
+\noindent contactos y reportes.\par
+\subsection*{3.3 Objetivo}
+\noindent Descripción\par
+\noindent Desarrollar una plataforma web para la licorería E35 que sustituya el control manual de inventario, ventas internas, compras y\par
+\noindent caja, facilitando el seguimiento del stock mínimo, la trazabilidad por producto (kardex) y la descarga de reportes operativos.\par
+\subsection*{3.4 Solución propuesta}
+\noindent Descripción\par
+\noindent Una aplicación web responsiva con conexión a internet fija y estable que integre módulos de inventario, ventas internas (sin\par
+\noindent conexión directa al SRI), compras con referencia del último precio, caja con conteo por denominaciones, gastos, contactos,\par
+\noindent devoluciones y administración de usuarios.\par
+\section*{4. Stakeholders relacionados con los requisitos}
+\noindent ID Stakeholder Rol Interés / participación\par
+\noindent ST-01 Caterine Parreño Administradora del\par
+\noindent negocio\par
+\noindent Supervisar inventario y precios, autorizar compras,\par
+\noindent devoluciones y cierres de caja; validó requisitos y demo\par
+\noindent (E1, E2 y E3).\par
+\noindent ST-02 María Parreño Atención al cliente Atender ventas en mostrador, recibir pedidos con factura y\par
+\noindent revisar stock (participó en E1).\par
+\noindent ST-03 Alex Mora Stakeholder Seguimiento del proyecto y revisión de viabilidad de\par
+\noindent especificaciones.\par
+\section*{5. Requisitos de negocio}
+\noindent ID Descripción (objetivo o necesidad de negocio) Fuente Prioridad Estado\par
+\noindent RB-01 Mantener el inventario actualizado en tiempo real con alertas\par
+\noindent visuales de stock mínimo y consulta de movimientos por\par
+\noindent producto.\par
+\noindent Entrevista 1, 2 y 3 Alta Validado\par
+\noindent RB-02 Registrar las ventas internas con pago dividido (efectivo,\par
+\noindent transferencia y tarjeta de crédito) y cálculo automático de\par
+\noindent vuelto.\par
+\noindent Entrevista 2 y 3 Alta Validado\par
+\noindent RB-03 Ejecutar el cierre de caja por corte de la administradora (sin\par
+\noindent ligarse al día calendario) mediante conteo por\par
+\noindent denominaciones.\par
+\noindent Entrevista 3 Alta Validado\par
+\noindent RB-04 Mantener trazabilidad de costos usando el último precio de\par
+\noindent compra y conservar el historial completo de productos sin\par
+\noindent borrados.\par
+\noindent Entrevista 2 y 3 Alta Validado\par
+\noindent RB-05 Separar los gastos operativos de caja del inventario,\par
+\noindent manteniendo pendiente la definición de pagos a proveedores\par
+\noindent desde caja.\par
+\noindent Entrevista 2 y 3 Media Pendiente de\par
+\noindent confirmar\par
+\noindent RB-06 Generar reportes descargables de inventario, movimientos,\par
+\noindent bajas, contactos y cuadros de caja.\par
+\noindent Entrevista 2 y 3 Media Validado\par
+\section*{6. Requisitos funcionales}
+\subsection*{6.1 Convención de identificación}
+\noindent Los requisitos funcionales se identifican desde RF-01 hasta RF-36.\par
+\subsection*{6.2 Matriz de requisitos funcionales}
+\noindent ID Requisito funcional Actor / usuario Fuente Estado\par
+\noindent RF-01 Consultar los productos disponibles en el inventario. Administrador /\par
+\noindent Vendedor /\par
+\noindent Contador\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-02 Registrar un producto nuevo indicando nombre, categoría,\par
+\noindent precio de compra y precio de venta.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-03 Modificar los datos de un producto existente, incluido su\par
+\noindent precio.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-04 Impedir la eliminación de productos; se conserva el historial\par
+\noindent completo aunque no se utilicen.\par
+\noindent Administrador Entrevista 2\par
+\noindent y 3\par
+\noindent Ajustado (E2),\par
+\noindent reiterado (E3)\par
+\noindent RF-05 Crear categorías y asignar obligatoriamente una categoría a\par
+\noindent cada producto.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-06 Configurar de forma individual el umbral de stock mínimo por\par
+\noindent producto y generar alerta al alcanzarlo.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-07 Generar el reporte de movimientos del inventario exportable\par
+\noindent en PDF y Excel.\par
+\noindent Administrador /\par
+\noindent Contador\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-08 Registrar el ingreso de mercadería de proveedores mediante\par
+\noindent factura.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-09 Permitir el ingreso manual de productos únicamente para la\par
+\noindent toma física inicial.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-10 Módulo unificado de bajas y ajustes de inventario (incluye\par
+\noindent RF-33): registrar bajas por pérdida, rotura, deterioro o\par
+\noindent devolución dañada.\par
+\noindent Administrador Entrevista 2\par
+\noindent y 3\par
+\noindent Unificado (E3)\par
+\noindent RF-11 Registrar devoluciones a proveedores solo cuando exista\par
+\noindent nota de crédito física de respaldo.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-12 Registrar una venta interna y descontar automáticamente las\par
+\noindent unidades del stock.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2\par
+\noindent y 3\par
+\noindent Validado\par
+\noindent RF-13 Anular venta sin borrar el registro (queda marcada como\par
+\noindent anulada, devuelve stock y no suma en reportes).\par
+\noindent Administrador\par
+\noindent (autoriza)\par
+\noindent Entrevista 2\par
+\noindent y 3\par
+\noindent Pendiente de\par
+\noindent confirmar\par
+\noindent RF-14 Mostrar el detalle de ventas por método de pago: efectivo,\par
+\noindent transferencia y tarjeta de crédito.\par
+\noindent Administrador /\par
+\noindent Vendedor /\par
+\noindent Contador\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-15 Registrar gastos de caja operativos (fundas, vasos, limpieza)\par
+\noindent que afectan la caja sin ingresar al inventario.\par
+\noindent Administrador\par
+\noindent (autoriza)\par
+\noindent Entrevista 2\par
+\noindent y 3\par
+\noindent Validado con\par
+\noindent observación\par
+\noindent RF-16 Ejecutar el cierre de caja y generar su reporte. Lo realiza la\par
+\noindent administradora contabilizando ventas hasta ese momento\par
+\noindent (no ligado al día calendario).\par
+\noindent Administrador Entrevista 3 Ajustado (E3)\par
+\noindent RF-17 Generar reportes de cierre de caja e inventario por cada\par
+\noindent cierre ejecutado por la administradora.\par
+\noindent Administrador /\par
+\noindent Contador\par
+\noindent Entrevista 3 Ajustado (E3)\par
+\noindent RF-18 Iniciar sesión con usuario y credenciales. Todos los roles Entrevista 2 Validado\par
+\noindent RF-19 Emitir el reporte de bajas desglosado por pérdida, rotura o\par
+\noindent deterioro.\par
+\noindent Administrador /\par
+\noindent Contador\par
+\noindent Entrevista 2 Validado\par
+\noindent ID Requisito funcional Actor / usuario Fuente Estado\par
+\noindent RF-20 Resaltar visualmente en la pantalla principal e inventario los\par
+\noindent productos con stock igual o menor al mínimo.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-21 Mostrar notificación visual de confirmación después de un\par
+\noindent registro exitoso.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-22 Buscar productos por nombre, código y categoría. Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-23 Pantalla de inicio: mostrar primero gráficas de ventas del\par
+\noindent turno/día y luego el resto de información.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Definido\par
+\noindent RF-24 Impedir que el vendedor aplique descuentos o modifique\par
+\noindent precios; solo el administrador puede hacerlo con permisos\par
+\noindent en casos especiales.\par
+\noindent Administrador Entrevista 3 Definido (E3)\par
+\noindent RF-25 Permitir pago dividido de una venta entre efectivo,\par
+\noindent transferencia y/o tarjeta de crédito, restando del total el valor\par
+\noindent de cada método.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 3 Definido (E3)\par
+\noindent RF-26 Ingresar el efectivo entregado por el cliente al cobrar y\par
+\noindent calcular automáticamente el vuelto.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 3 Definido (E3)\par
+\noindent RF-27 Cuadre de caja con casillas por denominación (billetes de\par
+\noindent 20, 10, 5, 1 dólar y monedas), calculando sobrante o faltante.\par
+\noindent Administrador Entrevista 3 Definido (E3)\par
+\noindent RF-28 Apertura de caja única al inicializar el sistema; tras cada\par
+\noindent cierre, la siguiente venta abre automáticamente la nueva\par
+\noindent caja con fondo inicial fijo o cero.\par
+\noindent Administrador Entrevista 3 Definido (E3)\par
+\noindent RF-29 Módulo de devoluciones de clientes: registrar motivo y\par
+\noindent autorización del administrador; si el producto está en buen\par
+\noindent estado reingresa al stock vendible y si está roto/dañado pasa\par
+\noindent a baja (RF-10).\par
+\noindent Administrador\par
+\noindent (autoriza)\par
+\noindent Entrevista 3 Definido (E3)\par
+\noindent RF-30 Módulo de gastos con detalle (consumo interno / operativos);\par
+\noindent la inclusión de pagos a proveedores desde el fondo de caja\par
+\noindent queda pendiente de confirmar.\par
+\noindent Administrador\par
+\noindent (autoriza)\par
+\noindent Entrevista 3 Pendiente de\par
+\noindent confirmar\par
+\noindent RF-31 Módulo de contactos: registrar y editar clientes (cédula,\par
+\noindent dirección, teléfono, correo) y proveedores (nuevos y cambios\par
+\noindent de datos).\par
+\noindent Administrador Entrevista 3 Definido (E3)\par
+\noindent RF-32 Módulo de compras: seleccionar proveedor, ingresar\par
+\noindent productos, cantidad y precio; al seleccionar el producto se\par
+\noindent muestra automáticamente el último precio de compra como\par
+\noindent referencia.\par
+\noindent Administrador Entrevista 3 Definido (E3)\par
+\noindent RF-33 Administración de usuarios y configuración de permisos por\par
+\noindent rol (3 roles: Administrador, Vendedor y Contador).\par
+\noindent Administrador Entrevista 3 Definido (E3)\par
+\noindent RF-34 Reportes descargables de productos, proveedores, clientes y\par
+\noindent cuadros de caja en formato PDF y CSV.\par
+\noindent Administrador /\par
+\noindent Contador\par
+\noindent Entrevista 3 Definido (E3)\par
+\section*{7. Requisitos no funcionales}
+\subsection*{7.1 Convención}
+\noindent Los requisitos no funcionales se identifican desde RNF-01 hasta RNF-05.\par
+\subsection*{7.2 Matriz de requisitos no funcionales}
+\noindent ID Categoría Requisito Fuente Estado\par
+\noindent RNF-01 Disponibilidad Disponibilidad técnica del sistema web las 24 horas\par
+\noindent (horario de atención del local: 14:00 a 01:30).\par
+\noindent Entrevista 2 y\par
+\noindent 3\par
+\noindent Validado\par
+\noindent RNF-02 Usabilidad /\par
+\noindent Portabilidad\par
+\noindent Dispositivo principal de uso: teléfono móvil; dispositivo\par
+\noindent complementario: portátil.\par
+\noindent Entrevista 2 Validado\par
+\noindent RNF-03 Conectividad Uso permanente con internet fijo y estable; no se\par
+\noindent contempla operación sin conexión.\par
+\noindent Entrevista 2 Validado\par
+\noindent RNF-04 Seguridad / Acceso Usuarios previstos en v0.3: 1 administrador, 3 vendedores\par
+\noindent y rol contador (cantidad de cuentas de contador pendiente\par
+\noindent de confirmar).\par
+\noindent Entrevista 2 y\par
+\noindent 3\par
+\noindent Validado con\par
+\noindent observación\par
+\noindent RNF-05 Usabilidad /\par
+\noindent Rendimiento\par
+\noindent Interfaz ágil e intuitiva para que el vendedor seleccione\par
+\noindent productos rápidamente sin demorar la venta en horas\par
+\noindent pico.\par
+\noindent Entrevista 3 Validado\par
+\section*{8. Reglas de negocio y roles}
+\subsection*{8.1 Reglas de negocio}
+\noindent ID Regla de negocio Fuente Requisitos\par
+\noindent relacionados\par
+\noindent RN-01 Los gastos operativos de caja (fundas, vasos, limpieza) no ingresan al\par
+\noindent inventario; el pago a proveedores desde caja queda pendiente de\par
+\noindent confirmar.\par
+\noindent Entrevista 2 y 3 RF-15, RF-30\par
+\noindent RN-02 La mercadería de proveedores ingresa con factura; el ingreso manual\par
+\noindent aplica solo a la toma física inicial.\par
+\noindent Entrevista 2 RF-08, RF-09\par
+\noindent RN-03 Las devoluciones a proveedores proceden únicamente con nota de\par
+\noindent crédito física.\par
+\noindent Entrevista 2 RF-11\par
+\noindent RN-04 El sistema solo registra la venta interna; la facturación electrónica y\par
+\noindent declaraciones ante el SRI se realizan por fuera. El SRI no permite anular\par
+\noindent facturas a consumidor final.\par
+\noindent Entrevista 2 y 3 RF-12, RF-13\par
+\noindent RN-05 El horario de atención es de 14:00 a 01:30; el cierre de caja no sigue el\par
+\noindent día calendario y las ventas posteriores al cierre pasan a la siguiente caja.\par
+\noindent Entrevista 3 RF-16, RF-28\par
+\noindent RN-06 Todo faltante de caja se descuenta al vendedor en turno; los sobrantes se\par
+\noindent registran y se revisan mediante inventarios periódicos.\par
+\noindent Entrevista 3 RF-27\par
+\noindent ID Regla de negocio Fuente Requisitos\par
+\noindent relacionados\par
+\noindent RN-07 El costo de los productos se calcula por último precio de compra (no\par
+\noindent promedio ponderado), separado del precio de venta vigente.\par
+\noindent Entrevista 3 RF-32\par
+\noindent RN-08 No habrá conexión al SRI para validación de datos; los datos del cliente\par
+\noindent se registran en el momento cuando se requieren.\par
+\noindent Entrevista 3 RF-31\par
+\noindent RN-09 Para registrar una compra o venta con datos, el proveedor o cliente debe\par
+\noindent estar registrado previamente.\par
+\noindent Entrevista 3 RF-31, RF-32\par
+\subsection*{8.2 Roles y permisos definidos (3 roles en v0.3)}
+\noindent Rol Cantidad Permisos\par
+\noindent Administrador 1 Acceso completo a todos los módulos (incluidos bajas/ajustes RF-10/RF-33, compras,\par
+\noindent precios, descuentos y cierres de caja). Autoriza devoluciones, anulaciones y gastos de\par
+\noindent caja.\par
+\noindent Vendedor 3 Consulta de catálogo y registro de ventas internas con pago dividido y cálculo de vuelto.\par
+\noindent No aplica descuentos ni modifica precios; requiere autorización del Administrador para\par
+\noindent gastos de caja, devoluciones y anulaciones.\par
+\noindent Contador Pendiente Revisión de facturas y reportes en v0.3; se definirá en la siguiente entrevista.\par
+\section*{9. Matriz de trazabilidad}
+\noindent Problema Necesidad Evidencia Requisito Stakeholder\par
+\noindent P01. Descuadres en\par
+\noindent ventas nocturnas y de\par
+\noindent madrugada.\par
+\noindent N01. Cerrar caja por\par
+\noindent corte sin atarse al día\par
+\noindent calendario.\par
+\noindent E3: Ventas de tarde, noche y\par
+\noindent madrugada (14:00 a 01:30).\par
+\noindent RF-16, RF-27,\par
+\noindent RF-28\par
+\noindent Caterine Parreño\par
+\noindent P02. Errores al calcular\par
+\noindent vuelto y pagos mixtos.\par
+\noindent N02. Registrar pago\par
+\noindent dividido y calcular vuelto\par
+\noindent automático.\par
+\noindent E3: Clientes pagan\par
+\noindent combinando efectivo y\par
+\noindent transferencia.\par
+\noindent RF-25, RF-26 Caterine Parreño\par
+\noindent P03. Falta de control\par
+\noindent sobre cambios de costo\par
+\noindent y proveedores.\par
+\noindent N03. Consultar último\par
+\noindent precio de compra y\par
+\noindent gestionar contactos.\par
+\noindent E3: Variación frecuente de\par
+\noindent precios en cerveza y licores.\par
+\noindent RF-31, RF-32,\par
+\noindent RF-34\par
+\noindent Caterine Parreño\par
+\noindent P04. Mermas, roturas y\par
+\noindent devoluciones sin\par
+\noindent control.\par
+\noindent N04. Unificar\par
+\noindent bajas/ajustes y controlar\par
+\noindent devoluciones.\par
+\noindent E2/E3: Botellas dañadas no\par
+\noindent deben volver a stock\par
+\noindent vendible.\par
+\noindent RF-10, RF-19,\par
+\noindent RF-29\par
+\noindent Caterine Parreño\par
+\noindent P05. Descuentos no\par
+\noindent autorizados en\par
+\noindent mostrador.\par
+\noindent N05. Restringir precios y\par
+\noindent descuentos al\par
+\noindent administrador.\par
+\noindent E3: El vendedor no debe\par
+\noindent modificar precios\par
+\noindent establecidos.\par
+\noindent RF-24, RF-35 Caterine Parreño\par
+\section*{10. Preguntas y ambigüedades pendientes}
+\noindent ID Requisito Tema Detalle Estado\par
+\noindent PND-01 RF-06 Stock mínimo por\par
+\noindent producto\par
+\noindent Caterine Parreño entregará el listado completo del\par
+\noindent inventario con el stock mínimo por producto.\par
+\noindent Pendiente de\par
+\noindent recepción\par
+\noindent ID Requisito Tema Detalle Estado\par
+\noindent PND-02 RF-12 Artículos de baja\par
+\noindent escala\par
+\noindent Definir si se requiere algún atajo adicional para\par
+\noindent productos pequeños (cigarrillos, chicles) en horas pico.\par
+\noindent Pendiente de\par
+\noindent confirmar\par
+\noindent PND-03 RF-15 /\par
+\noindent RF-30\par
+\noindent Pagos a proveedores\par
+\noindent desde caja\par
+\noindent Confirmar si los pagos a proveedores realizados desde\par
+\noindent el fondo de caja se registran en el módulo de gastos o\par
+\noindent aparte.\par
+\noindent Pendiente de\par
+\noindent confirmar\par
+\noindent PND-04 RF-13 Anulación de ventas y\par
+\noindent SRI\par
+\noindent Definir el manejo exacto de RF-13 considerando que el\par
+\noindent sistema solo registra ventas internas y el SRI no anula\par
+\noindent consumidor final.\par
+\noindent Pendiente de\par
+\noindent confirmar\par
+\noindent PND-05 RNF-01 Horario real de\par
+\noindent operación\par
+\noindent Confirmado en 14:00 a 01:30 (2:00 p. m. a 1:30 a. m.). Resuelto (v0.3)\par
+\noindent PND-06 RF-01 Base inicial de\par
+\noindent productos\par
+\noindent Recepción del detalle final de inventario y stocks\par
+\noindent mínimos.\par
+\noindent Pendiente de\par
+\noindent recepción\par
+\noindent PND-07 RF-31 Protección de datos Revisar exigencias de la Ley de Protección de Datos\par
+\noindent del Ecuador al registrar clientes en el momento.\par
+\noindent Pendiente de\par
+\noindent revisión\par
+\noindent PND-08 RF-35 Continuidad del rol\par
+\noindent Contador\par
+\noindent Se mantienen 3 roles en la v0.3. Pendiente (v0.4)\par
+\noindent PND-09 RF-29 Producto devuelto\par
+\noindent dañado\par
+\noindent Confirmado: no reingresa al stock vendible, pasa\par
+\noindent directamente a baja (RF-10).\par
+\noindent Resuelto (v0.3)\par
+\noindent PND-10 General Comentarios de la\par
+\noindent demo\par
+\noindent Entrega de la grabación de la demo de E3 y\par
+\noindent observaciones finales de Caterine Parreño.\par
+\noindent Pendiente de\par
+\noindent recepción\par
+\noindent PND-11 RF-01 Cantidad real del\par
+\noindent catálogo\par
+\noindent Aclarar discrepancia entre 128 productos cargados en\par
+\noindent demo (125) y más de 200 mencionados en v0.1.\par
+\noindent Pendiente de\par
+\noindent confirmar\par
+\section*{11. Observaciones del equipo}
+\begin{enumerate}[leftmargin=*]
+\item El sistema queda acotado a registro interno de ventas, dejando la facturación electrónica ante el SRI en el flujo
+externo del local.
+\item Quedan abiertos para cierre en v0.4 el tratamiento de gastos a proveedores desde caja, el manejo exacto de
+RF-13 y la cantidad definitiva de productos del catálogo.
+\item Queda pendiente la revisión e implementación de medidas de protección y seguridad de datos del sistema.
+\item Resumen de requisitos
+Tipo Cantidad Estado
+Requisitos de negocio 6 5 validados, 1 pendiente de confirmar (RB-05)
+Requisitos funcionales 34 29 validados/definidos/ajustados, 2 unificados (RF-10/RF-33), 3
+pendientes/con observación
+Requisitos no funcionales 5 4 validados, 1 con observación (RNF-04)
+Reglas de negocio 9 Validadas (E2 / E3)
+\end{enumerate}
+\end{document}

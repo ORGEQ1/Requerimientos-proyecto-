@@ -1,0 +1,331 @@
+% Text extracted from the source PDF; original page layout is not retained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries DOCUMENTO DE REQUISITOS v0.2}
+\end{center}
+\medskip
+\noindent Asignatura Ingeniería de Requerimientos\par
+\noindent Proyecto Inventario E35 -- Licorería E35 (Riobamba, Ecuador)\par
+\noindent Equipo Equipo N° 1\par
+\noindent Integrantes\par
+\noindent Gabriel Guambo -- SCRUM Master\par
+\noindent Naomi Vallejo -- Tester / Product Owner\par
+\noindent Katherine Santamaria -- Backend\par
+\noindent Paula Camacho -- Frontend\par
+\noindent Misael Quishpe -- Full Stack\par
+\noindent Doménica Viscarra -- Diseñadora UX/UI\par
+\noindent Alex Mora -- Stakeholder\par
+\noindent Stakeholder principal Caterine Parreño / Administradora del negocio\par
+\noindent Documento base Documento de Requisitos v0.1\par
+\noindent Versión 0.2\par
+\noindent Fecha 03/11/2026\par
+\noindent Estado Validación parcial (Entrevista 2)\par
+\section*{1. Control de versiones}
+\noindent Versión Fecha Responsable Descripción\par
+\noindent 0.1 16/10/2026 Equipo N° 1 Levantamiento inicial tras la Entrevista 1 (planificación y diagnóstico del\par
+\noindent proceso manual).\par
+\noindent 0.2 03/11/2026 Equipo N° 1 Actualización con los resultados de la Entrevista 2 (validación de\par
+\noindent requisitos con Caterine Parreño). Se incorporan reglas de inventario,\par
+\noindent ventas, gastos, cierre de caja y restricciones técnicas.\par
+\section*{2. Relación con el Project Charter}
+\subsection*{2.1 Propósito}
+\noindent Este documento amplía la información definida en el Project Charter y deja asentados los requisitos que el sistema\par
+\noindent web deberá cubrir para la licorería E35 luego de la segunda sesión de trabajo con la administradora.\par
+\subsection*{2.2 Relación con el Charter}
+\noindent Mientras el Project Charter recoge el encuadre general (problema, necesidad, objetivo, alcance inicial, actores y\par
+\noindent contexto), aquí se detallan:\par
+\begin{itemize}[leftmargin=*]
+\item requisitos de negocio y criterios operativos del local;
+\item requisitos funcionales y no funcionales revisados en la Entrevista 2;
+\item reglas de negocio, roles de acceso y restricciones técnicas;
+\item trazabilidad entre problemas detectados y requisitos, junto con las dudas que siguen abiertas.
+\end{itemize}
+\noindent Los requisitos listados en esta versión cuentan con validación de la Entrevista 2 (03/11/2026, modalidad virtual,\par
+\noindent dirigida por Paula Camacho a Caterine Parreño), meno aquellos puntos marcados como pendientes para la\par
+\noindent siguiente sesión.\par
+\section*{3. Contexto del proyecto}
+\subsection*{3.1 Problema}
+\noindent Descripción\par
+\noindent La licorería lleva su inventario y sus ventas diarias a mano en cuadernos y hojas sueltas. Durante las horas de mayor\par
+\noindent movimiento se omiten apuntes de ventas, transferencias o gastos menores, lo que provoca descuadres al cerrar el día, faltantes\par
+\noindent imprevistos de mercadería y pedidos duplicados a proveedores.\par
+\subsection*{3.2 Necesidad}
+\noindent Descripción\par
+\noindent Contar con una herramienta digital accesible desde el teléfono y la portátil que registre entradas y salidas de productos, ventas\par
+\noindent por método de pago, gastos operativos y cierres de caja diarios, enviando alertas cuando el stock baje del mínimo configurado.\par
+\subsection*{3.3 Objetivo}
+\noindent Descripción\par
+\noindent Desarrollar una plataforma web para la licorería E35 que reemplace el registro manual de inventario, ventas y caja, permitiendo\par
+\noindent conocer el stock disponible en cualquier momento, reducir errores en el cuadre diario y generar reportes en PDF y Excel.\par
+\subsection*{3.4 Solución propuesta}
+\noindent Descripción\par
+\noindent Una aplicación web responsiva (pensada principalmente para uso en teléfono y complementada en portátil) con conexión\par
+\noindent permanente a internet, donde el administrador gestione catálogo, ingresos por factura, bajas y reportes, y los vendedores\par
+\noindent consulten disponibilidad y registren ventas.\par
+\section*{4. Stakeholders relacionados con los requisitos}
+\noindent ID Stakeholder Rol Interés / participación\par
+\noindent ST-01 Caterine Parreño Administradora del\par
+\noindent negocio\par
+\noindent Controlar inventario y precios, autorizar compras, revisar\par
+\noindent cierres de caja y validar requisitos (participó en\par
+\noindent Entrevista 1 y Entrevista 2).\par
+\noindent ST-02 María Parreño Atención al cliente Atender ventas en mostrador, recibir pedidos con factura y\par
+\noindent verificar stock (participó en Entrevista 1).\par
+\noindent ST-03 Alex Mora Stakeholder Acompañamiento del proyecto y revisión de viabilidad de\par
+\noindent especificaciones.\par
+\section*{5. Requisitos de negocio}
+\noindent ID Descripción (objetivo o necesidad de negocio) Fuente Prioridad Estado\par
+\noindent RB-01 Mantener el inventario actualizado en tiempo real mediante\par
+\noindent registro digital y alertas visuales de stock mínimo.\par
+\noindent Entrevista 1 y 2 Alta Validado\par
+\noindent RB-02 Registrar las ventas según su método de pago (efectivo,\par
+\noindent transferencia y tarjeta de crédito) y obtener el cierre de caja\par
+\noindent diario.\par
+\noindent Entrevista 2 Alta Validado\par
+\noindent RB-03 Separar los gastos operativos de caja del ingreso de\par
+\noindent mercadería al inventario.\par
+\noindent Entrevista 2 Alta Validado\par
+\noindent RB-04 Conservar el historial completo de productos y ventas\par
+\noindent anuladas sin borrados definitivos.\par
+\noindent Entrevista 2 Media Validado\par
+\noindent RB-05 Emitir reportes diarios de inventario, movimientos, bajas y\par
+\noindent cierre de caja en PDF y Excel.\par
+\noindent Entrevista 2 Media Validado\par
+\section*{6. Requisitos funcionales}
+\subsection*{6.1 Convención de identificación}
+\noindent Los requisitos funcionales se identifican con el prefijo RF-01 en adelante.\par
+\subsection*{6.2 Matriz de requisitos funcionales}
+\noindent ID Requisito funcional Actor / usuario Fuente Estado\par
+\noindent RF-01 Consultar los productos disponibles en el inventario. Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-02 Registrar un nuevo producto indicando nombre, categoría,\par
+\noindent precio de compra y precio de venta.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent ID Requisito funcional Actor / usuario Fuente Estado\par
+\noindent RF-03 Modificar los datos de un producto existente, incluido su\par
+\noindent precio.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-04 Impedir la eliminación definitiva de productos; se conserva el\par
+\noindent historial completo aunque el producto ya no se utilice.\par
+\noindent Administrador Entrevista 2 Ajustado (E2)\par
+\noindent RF-05 Crear categorías y asignar de forma obligatoria una categoría\par
+\noindent a cada producto.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-06 Configurar de manera individual el umbral de stock mínimo\par
+\noindent por producto y generar alerta al alcanzarlo.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-07 Generar el reporte de movimientos del inventario con\par
+\noindent exportación a PDF y Excel.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-08 Registrar el ingreso de mercadería de proveedores mediante\par
+\noindent factura.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-09 Permitir el ingreso manual de productos únicamente para la\par
+\noindent toma física inicial del inventario.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-10 Registrar bajas de inventario por pérdida o deterioro. Administrador Entrevista 2 Validado\par
+\noindent RF-11 Registrar devoluciones a proveedores solo cuando exista\par
+\noindent respaldo físico de nota de crédito.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-12 Registrar una venta y descontar automáticamente las\par
+\noindent unidades del stock.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-13 Anular una venta sin borrar el registro (queda marcada como\par
+\noindent anulada, devuelve el stock y no suma en reportes), sujeto a la\par
+\noindent restricción del SRI.\par
+\noindent Administrador Entrevista 2 Validado con\par
+\noindent observación\par
+\noindent RF-14 Mostrar el detalle de ventas clasificadas por método de pago:\par
+\noindent efectivo, transferencia y tarjeta de crédito.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-15 Registrar gastos de caja ajenos a pedidos de proveedores\par
+\noindent (fundas, vasos, limpieza) afectando la caja diaria sin alterar el\par
+\noindent inventario.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-16 Ejecutar el cierre de caja y generar el reporte correspondiente. Administrador Entrevista 2 Validado\par
+\noindent RF-17 Generar reportes diarios de cierre de caja e inventario. Administrador Entrevista 2 Validado\par
+\noindent RF-18 Autenticar el acceso al sistema mediante usuario y\par
+\noindent credenciales.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-19 Emitir el reporte de bajas desglosado por pérdida, rotura o\par
+\noindent deterioro.\par
+\noindent Administrador Entrevista 2 Validado\par
+\noindent RF-20 Resaltar visualmente en la pantalla principal e inventario los\par
+\noindent productos con stock igual o menor al mínimo.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-21 Mostrar una notificación visual de confirmación después de\par
+\noindent cada registro exitoso.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-22 Buscar productos por nombre, código y categoría. Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Validado\par
+\noindent RF-23 Presentar en la pantalla de inicio las gráficas de ventas diarias\par
+\noindent antes del resto de información.\par
+\noindent Administrador /\par
+\noindent Vendedor\par
+\noindent Entrevista 2 Definido\par
+\section*{7. Requisitos no funcionales}
+\subsection*{7.1 Convención}
+\noindent Los requisitos no funcionales se identifican como RNF-01, RNF-02, etc.\par
+\subsection*{7.2 Matriz de requisitos no funcionales}
+\noindent ID Categoría Requisito Fuente Estado\par
+\noindent RNF-01 Disponibilidad El sistema deberá estar disponible las 24 horas del día. Entrevista 2 Validado\par
+\noindent RNF-02 Usabilidad /\par
+\noindent Portabilidad\par
+\noindent La interfaz debe adaptarse principalmente al uso en\par
+\noindent teléfono móvil y, de forma complementaria, en portátil.\par
+\noindent Entrevista 2 Validado\par
+\noindent RNF-03 Conectividad La operación del sistema requiere conexión a internet fija y\par
+\noindent estable; no se contempla modo sin conexión.\par
+\noindent Entrevista 2 Validado\par
+\noindent RNF-04 Seguridad / Acceso El sistema contemplará acceso para 4 usuarios: 1 cuenta\par
+\noindent de administrador y 3 cuentas de vendedores.\par
+\noindent Entrevista 2 Validado\par
+\section*{8. Reglas de negocio y roles}
+\subsection*{8.1 Reglas de negocio}
+\noindent ID Regla de negocio Fuente Requisitos\par
+\noindent relacionados\par
+\noindent RN-01 Los gastos por compra de mercadería ingresan al inventario; los gastos\par
+\noindent menores de caja (fundas, vasos, limpieza) solo afectan la caja.\par
+\noindent Entrevista 2 RF-08, RF-15\par
+\noindent RN-02 Toda mercadería de proveedores se registra con factura; el ingreso\par
+\noindent manual solo se habilita para la toma física inicial.\par
+\noindent Entrevista 2 RF-08, RF-09\par
+\noindent RN-03 Las devoluciones a proveedores solo proceden si están respaldadas por\par
+\noindent una nota de crédito física.\par
+\noindent Entrevista 2 RF-11\par
+\noindent RN-04 El SRI no permite anular facturas emitidas a consumidor final; solo aplican\par
+\noindent notas de crédito cuando constan nombre y cédula.\par
+\noindent Entrevista 2 RF-13\par
+\noindent RN-05 Ningún producto puede eliminarse de la base; se mantiene su historial\par
+\noindent completo.\par
+\noindent Entrevista 2 RF-04\par
+\subsection*{8.2 Roles y permisos definidos}
+\noindent Rol Cantidad Permisos\par
+\noindent Administrador 1 Acceso completo a todos los módulos (ingresos, ediciones, bajas, gastos, cierres y\par
+\noindent reportes). Sin eliminación de productos según RF-04.\par
+\noindent Vendedor 3 Visualización de productos y emisión/registro de ventas; sin acceso al resto de módulos\par
+\noindent administrativos.\par
+\section*{9. Matriz de trazabilidad}
+\noindent Problema Necesidad Evidencia Requisito Stakeholder\par
+\noindent P01. Dificultad para\par
+\noindent llevar control diario de\par
+\noindent inventario.\par
+\noindent N01. Consultar stock\par
+\noindent real al instante.\par
+\noindent E1: No existe reporte de\par
+\noindent cantidades al final del día.\par
+\noindent RF-01, RF-07 Caterine Parreño\par
+\noindent P02. Quiebres de stock\par
+\noindent y pedidos duplicados.\par
+\noindent N02. Alertas tempranas\par
+\noindent de reposición.\par
+\noindent E1/E2: Se avisa de memoria o\par
+\noindent por mensajes de texto.\par
+\noindent RF-06, RF-20 Caterine Parreño /\par
+\noindent María Parreño\par
+\noindent P03. Descuadre de caja\par
+\noindent en horas pico.\par
+\noindent N03. Registrar ventas\par
+\noindent por método de pago y\par
+\noindent gastos menores.\par
+\noindent E1/E2: Se olvidan apuntes de\par
+\noindent ventas, transferencias y\par
+\noindent gastos.\par
+\noindent RF-12, RF-14,\par
+\noindent RF-15, RF-16\par
+\noindent Caterine Parreño /\par
+\noindent María Parreño\par
+\noindent P04. Falta de registro de\par
+\noindent pérdidas y mermas.\par
+\noindent N04. Controlar bajas y\par
+\noindent devoluciones a\par
+\noindent proveedores.\par
+\noindent E1/E2: Botellas rotas o\par
+\noindent dañadas sin respaldo formal.\par
+\noindent RF-10, RF-11,\par
+\noindent RF-19\par
+\noindent Caterine Parreño\par
+\noindent P05. Pérdida de historial\par
+\noindent si se borran productos.\par
+\noindent N05. Mantener\par
+\noindent trazabilidad histórica.\par
+\noindent E2: Rechazo expreso a\par
+\noindent eliminar productos sin\par
+\noindent movimiento.\par
+\noindent RF-04 Caterine Parreño\par
+\section*{10. Preguntas y ambigüedades pendientes}
+\noindent ID Requisito Tema Detalle pendiente Estado\par
+\noindent PND-01 RF-06 Stock mínimo por\par
+\noindent producto\par
+\noindent Caterine Parreño quedó en entregar el listado completo\par
+\noindent del inventario con el stock mínimo de cada producto.\par
+\noindent Pendiente de\par
+\noindent recepción\par
+\noindent PND-02 RF-12 Artículos de alta\par
+\noindent rotación y bajo monto\par
+\noindent Definir cómo agilizar el registro de productos pequeños\par
+\noindent (cigarrillos, chicles, caramelos) en horas pico.\par
+\noindent Pendiente de\par
+\noindent aclaración\par
+\noindent PND-03 RF-08 Proveedores\par
+\noindent secundarios\par
+\noindent Definir cómo se registrarán los costos más altos cuando\par
+\noindent se compra de emergencia a proveedores secundarios.\par
+\noindent Pendiente de\par
+\noindent aclaración\par
+\noindent PND-04 RF-13 Facturación y\par
+\noindent anulaciones SRI\par
+\noindent Aclarar el manejo operativo de facturas electrónicas,\par
+\noindent anulaciones y notas de crédito con el SRI.\par
+\noindent Pendiente de\par
+\noindent aclaración\par
+\noindent PND-05 RNF-01 Horario real de\par
+\noindent atención\par
+\noindent v0.1 indica atención de 14:00 a 01:00, mientras en E2 se\par
+\noindent mencionó operación 24/7.\par
+\noindent Pendiente de\par
+\noindent confirmar\par
+\noindent PND-06 RF-01 Base inicial de\par
+\noindent productos\par
+\noindent Pendiente de recibir el archivo con el detalle del catálogo\par
+\noindent actual.\par
+\noindent Pendiente de\par
+\noindent recepción\par
+\section*{11. Observaciones del equipo}
+\begin{enumerate}[leftmargin=*]
+\item En la Entrevista 2 se descartó la eliminación de productos; cualquier producto sin uso conservará su historial.
+\item Queda pendiente recibir el listado de inventario con stocks mínimos ofrecido por Caterine Parreño.
+\item Se debe profundizar en la siguiente sesión sobre la normativa del SRI para anulaciones y notas de crédito, así
+como el manejo exacto de caja y descuentos.
+\item Resumen de requisitos
+Tipo Cantidad Estado
+Requisitos de negocio 5 Validados (E1 / E2)
+Requisitos funcionales 23 21 validados/definidos, 1 ajustado (RF-04), 1 con observación (RF-13)
+Requisitos no funcionales 4 Validados (E2)
+Reglas de negocio 5 Validados (E2)
+\end{enumerate}
+\end{document}
