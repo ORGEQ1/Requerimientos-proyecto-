@@ -1,0 +1,417 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{puceazul}{RGB}{15,45,95}
+\definecolor{grisclaro}{RGB}{245,247,250}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small Pontificia Universidad Católica del Ecuador -- Ambato}
+\rhead{\small Inventario E35 -- Requisitos v0.1}
+\lfoot{\small Carrera de Sistemas de Información}
+\rfoot{\small Página \thepage}
+
+\titleformat{\section}{\Large\bfseries\color{puceazul}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{puceazul}}{\thesubsection}{0.5em}{}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ==================== PORTADA ====================
+\begin{center}
+  {\Large\bfseries\color{puceazul} Pontificia Universidad Católica del Ecuador}\\[0.2em]
+  {\large\bfseries AMBATO}\\[0.2em]
+  {\normalsize Carrera de Sistemas de Información}\\[1.6cm]
+
+  {\huge\bfseries\color{puceazul} DOCUMENTO DE REQUISITOS v0.1}\\[0.8cm]
+
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}L{4.2cm}L{10.5cm}@{}}
+    \toprule
+    \textbf{Asignatura} & Ingeniería de Requerimientos \\
+    \textbf{Proyecto} & Inventario E35 \\
+    \textbf{Equipo} & Equipo N.\textsuperscript{o} 1 \\
+    \textbf{Integrantes} &
+      Gabriel Guambo -- SCRUM Master \\
+      & Naomi Vallejo -- Tester/Product Owner \\
+      & Katherine Santamaria -- Backend \\
+      & Paula Camacho -- Frontend \\
+      & Misael Quishpe -- Full Stack \\
+      & Doménica Viscarra -- Diseñadora UX/UI \\
+      & Alex Mora -- Stakeholder \\
+    \textbf{Stakeholder principal} & Caterine Parreño / Administradora del negocio \\
+    \textbf{Versión} & 0.1 \\
+    \textbf{Fecha} & 03/11/2026 \\
+    \textbf{Estado} & Borrador Pendiente de validación \\
+    \bottomrule
+  \end{tabular}
+  \renewcommand{\arraystretch}{1.0}
+
+  \vfill
+  {\small
+    Dirección: Av. Manuelita Sáenz y Remigio Crespo -- Código postal: 180207\\
+    Ambato -- Ecuador / www.pucesa.edu.ec
+  }
+\end{center}
+\clearpage
+
+% ==================== SECCIÓN 1 Y 2 ====================
+\section{Control de versiones}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{1.8cm}L{2.4cm}L{2.5cm}L{8.2cm}@{}}
+  \toprule
+  \textbf{Versión} & \textbf{Fecha} & \textbf{Responsable} & \textbf{Descripción} \\
+  \midrule
+  0.1 & 16/10/2026 & Equipo & Primera versión de requisitos obtenidos mediante el proceso de elicitación \\
+  0.2 & 20/10/2026 & Equipo & Segunda versión de requisitos obtenidos mediante el proceso de Levantamiento de Requerimientos \\
+  0.3 & 03/11/2026 & Equipo & Tercera versión de Requisitos v0.1, complemento del Project Charter, elaborado por el equipo. \\
+  \bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+\end{center}
+
+\section{Relación con el Project Charter}
+\subsection{Propósito}
+Este documento complementa el Project Charter mediante la identificación y documentación inicial de los requisitos que deberá satisfacer la solución propuesta.
+
+\subsection{Relación con el Charter}
+El Project Charter define principalmente:
+\begin{itemize}[nosep]
+  \item problema;
+  \item necesidad;
+  \item objetivo;
+  \item alcance inicial;
+  \item stakeholders;
+  \item contexto del proyecto.
+\end{itemize}
+
+El presente documento profundiza en:
+\begin{itemize}[nosep]
+  \item requisitos de negocio;
+  \item requisitos funcionales;
+  \item requisitos no funcionales;
+  \item reglas de negocio;
+  \item trazabilidad de los requisitos.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Importante:} los requisitos contenidos en esta versión aún no han sido validados formalmente por el stakeholder.
+
+% ==================== SECCIÓN 3 Y 4 ====================
+\section{Contexto del proyecto}
+\subsection{Problema}
+\textbf{Descripción:} El inventario llevado actualmente presenta limitaciones operativas, la persona encargada experimente complicaciones frecuentes al momento de ordenar y reponer los productos, lo que genera desabastecimiento.
+
+\subsection{Necesidad}
+\textbf{Descripción:} Desarrollar un sistema de inventario digitalizado basado en una página web para automatizar los procesos de la licenciaría, que permita registrar de manera sencilla la entrada y salida de productos necesarios en la licorería además de evitar desabastecimientos.
+
+\subsection{Objetivo}
+\textbf{Descripción:} Desarrollar una plataforma digital para el control del inventario de la licorería E35 que registre la entrada y salida de productos y notifique a los dueños la falta de stock mediante alertas de productos por acabarse, evitando así pérdidas en las ventas semanales.
+
+\subsection{Solución propuesta}
+\textbf{Descripción:} Una página web que reemplace el registro manual de inventario, mejorando la organización de productos y optimizando el tiempo de las personas involucradas.
+
+\section{Stakeholders relacionados con los requisitos}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{1.6cm}L{3.4cm}L{3.6cm}L{6.3cm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Stakeholder} & \textbf{Rol} & \textbf{Interés / necesidad} \\
+  \midrule
+  ST-01 & Caterine Parreño & Administradora del negocio & Supervisar las ventas, controlar el inventario y generar reportes \\
+  ST-02 & María Parreño & Atención del cliente & Registrar pedidos y ventas, verificar disponibilidad de los productos \\
+  ST-03 & Alex Mora & Stakeholder & Especificaciones claras y requerimientos viables \\
+  \bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+\end{center}
+
+% ==================== SECCIÓN 5 Y 6 ====================
+\section{Requisitos de negocio}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{1.5cm}L{7.5cm}L{2.4cm}L{1.8cm}L{1.8cm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Descripción (objetivo o necesidad de negocio)} & \textbf{Fuente} & \textbf{Prioridad} & \textbf{Estado} \\
+  \midrule
+  RB-01 & Control del stock en tiempo real mediante un registro digital y alertas de stock mínimo & Entrevista 3 & Pendiente & Validado \\
+  RB-02 & Registrar las ventas con múltiples formas de pago y realizar el cierre de caja diario & Entrevista 3 & Pendiente & Validado \\
+  RB-03 & Operar el sistema de manera ininterrumpida desde teléfonos móviles y laptops & Entrevista 3 & Pendiente & Validado \\
+  RB-04 & Separación de gastos operativos de caja con el control del inventario & Entrevista 3 & Pendiente & Validado \\
+  RB-05 & Respaldar la base de datos diariamente & Entrevista 3 & Pendiente & Validado \\
+  \bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+\end{center}
+
+\section{Requisitos funcionales}
+\subsection{Convención de identificación}
+Los requisitos funcionales se identifican como RF-01, RF-02, RF-03, etc.
+
+\subsection{Matriz de requisitos funcionales}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{1.5cm}L{7.8cm}L{2.5cm}L{1.8cm}L{2.0cm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Requisito funcional} & \textbf{Actor / usuario} & \textbf{Fuente} & \textbf{Estado} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{ID} & \textbf{Requisito funcional} & \textbf{Actor / usuario} & \textbf{Fuente} & \textbf{Estado} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  RF-01 & El sistema deberá permitir al usuario consultar los productos del inventario. & Administrador & Entrevista 2 & Validado \\
+  RF-02 & El sistema deberá permitir al administrador registrar un producto nuevo en el inventario (Código, Descripción, Precio, Margen ganancia, Categoría, IVA, Stock mínimo). & Administrador & Entrevista 3 & Validado \\
+  RF-03 & El sistema deberá permitir al administrador modificar los datos de un producto. & Administrador & Entrevista 2 & Validado \\
+  RF-04 & El sistema deberá permitir al administrador crear categorías y asignar opcionalmente una categoría a cada producto & Administrador & Entrevista 2 & Validado \\
+  RF-05 & El sistema deberá permitir al administrador configurar el umbral de stock mínimo de cada producto de forma individual y recibir una alerta al llegar al mínimo. & Administrador & Entrevista 2 & Validado \\
+  RF-06 & El sistema deberá mostrar el reporte de movimientos del inventario en documento XLS y PDF & Administrador & Entrevista 2 & Validado \\
+  RF-07 & El sistema deberá permitir registrar el ingreso de la mercadería entregada por los proveedores. & Administrador & Entrevista 2 & Requiere modificación \\
+  RF-08 & El sistema deberá permitir registrar una venta y anularla. & Administrador & Entrevista 2 & Validado \\
+  RF-09 & El sistema deberá mostrar al usuario las ventas por método de pago. & Administrador & Entrevista 2 & Validado \\
+  RF-10 & El sistema deberá permitir registrar gastos que no correspondan a pedidos a proveedores & Administrador & Entrevista 2 & Validado \\
+  RF-11 & El sistema deberá permitir realizar el cierre de caja y generar su reporte cuando sea necesario. & Administrador & Entrevista 2 & Validado \\
+  RF-12 & El sistema deberá requerir al usuario el ingreso de sus credenciales (nombre de usuario y contraseña) para iniciar sesión. & Administrador / vendedores & Entrevista 3 & Validado \\
+\end{longtable}
+\renewcommand{\arraystretch}{1.0}
+
+% ==================== SECCIÓN 7 ====================
+\section{Requisitos no funcionales}
+\subsection{Convención}
+Los requisitos no funcionales se identifican como RNF-01, RNF-02, RNF-03, etc.
+
+\subsection{Matriz de requisitos no funcionales}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{1.5cm}L{2.5cm}L{7.8cm}L{1.8cm}L{2.0cm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Categoría} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Estado} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{ID} & \textbf{Categoría} & \textbf{Requisito} & \textbf{Fuente} & \textbf{Estado} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  RNF-01 & Disponibilidad & El sistema deberá estar disponible las 24 horas del día. Se excluyen los mantenimientos programados y avisados al administrador y las fallas de internet & Entrevista 2 & Validado \\
+  RNF-02 & Usabilidad & El sistema deberá resaltar visualmente en la pantalla de inventario aquellos productos cuyo stock actual sea igual o menor al umbral mínimo establecido & Entrevista 2 & Validado \\
+  RNF-03 & Usabilidad & El sistema deberá encontrar productos por nombre, código o categoría sin distinguir mayúsculas, minúsculas ni tildes, y admitir coincidencia parcial. & Entrevista 2 & Validado \\
+  RNF-04 & Accesibilidad & El sistema deberá mostrar una notificación visual de confirmación al usuario tras el registro exitoso de cualquier transacción o cambio en el sistema & Entrevista 2 & Validado \\
+  RNF-05 & Disponibilidad & El sistema requerirá una conexión a internet estable y fija de manera permanente para operar en línea, debido al alto porcentaje de clientes que pagan mediante transferencias. & Entrevista 2 & Validado \\
+  RNF-06 & Usabilidad & El sistema deberá presentar todos los montos de dinero con el símbolo \$ y exactamente dos decimales. & Entrevista 1 & Pendiente \\
+  RNF-07 & Compatibilidad & El sistema deberá permitir descargar los reportes de movimientos de inventario en formato PDF y XLS. & Entrevista 2 & Validado \\
+  RNF-08 & Usabilidad & El sistema deberá presentar una pantalla de inicio con un resumen visual que incluya gráficas, avisos y accesos directos antes de mostrar el resto de la información del inventario. & Entrevista 2 & Validado \\
+  RNF-09 & Rendimiento & El sistema deberá procesar las transacciones de venta y las consultas de inventario en menos de 4 segundos. & Entrevista 1 & Pendiente \\
+  RNF-10 & Seguridad & El sistema deberá asignar la fecha y hora de registro de cada transacción desde el reloj del servidor, sin que el usuario pueda modificarla. & Entrevista 1 & Pendiente \\
+  RNF-11 & Compatibilidad & El sistema deberá poder usarse desde los navegadores (Chrome, Edge, Mozilla), en sus dos últimas versiones estables, en computadores de escritorio, portátiles y teléfonos. & Entrevista 2 & Validado parcialmente \\
+  RNF-12 & Rendimiento & El sistema deberá bloquear valores negativos, letras y decimales inválidos en cantidades de inventario y valores monetarios, y mostrar una ventana emergente de advertencia. & Entrevista 1 & Pendiente \\
+  RNF-13 & Seguridad & El sistema deberá almacenar las contraseñas cifradas. & Entrevista 1 & Pendiente \\
+  RNF-14 & Seguridad & El sistema deberá exigir un inicio de sesión individualizado mediante credenciales únicas (nombre de usuario y contraseña) para cada una de las 4 cuentas del sistema (1 cuenta de administrador y 3 cuentas de vendedores). & Entrevista 3 & Validado \\
+  RNF-15 & Confiabilidad & El sistema deberá evitar un stock negativo o inconsistente cuando dos usuarios operen sobre el mismo producto al mismo tiempo & Entrevista 1 & Pendiente \\
+\end{longtable}
+\renewcommand{\arraystretch}{1.0}
+
+\noindent\textbf{Categorías posibles:} rendimiento, seguridad, usabilidad, disponibilidad, compatibilidad, mantenibilidad, escalabilidad y accesibilidad.
+
+% ==================== SECCIÓN 8 ====================
+\section{Reglas de negocio}
+\noindent\textbf{Convención:} RN-01, RN-02, RN-03, etc.
+
+\medskip
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{1.5cm}L{7.8cm}L{2.3cm}L{3.5cm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Regla de negocio} & \textbf{Fuente} & \textbf{Requisitos relacionados} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{ID} & \textbf{Regla de negocio} & \textbf{Fuente} & \textbf{Requisitos relacionados} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  RN-01 & Prohibir la eliminación definitiva de los productos, solo se permite su desactivación & Entrevista 3 & RF-04, RF-05 \\
+  RN-02 & Exigir nota de crédito obligatoria para habilitar la devolución del producto & Entrevista 3 & RF-13 \\
+  RN-03 & Prohibir la anulación de facturas a consumidor final & Entrevista 3 & RF-16 \\
+  RN-04 & Registrar insumos del local sin afectar el inventario & Entrevista 3 & RF-19 \\
+  RN-05 & Limitar al rol de vendedor a la facturación y la consulta & Entrevista 3 & RF-08, RF-14 \\
+  RN-06 & La asignación de la categoría es opcional al registrar un producto & Entrevista 3 & RF-02, RF-05, RNF-01 \\
+  RN-07 & Exigir una justificación para el registro de bajas por rotura o deterioro & Entrevista 3 & RF-12, RF-22 \\
+\end{longtable}
+\renewcommand{\arraystretch}{1.0}
+
+% ==================== SECCIÓN 9 ====================
+\section{Matriz de trazabilidad}
+\subsection{Trazabilidad hacia la fuente}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{3.2cm}L{3.6cm}L{4.4cm}L{4.2cm}@{}}
+  \toprule
+  \textbf{Requisito} & \textbf{Fuente} & \textbf{Pregunta / evidencia} & \textbf{Necesidad relacionada} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Requisito} & \textbf{Fuente} & \textbf{Pregunta / evidencia} & \textbf{Necesidad relacionada} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  RF01. Inventario digitalizado de productos. & Entrevista a la administradora de la licorera E35. & E01: No se puede llevar un control diario de la mercadería. & N01: Disponer de un inventario actualizado. \\
+  RF02. Notificación de stock mínimo. & Entrevista a la administradora de la licorera E35. & E02: No existe un inventario para revisar los productos faltantes. & N02: Identificar los productos faltantes. \\
+  RF03. Organización de productos por categorías. & Entrevista a la administradora de la licorera E35. & E02: Existe dificultad para controlar los productos disponibles. & N03: Mejorar la gestión y el control de mercadería. \\
+  RF04. Registro de datos para verificar el abastecimiento diario. & Entrevista a la administradora de la licorera E35. & E04: El personal no dispone de un reporte con las cantidades de productos. & N04: Revisar constantemente los productos disponibles. \\
+  RF05. Acceso para registrar nuevos productos. & Entrevista a la administradora de la licorera E35. & E05: En días de alta afluencia se dificulta registrar las ventas. & N05: Reducir el tiempo de registro. \\
+  RF06. Registro de productos vendidos. & Entrevista a la administradora de la licorera E35. & E06: Los productos pequeños tienen alta rotación y no siempre se registran. & N06: Mejorar el registro de ventas y productos pequeños. \\
+  RF07. Módulo de registro de gastos. & Entrevista a la administradora de la licorera E35. & E07: Los gastos se registran de memoria al finalizar el día. & N07: Registrar los gastos diarios sin depender de la memoria. \\
+  RF08. Generación de reportes de ventas y rotación & Entrevista a la administradora de la licorera E35. & E08: No existe un historial de los productos con mayor rotación. & N08: Identificar los productos más vendidos. \\
+  RF09. Actualización dinámica del stock. & Entrevista a la administradora de la licorera E35. & E09: El proceso manual impide actualizar el stock al instante. & N09: Disponer de una actualización automática del stock. \\
+  RF10. Registro de entrada de mercadería. & Entrevista a la administradora de la licorera E35. & E10: Los pedidos tardíos obligan a recurrir a proveedores alternativos. & N10: Mejorar el control de la mercadería recibida. \\
+\end{longtable}
+\renewcommand{\arraystretch}{1.0}
+
+% ==================== SECCIÓN 10 ====================
+\section{Matriz de trazabilidad completa}
+\noindent\textbf{Recorrido:} Problema $\rightarrow$ Necesidad $\rightarrow$ Evidencia $\rightarrow$ Requisito.
+
+\medskip
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3.1cm}L{3.3cm}L{1.8cm}L{2.0cm}@{}}
+  \toprule
+  \textbf{Problema} & \textbf{Necesidad} & \textbf{Evidencia} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Stakeholder} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Problema} & \textbf{Necesidad} & \textbf{Evidencia} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Stakeholder} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  P01. Dificultad en el control del inventario. & N01. Mantener el inventario actualizado. & E01. No se puede llevar un control diario de la mercadería. & RF01. Inventario digitalizado de productos. & Funcional & María Parreño \\
+  P02. Falta de control periódico de productos disponibles. & N02. Identificar productos faltantes. & E02. No existe un inventario para consultar productos faltantes. & RF02. Notificación de stock mínimo. & Funcional & María Parreño \\
+  P02. Falta de control de productos disponibles. & N03. Mejorar la gestión de mercadería. & E02. Dificultad para consultar los productos disponibles. & RF03. Organización de productos por categorías. & Funcional & María Parreño \\
+  P04. Desconocimiento de las cantidades disponibles. & N04. Revisar constantemente los productos. & E04. No existe un reporte de cantidades de productos. & RF04. Registro de datos para verificar el abastecimiento & Funcional & María Parreño \\
+  P05. Confusiones al registrar las ventas. & N05. Reducir el tiempo de registro. & E05. Dificultad para registrar ventas en días concurridos. & RF05. Acceso para registrar nuevos productos. & Funcional & María Parreño \\
+  P06. Falta de control de productos pequeños. & N06. Mejorar el registro de ventas. & E06. Los productos pequeños se venden frecuentemente y no se registran. & RF06. Registro de productos vendidos. & Funcional & María Parreño \\
+  P07. Falta de registro formal de gastos. & N07. Registrar los gastos diarios. & E07. Los gastos se anotan de memoria al finalizar el día. & RF07. Módulo de registro de gastos. & Funcional & María Parreño \\
+  P08. Falta de información histórica de ventas. & N08. Identificar los productos con mayor rotación. & E08. No existe un historial de productos más vendidos. & RF08. Reportes de ventas y rotación. & Funcional & Caterine Parreño \\
+  P09. Desactualización del stock por procesos manuales. & N09. Actualizar automáticamente el stock. & E09. El stock no se actualiza al instante. & RF09. Actualización dinámica de entradas y salidas. & Funcional & María Parreño \\
+  P10. Pérdida de ventas por planificación inadecuada de pedidos. & N10. Mejorar el control de mercadería recibida. & E10. Se recurre a proveedores alternativos con precios más elevados. & RF10. Registro de entrada de mercadería. & Funcional & Caterine Parreño \\
+\end{longtable}
+\renewcommand{\arraystretch}{1.0}
+
+% ==================== SECCIÓN 11 Y 12 ====================
+\section{Preguntas y ambigüedades pendientes}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{1.4cm}L{2.0cm}L{3.8cm}L{5.5cm}L{2.6cm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Requisito relacionado} & \textbf{Duda / ambigüedad} & \textbf{Pregunta para el stakeholder} & \textbf{Estado} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{ID} & \textbf{Requisito relacionado} & \textbf{Duda / ambigüedad} & \textbf{Pregunta para el stakeholder} & \textbf{Estado} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Q-01 & RF-16 & Se necesitan notas de crédito para registrar devoluciones a proveedores & ¿Considera necesario poder registrar devoluciones de proveedores? & Pendiente de aclaración \\
+  Q-02 & RF-13 & Se necesitan notas de crédito para registrar devoluciones a clientes solo con factura con datos & ¿Considera necesario el ingreso de devoluciones que realizan los clientes? & Pendiente de aclaración \\
+  Q-03 & RF-11 & Aclarar si es de forma de factura o manual & ¿Qué tan complicado es el ingreso mediante factura, cómo se realiza? & Pendiente de aclaración \\
+  Q-04 & RF-19 & Aclarar exactamente cuales gastos no corresponden al inventario, pero pertenecen a la caja diaria & ¿A qué se refiere con gastos que no ingresa al inventario, pero si a la caja diaria? & Pendiente de aclaración \\
+  Q-05 & RF-10 & En el tema de reportes hay que aclarar exactamente que incluirá y como será el formato para PDF y para XLS & ¿Para los reportes nos podría aclarar que debería incluir un reporte?, ¿Qué considera importante saber al final del día? & Pendiente de aclaración \\
+\end{longtable}
+\renewcommand{\arraystretch}{1.0}
+
+\section{Estado de los requisitos}
+Todos los requisitos inician como ``Pendiente de validación''. Estados posibles en versiones posteriores:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{4.5cm}L{10.5cm}@{}}
+  \toprule
+  \textbf{Estado} & \textbf{Significado} \\
+  \midrule
+  Pendiente de validación & Aún no revisado por el stakeholder \\
+  Validado & Aprobado por el stakeholder \\
+  Requiere modificación & El stakeholder solicitó cambios \\
+  Rechazado & El stakeholder descartó el requisito \\
+  Pendiente de aclaración & Existe una duda que debe resolverse \\
+  \bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+\end{center}
+
+\medskip
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{2.0cm}L{10.5cm}L{3.2cm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Requisito} & \textbf{Estado} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{ID} & \textbf{Requisito} & \textbf{Estado} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  RF-01 & El sistema deberá permitir consultar los productos del inventario & Validado \\
+  RF-02 & El sistema deberá permitir al administrador registrar un producto nuevo en el inventario & Validado \\
+  RF-03 & El sistema deberá permitir al administrador modificar los datos de un producto & Validado \\
+  RF-04 & El sistema deberá permitir al usuario desactivar un producto cuando este cuente con historial & Validado \\
+  RF-05 & El sistema deberá permitir al usuario Administrador eliminar permanentemente un producto & Rechazado \\
+  RF-06 & El sistema deberá permitir al administrador crear categorías & Validado \\
+  RF-07 & El sistema deberá permitir al administrador el precio de venta de forma individual & Validado \\
+  RF-08 & El sistema deberá permitir registrar bajas de inventario por perdida, rotura o deterioro & Validado \\
+  RF-09 & El sistema deberá permitir registrar una venta & Validado \\
+  RF-10 & El sistema deberá mostrar al usuario las ventas por método de pago & Validado \\
+  RF-11 & El sistema deberá permitir registrar gastos que no correspondan a pedidos a proveedores & Requiere modificación \\
+  RF-12 & EL sistema deberá permitir realizar al cierre de cajas y generar su reporte & Validado \\
+  RF-13 & El sistema deberá requerir credenciales para iniciar sesión & Validado \\
+\end{longtable}
+\renewcommand{\arraystretch}{1.0}
+
+% ==================== SECCIÓN 13, 14 Y 15 ====================
+\section{Observaciones del equipo}
+En esta versión se han identificado los siguientes aspectos que requieren aclaración durante la próxima sesión con el stakeholder:
+\begin{enumerate}[nosep]
+  \item Aclarar con los stakeholders la normativa, los requisitos y el funcionamiento de integración con el SRI para el diseño y correcto funcionamiento del módulo de facturación.
+  \item Se debe detallar con precisión cuáles son los gastos operativos que no corresponden al inventario pero que sí afectan directamente a la caja diaria (como la compra de vasos, fundas o artículos de limpieza).
+  \item Aclarar exactamente qué incluirá el reporte y cómo será el formato de diseño y estructuración para las descargas en PDF y XLS (Excel).
+\end{enumerate}
+
+\section{Resumen de requisitos}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{4.2cm}L{2.5cm}L{8.3cm}@{}}
+  \toprule
+  \textbf{Tipo} & \textbf{Cantidad} & \textbf{Estado} \\
+  \midrule
+  Requisitos de negocio & 5 & Validado \\
+  Funcionales & 12 & Validado / Con observaciones (Diversos estados: Validados, Requieren modificación, etc.) \\
+  No funcionales & 15 & Validado / Pendiente \\
+  Reglas de negocio & 7 & Validado \\
+  \bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+\end{center}
+
+\section{Declaración de Uso de Inteligencia Artificial}
+Para la elaboración de este documento se utilizó la herramienta de Inteligencia Artificial Gemini exclusivamente como apoyo para la redacción de los requerimientos del sistema. Todo el contenido fue revisado, analizado y validado por el equipo de trabajo antes de su entrega.
+
+\end{document}
