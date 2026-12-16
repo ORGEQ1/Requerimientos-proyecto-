@@ -1,0 +1,764 @@
+% =====================================================================
+%  Estudio de Prefactibilidad v0.1
+%  Ingeniería de Requerimientos - RdA3 - Tema 1: Análisis de factibilidad
+%  PUCE Sede Ambato - Carrera de Sistemas de Información
+%  Compilar con: pdflatex estudio-prefactibilidad.tex (dos veces, por el índice)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array,tabularx,longtable,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\definecolor{azul}{HTML}{1B7FC4}
+\definecolor{azulclaro}{HTML}{EAF4FB}
+\definecolor{tinta}{HTML}{0F2A3D}
+\hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=azul}
+
+% ---------------------------------------------------------------------
+% Datos del proyecto: complete estas líneas una sola vez
+% ---------------------------------------------------------------------
+\newcommand{\proyecto}{Nombre del sistema}
+\newcommand{\cliente}{Nombre de la organización cliente}
+\newcommand{\equipo}{Nombre o número del equipo}
+\newcommand{\integrantes}{Integrante 1 \\ Integrante 2 \\ Integrante 3 \\ Integrante 4 \\ Integrante 5 \\ Integrante 6}
+\newcommand{\fecha}{dd/mm/2026}
+\newcommand{\version}{0.1}
+
+% ---------------------------------------------------------------------
+% Comandos de la plantilla
+% \instruccion{...} : qué información recopilar (bórrela al terminar)
+% \completar{...}   : espacio que el equipo debe reemplazar por contenido
+% ---------------------------------------------------------------------
+\newcommand{\instruccion}[1]{%
+  \par\noindent\fcolorbox{azul}{azulclaro}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Qué recopilar.} #1}}\par\medskip}
+\newcommand{\completar}[1]{\textcolor{azul}{[#1]}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Estudio de Prefactibilidad v\version}
+\rhead{\small \proyecto}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}p{2.2cm}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}p{2.2cm}}
+
+\begin{document}
+
+% =====================================================================
+% PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+{\large PONTIFICIA UNIVERSIDAD CATÓLICA DEL ECUADOR \\ SEDE AMBATO\par}
+\vspace{0.4cm}
+{Escuela de Hábitat, Infraestructura y Creatividad \\ Carrera de Sistemas de Información\par}
+\vspace{2.2cm}
+{\color{azul}\rule{\linewidth}{1.2pt}}\par\vspace{0.4cm}
+{\Huge\bfseries Estudio de Prefactibilidad\par}
+\vspace{0.3cm}
+{\Large \proyecto\par}
+\vspace{0.2cm}
+{\large Cliente: \cliente\par}
+{\color{azul}\rule{\linewidth}{1.2pt}}\par
+\vspace{1.8cm}
+\begin{tabular}{ll}
+Asignatura: & Ingeniería de Requerimientos \\
+Nivel y paralelo: & Tercero ``A'' \\
+Resultado de aprendizaje: & RdA3 -- Criterio 1 \\
+Equipo: & \equipo \\
+Versión: & \version \\
+Fecha: & \fecha \\
+\end{tabular}
+
+\vspace{1.4cm}
+{\bfseries Integrantes\par}
+\vspace{0.2cm}
+\begin{tabular}{c}\integrantes\end{tabular}
+
+\vfill
+{Docente: Ing. Alex Mora. Mg.\par}
+{Periodo académico 2PO2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section*{Control de versiones}
+\addcontentsline{toc}{section}{Control de versiones}
+% =====================================================================
+\instruccion{Registre cada versión que se suba al repositorio. Use el mismo número de versión del commit o de la etiqueta en GitHub y el código de la tarea de Jira.}
+
+\begin{tabularx}{\linewidth}{@{}l l l Y l@{}}
+\toprule
+\textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
+\midrule
+0.1 & \completar{dd/mm/aaaa} & \completar{nombre} & Primera versión del estudio & \completar{PROY-00} \\
+ & & & & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Resumen ejecutivo}
+% =====================================================================
+\instruccion{Escríbalo al final, en una sola página, para quien decide y paga. Debe contener: (1) el problema con una cifra que lo dimensione; (2) las alternativas evaluadas en una frase; (3) la alternativa recomendada; (4) su inversión, costo anual, beneficio anual, período de recuperación y VAN; (5) el plazo y las fases; (6) la decisión concreta que se solicita.
+
+\emph{Ejemplo del caso Movimiento Vital:} ``El centro pierde cerca del 15\,\% de sus citas por inasistencia [...] Recomendamos el desarrollo a medida, con una inversión de \$15.312 [...] Decisión solicitada: aprobar la fase 1.''}
+
+\completar{Redacte aquí el resumen ejecutivo (entre 250 y 400 palabras).}
+
+% =====================================================================
+\section{Introducción}
+% =====================================================================
+\subsection{Propósito del estudio}
+\instruccion{Explique qué decisión debe apoyar este estudio y para quién se escribe (patrocinador, propietario, gerencia).}
+\completar{Propósito.}
+
+\subsection{Alcance del estudio}
+\instruccion{Indique qué procesos y áreas del cliente cubre el estudio y cuáles quedan fuera. Aclare que es un estudio de \textbf{prefactibilidad}: compara alternativas con estimaciones razonadas y supuestos escritos, no con cotizaciones firmes.}
+\completar{Alcance.}
+
+\subsection{Documentos de referencia}
+\instruccion{Liste los documentos previos del proyecto en los que se basa el estudio, con su versión y su ubicación en el repositorio.}
+
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\textbf{Documento} & \textbf{Versión} & \textbf{Ubicación en el repositorio} \\
+\midrule
+Project Charter & \completar{v0.x} & \completar{docs/...} \\
+Documento de Elicitación & \completar{v0.x} & \completar{docs/...} \\
+Documento de Requisitos & \completar{v0.x} & \completar{docs/...} \\
+Modelo de casos de uso & \completar{v0.x} & \completar{docs/...} \\
+Diagramas de procesos & \completar{v0.x} & \completar{docs/...} \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Normas y estándares aplicados}
+\instruccion{Cite las normas que respaldan el estudio y diga para qué usa cada una. Mínimo: ISO/IEC/IEEE 29148:2018 (característica \emph{factible} de los requisitos), ISO/IEC/IEEE 15288 (análisis del negocio y evaluación de alternativas de solución) y, si el sistema trata datos de personas, la Ley Orgánica de Protección de Datos Personales (LOPDP) y su Reglamento General. Agregue la normativa propia del sector del cliente.}
+
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\textbf{Norma} & \textbf{Uso en este estudio} \\
+\midrule
+ISO/IEC/IEEE 29148:2018 & \completar{...} \\
+ISO/IEC/IEEE 15288 & \completar{...} \\
+LOPDP (2021) y Reglamento (2023) & \completar{...} \\
+\completar{Normativa del sector} & \completar{...} \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Diagnóstico de la situación actual}
+% =====================================================================
+\subsection{Descripción del sistema actual}
+\instruccion{Describa cómo trabaja hoy el cliente: qué procesos realiza, con qué herramientas (papel, hojas de cálculo, sistemas), quiénes intervienen y qué problemas se observaron en la elicitación. Use la información del Documento de Requisitos y de los diagramas de procesos.}
+\completar{Descripción.}
+
+\subsection{Datos del negocio}
+\instruccion{Recopile las cifras que usará en las pruebas económica y de cronograma. Cada cifra debe tener una fuente: entrevista (indique a quién y la fecha), documento del cliente, observación o referencia de mercado. Si una cifra es estimada, dígalo.}
+
+\begin{tabularx}{\linewidth}{@{}Y l l Y@{}}
+\toprule
+\textbf{Indicador} & \textbf{Valor} & \textbf{Unidad} & \textbf{Fuente} \\
+\midrule
+\completar{Ej.: transacciones, citas o pedidos por día} & & & \\
+\completar{Ej.: precio o valor promedio} & & & \\
+\completar{Ej.: tasa de errores, pérdidas o inasistencias} & & & \\
+\completar{Ej.: horas dedicadas a tareas manuales} & & & \\
+\completar{Ej.: costo por hora del personal} & & & \\
+\completar{Ej.: días laborables al año} & & & \\
+\completar{Ej.: fecha límite del cliente} & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Análisis PIECES}
+\instruccion{Clasifique los problemas del sistema actual en las seis categorías de PIECES. Cada problema necesita una evidencia y debe vincularse con los requisitos que lo atienden. Si una categoría no presenta problemas, escríbalo.}
+
+\begin{tabularx}{\linewidth}{@{}l Y Y l@{}}
+\toprule
+\textbf{Categoría} & \textbf{Problema observado} & \textbf{Evidencia} & \textbf{Requisitos} \\
+\midrule
+Rendimiento & \completar{...} & \completar{...} & \completar{RF-xx} \\
+Información & \completar{...} & \completar{...} & \\
+Economía & \completar{...} & \completar{...} & \\
+Control y seguridad & \completar{...} & \completar{...} & \\
+Eficiencia & \completar{...} & \completar{...} & \\
+Servicio & \completar{...} & \completar{...} & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Requisitos clave para la evaluación}
+% =====================================================================
+\instruccion{Seleccione del Documento de Requisitos entre 8 y 15 requisitos que realmente diferencian a las alternativas (funcionales, no funcionales y reglas de negocio). Asigne a cada uno una prioridad:
+\textbf{Eliminatorio} (si una alternativa no lo cumple, se descarta),
+\textbf{Obligatorio} (debe cumplirse, pero admite soluciones parciales o por fases) o
+\textbf{Deseable}. Conserve los mismos ID del Documento de Requisitos para mantener la trazabilidad. Indique quién lo pidió.}
+
+\begin{tabularx}{\linewidth}{@{}l Y l l l@{}}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Prioridad} & \textbf{Fuente} \\
+\midrule
+\completar{RF-01} & \completar{...} & Funcional & \completar{Eliminatorio} & \completar{stakeholder} \\
+\completar{RF-02} & & & & \\
+\completar{RNF-01} & & No funcional & & \\
+\completar{RN-01} & & Regla de negocio & & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Soluciones candidatas}
+% =====================================================================
+\subsection{Descripción de las alternativas}
+\instruccion{Plantee al menos \textbf{tres} alternativas reales y de naturaleza distinta, por ejemplo: (A) desarrollo a medida, (B) software comercial o como servicio (SaaS), (C) mejorar lo que el cliente ya tiene. Para el software comercial, investigue un producto concreto y cite su página o su lista de precios con la fecha de consulta. Evite alternativas de relleno.}
+
+\paragraph{Alternativa A: \completar{nombre}.} \completar{Descripción en un párrafo.}
+
+\paragraph{Alternativa B: \completar{nombre}.} \completar{Descripción en un párrafo.}
+
+\paragraph{Alternativa C: \completar{nombre}.} \completar{Descripción en un párrafo.}
+
+\subsection{Matriz de sistemas candidatos}
+\instruccion{Compare las alternativas en las mismas características. Agregue una fila por cada requisito eliminatorio para mostrar si lo cumple.}
+
+\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Característica} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Qué se automatiza & & & \\
+Tecnología o producto & & & \\
+Dónde quedan los datos & & & \\
+\completar{Requisito eliminatorio} & & & \\
+Inversión inicial (USD) & & & \\
+Costo anual (USD) & & & \\
+Tiempo de implantación & & & \\
+Soporte y mantenimiento & & & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Pruebas de factibilidad}
+% =====================================================================
+\instruccion{Evalúe cada alternativa con las cinco pruebas. Use la escala: 5 excelente, sin riesgos; 4 buena, riesgos menores; 3 aceptable con condiciones; 2 débil; 1 no aceptable. \textbf{Todo puntaje lleva una justificación} que cite requisitos (ID), cifras o evidencias. La prueba técnica es la central del criterio de evaluación: desarróllela con más profundidad.}
+
+% ---------------------------------------------------------------------
+\subsection{Factibilidad operativa}
+\instruccion{Responda para cada alternativa: ¿qué problemas del análisis PIECES resuelve y cuáles no?; ¿los usuarios la aceptarán? (recoja la opinión de quienes la usarán todos los días, no solo del patrocinador); ¿quién podría resistirse al cambio y por qué?; ¿cuánta capacitación requiere?}
+
+\subsubsection{Problemas PIECES que resuelve cada alternativa}
+\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Categoría} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Rendimiento & & & \\
+Información & & & \\
+Economía & & & \\
+Control y seguridad & & & \\
+Eficiencia & & & \\
+Servicio & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{Aceptación, resistencia al cambio y capacitación}
+\completar{Análisis.}
+
+\subsubsection{Resultado}
+\begin{tabularx}{\linewidth}{@{}l c Y@{}}
+\toprule
+\textbf{Alternativa} & \textbf{Puntaje (1--5)} & \textbf{Justificación} \\
+\midrule
+A & & \\
+B & & \\
+C & & \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\subsection{Factibilidad técnica}
+\instruccion{Esta sección es la base de la calificación del RdA3, Criterio 1. Debe considerar todas las variables técnicas relevantes, con evidencia.}
+
+\subsubsection{Infraestructura actual del cliente}
+\instruccion{Inventario real: equipos (cantidad, sistema operativo, capacidad), conectividad (tipo y velocidad), servidores o hosting existentes, dispositivos móviles, sistemas que ya usa.}
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\textbf{Recurso} & \textbf{Descripción} & \textbf{Cantidad} \\
+\midrule
+\completar{Computadoras} & & \\
+\completar{Conectividad} & & \\
+\completar{Servidores o hosting} & & \\
+\completar{Sistemas existentes} & & \\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{Perfil técnico del equipo de desarrollo}
+\instruccion{Tecnologías que el equipo domina, tecnologías que tendría que aprender y experiencia previa en proyectos similares. Sea honesto: es una variable de riesgo.}
+\completar{Perfil.}
+
+\subsubsection{Evaluación por dimensión técnica}
+\instruccion{Evalúe cada dimensión para cada alternativa con una frase y un nivel de riesgo (bajo, medio o alto).}
+\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Dimensión} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Madurez tecnológica & & & \\
+Experiencia del equipo & & & \\
+Infraestructura necesaria & & & \\
+Integración con otros sistemas & & & \\
+Seguridad (roles, cifrado, respaldos) & & & \\
+Escalabilidad y rendimiento & & & \\
+Soporte y mantenimiento & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{Riesgos técnicos y prueba de concepto}
+\instruccion{Identifique los dos o tres riesgos técnicos más importantes y cómo se reducirían. Si es posible, describa una prueba de concepto pequeña que convierta una suposición en evidencia (por ejemplo, conectarse a una API o desplegar un ``Hola mundo'' en el hosting propuesto).}
+\completar{Riesgos y prueba de concepto.}
+
+\subsubsection{Resultado}
+\begin{tabularx}{\linewidth}{@{}l c Y@{}}
+\toprule
+\textbf{Alternativa} & \textbf{Puntaje (1--5)} & \textbf{Justificación} \\
+\midrule
+A & & \\
+B & & \\
+C & & \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\subsection{Factibilidad de cronograma}
+\instruccion{Indique la fecha límite del cliente y si es \textbf{obligatoria} (ley, contrato, apertura, temporada) o \textbf{deseable}. Estime en semanas cada fase para cada alternativa y calcule la holgura. Si una alternativa no alcanza, proponga una entrega por fases.}
+
+Fecha límite: \completar{fecha} \quad Tipo: \completar{obligatoria / deseable} \quad Motivo: \completar{...}
+
+\begin{tabularx}{\linewidth}{@{}Y C C C@{}}
+\toprule
+\textbf{Fase (semanas)} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Análisis y diseño o configuración & & & \\
+Construcción o adaptación & & & \\
+Pruebas & & & \\
+Migración y capacitación & & & \\
+\midrule
+\textbf{Total} & & & \\
+\textbf{Holgura frente a la fecha límite} & & & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}l c Y@{}}
+\toprule
+\textbf{Alternativa} & \textbf{Puntaje (1--5)} & \textbf{Justificación} \\
+\midrule
+A & & \\
+B & & \\
+C & & \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\subsection{Factibilidad económica}
+\subsubsection{Supuestos}
+\instruccion{Escriba cada supuesto con su fuente: tarifa por hora de desarrollo, precios de hosting o suscripción (con fecha de consulta), tasa de descuento y horizonte de evaluación (sugerido: 10\,\% y 5 años). Use dólares de Estados Unidos.}
+\begin{enumerate}
+  \item \completar{Supuesto y fuente.}
+  \item \completar{Supuesto y fuente.}
+\end{enumerate}
+
+\subsubsection{Estimación del esfuerzo y del costo de desarrollo}
+\instruccion{Estime el desarrollo de la alternativa que implica construir software (normalmente la A) con dos técnicas independientes: EDT con PERT y Puntos de Caso de Uso. Use los casos de uso de su modelo con los mismos identificadores. Presente el resultado como rango, no como una cifra única. Si las dos técnicas difieren más de 30\,\%, revise los supuestos antes de continuar.}
+
+\medskip\noindent\textbf{a) Ronda Delphi del equipo.} Estimación individual en horas, antes de aplicar las técnicas.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Y R R@{}}
+\toprule
+\textbf{Integrante} & \textbf{Ronda 1 (h)} & \textbf{Ronda 2 (h)} \\
+\midrule
+\completar{Integrante 1} & & \\
+\completar{Integrante 2} & & \\
+\midrule
+\textbf{Mediana} & & \\
+\bottomrule
+\end{tabularx}
+
+Supuestos que explicaron las diferencias: \completar{...}
+
+\paragraph{b) EDT con PERT.} Incluya todo el trabajo: módulos funcionales y tareas transversales (análisis, base de datos, seguridad y protección de datos, pruebas, migración y despliegue, capacitación, gestión). Tareas de 8 a 80 horas cuando sea posible. $E=(O+4M+P)/6$; $\sigma=(P-O)/6$; $\sigma_{total}=\sqrt{\sum\sigma^2}$.
+
+\begin{tabularx}{\linewidth}{@{}Y >{\raggedleft\arraybackslash}p{1.3cm} >{\raggedleft\arraybackslash}p{1.3cm} >{\raggedleft\arraybackslash}p{1.3cm} >{\raggedleft\arraybackslash}p{1.5cm} >{\raggedleft\arraybackslash}p{1.3cm}@{}}
+\toprule
+\textbf{Tarea} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{E} & \textbf{$\sigma$} \\
+\midrule
+\completar{Análisis y diseño detallado} & & & & & \\
+\completar{Módulo (CU-xx, CU-yy)} & & & & & \\
+\completar{Pruebas} & & & & & \\
+\completar{Migración y despliegue} & & & & & \\
+\completar{Capacitación} & & & & & \\
+\completar{Gestión del proyecto} & & & & & \\
+\midrule
+\textbf{Total} & & & & & \\
+\bottomrule
+\end{tabularx}
+
+Rango con 95\,\% de confianza ($E_{total}\pm2\sigma_{total}$): \completar{... a ... horas}
+
+\paragraph{c) Puntos de Caso de Uso.} Clasificación de casos de uso por transacciones: simple ($\le3$) = 5; medio (4 a 7) = 10; complejo ($>7$) = 15.
+
+\begin{tabularx}{\linewidth}{@{}l Y C C C@{}}
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{N.º transac.} & \textbf{Clase} & \textbf{Peso} \\
+\midrule
+\completar{CU-01} & & & & \\
+\completar{CU-02} & & & & \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{UUCW}} & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+Actores: sistema con API = 1; protocolo o archivo = 2; persona con interfaz gráfica = 3.
+
+\begin{tabularx}{\linewidth}{@{}Y C C@{}}
+\toprule
+\textbf{Actor} & \textbf{Tipo} & \textbf{Peso} \\
+\midrule
+\completar{Actor} & & \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{UAW}} & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+Factores de complejidad técnica: califique de 0 (no influye) a 5 (esencial) y justifique.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
+\midrule
+T1 Sistema distribuido & 2 & & & \\
+T2 Objetivos de rendimiento & 1 & & & \\
+T3 Eficiencia para el usuario final & 1 & & & \\
+T4 Procesamiento interno complejo & 1 & & & \\
+T5 Código reutilizable & 1 & & & \\
+T6 Facilidad de instalación & 0,5 & & & \\
+T7 Facilidad de uso & 0,5 & & & \\
+T8 Portabilidad & 2 & & & \\
+T9 Facilidad de cambio & 1 & & & \\
+T10 Concurrencia & 1 & & & \\
+T11 Seguridad especial & 1 & & & \\
+T12 Acceso directo de terceros & 1 & & & \\
+T13 Capacitación especial & 1 & & & \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Suma (TFactor)}} & & \\
+\bottomrule
+\end{longtable}
+
+Factores del entorno: califique de 0 a 5 y justifique con honestidad.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
+\midrule
+E1 Familiaridad con el proceso de desarrollo & 1,5 & & & \\
+E2 Experiencia en el dominio & 0,5 & & & \\
+E3 Experiencia en orientación a objetos & 1 & & & \\
+E4 Capacidad del analista líder & 0,5 & & & \\
+E5 Motivación & 1 & & & \\
+E6 Estabilidad de los requisitos & 2 & & & \\
+E7 Personal a medio tiempo & $-1$ & & & \\
+E8 Dificultad del lenguaje & $-1$ & & & \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Suma (EFactor)}} & & \\
+\bottomrule
+\end{longtable}
+
+\begin{align*}
+TCF &= 0{,}6 + 0{,}01 \times TFactor = \completar{...}\\
+ECF &= 1{,}4 - 0{,}03 \times EFactor = \completar{...}\\
+UCP &= (UUCW + UAW) \times TCF \times ECF = \completar{...}\\
+\text{Esfuerzo} &= UCP \times \text{horas por punto} = \completar{...}
+\end{align*}
+Horas por punto (Schneider y Winters): cuente E1--E6 con calificación menor a 3 y E7--E8 con calificación mayor a 3. Hasta 2: 20 h; 3 o 4: 28 h; 5 o más: 36 h. Factores desfavorables: \completar{n} $\Rightarrow$ \completar{h} horas por punto.
+
+\medskip\noindent\textbf{d) Contraste y estimación adoptada.}
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Y R@{}}
+\toprule
+\textbf{Concepto} & \textbf{Horas} \\
+\midrule
+EDT con PERT (esperado) & \\
+Puntos de Caso de Uso & \\
+Diferencia (\%) & \\
+\midrule
+\textbf{Estimación adoptada (más probable)} & \\
+Optimista & \\
+Pesimista & \\
+\bottomrule
+\end{tabularx}
+
+Criterio de conciliación aplicado: \completar{diferencia hasta 15\,\%: conciliar; 15 a 30\,\%: revisar supuestos; más de 30\,\%: no decidir todavía.}
+
+\paragraph{e) Duración.} Duración $=$ esfuerzo $\div$ (personas $\times$ horas productivas por semana $\times$ eficiencia). Personas: \completar{n}; horas productivas: \completar{h}; eficiencia: \completar{\%}; duración: \completar{semanas}. Compárela con la fecha límite de la sección 6.3.
+
+\medskip\noindent\textbf{f) Costo y precio.}
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Y R R R@{}}
+\toprule
+\textbf{Concepto} & \textbf{Optimista} & \textbf{Más probable} & \textbf{Pesimista} \\
+\midrule
+Horas & & & \\
+Tarifa por hora (USD) & & & \\
+Costo base (horas $\times$ tarifa $+$ costos directos) & & & \\
+Contingencia (\completar{\%}) & & & \\
+Margen (\completar{\%}) & & & \\
+\midrule
+\textbf{Precio (USD)} & & & \\
+\bottomrule
+\end{tabularx}
+
+Fuente de la tarifa por hora, con fecha de consulta: \completar{...}. El precio más probable es el valor que se lleva a la tabla de costos de desarrollo.
+
+\subsubsection{Costos de desarrollo (inversión, una sola vez)}
+\begin{tabularx}{\linewidth}{@{}Y R R R@{}}
+\toprule
+\textbf{Concepto} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Análisis, diseño y programación o configuración & & & \\
+Equipos o licencias & & & \\
+Migración de datos & & & \\
+Capacitación inicial & & & \\
+\midrule
+\textbf{Total inversión} & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{Costos de operación (cada año)}
+\begin{tabularx}{\linewidth}{@{}Y R R R@{}}
+\toprule
+\textbf{Concepto} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Hosting, suscripciones o servicios en la nube & & & \\
+Servicios de terceros (mensajes, pagos, APIs) & & & \\
+Mantenimiento y soporte & & & \\
+\midrule
+\textbf{Total operación anual} & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{Beneficios tangibles (cada año)}
+\instruccion{Cada beneficio con su fórmula y los datos de la sección 3.2. Ejemplo: inasistencias recuperadas = citas por día $\times$ (tasa actual $-$ tasa esperada) $\times$ precio $\times$ días al año. Sea conservador y explique por qué cada alternativa logra un efecto distinto.}
+\begin{tabularx}{\linewidth}{@{}Y Y R R R@{}}
+\toprule
+\textbf{Beneficio} & \textbf{Fórmula} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+\completar{Aumento de ingresos} & & & & \\
+\completar{Reducción de horas de trabajo} & & & & \\
+\completar{Reducción de otros costos} & & & & \\
+\midrule
+\textbf{Total beneficio anual} & & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{Beneficios intangibles}
+\instruccion{Descríbalos sin asignarles cifras: satisfacción de clientes, imagen, mejores decisiones, menos errores, mejor clima laboral.}
+\completar{Beneficios intangibles.}
+
+\subsubsection{Indicadores}
+\instruccion{Calcule con las fórmulas siguientes y muestre el procedimiento en el Anexo A.}
+\begin{align*}
+\text{Beneficio neto anual} &= \text{beneficio anual} - \text{costo de operación anual}\\
+\text{Período de recuperación} &= \frac{\text{inversión}}{\text{beneficio neto anual}}\\
+\text{ROI} &= \frac{\text{beneficios totales} - \text{costos totales}}{\text{costos totales}} \times 100\\
+\text{VAN} &= -\,\text{inversión} + \sum_{t=1}^{n} \frac{\text{beneficio neto}_t}{(1+i)^t}
+\end{align*}
+
+\begin{tabularx}{\linewidth}{@{}Y R R R@{}}
+\toprule
+\textbf{Indicador} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Beneficio neto anual (USD) & & & \\
+Período de recuperación (meses) & & & \\
+ROI a \completar{n} años (\%) & & & \\
+VAN al \completar{i}\,\% (USD) & & & \\
+\midrule
+\textbf{Puntaje económico (1--5)} & & & \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\subsection{Factibilidad legal}
+\instruccion{Identifique las normas que aplican y los riesgos de cada alternativa. No se requiere una interpretación jurídica, sino identificar obligaciones y riesgos; verifique siempre en la fuente oficial vigente.}
+
+\subsubsection{Datos personales}
+\instruccion{¿Qué datos personales trata el sistema? ¿Hay datos sensibles (salud, por ejemplo)? ¿Dónde se almacenarán en cada alternativa (país y proveedor)? ¿Cómo se obtendrá el consentimiento? ¿Hay transferencia internacional? ¿Qué medidas de seguridad se aplicarán?}
+\completar{Análisis.}
+
+\subsubsection{Licencias, contratos y propiedad}
+\instruccion{Licencias de cada componente o producto y si permiten el uso previsto; contrato con el proveedor (SLA, exportación de datos al terminar); propiedad del código fuente y de los datos.}
+\completar{Análisis.}
+
+\subsubsection{Normativa del sector}
+\completar{Normas propias del sector del cliente (salud, tributaria, financiera, educativa, etc.).}
+
+\subsubsection{Resultado}
+\begin{tabularx}{\linewidth}{@{}l c Y@{}}
+\toprule
+\textbf{Alternativa} & \textbf{Puntaje (1--5)} & \textbf{Justificación} \\
+\midrule
+A & & \\
+B & & \\
+C & & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Matriz de análisis de factibilidad}
+% =====================================================================
+\subsection{Pesos de cada prueba}
+\instruccion{Fije los pesos \textbf{antes} de calificar y justifíquelos según lo que más importa al cliente. Deben sumar 100\,\%. Sugerencia de partida: técnica 30\,\%, operativa 25\,\%, económica 20\,\%, cronograma 15\,\%, legal 10\,\%.}
+\completar{Justificación de los pesos.}
+
+\subsection{Filtro de requisitos eliminatorios}
+\begin{tabularx}{\linewidth}{@{}Y C C C@{}}
+\toprule
+\textbf{Requisito eliminatorio} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+\completar{ID y descripción} & \completar{Sí/No} & & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Matriz ponderada}
+\instruccion{Puntaje ponderado de cada alternativa $= \sum (\text{peso} \times \text{puntaje})$. Las alternativas que no superan el filtro se marcan como descartadas.}
+\begin{tabularx}{\linewidth}{@{}Y C C C C@{}}
+\toprule
+\textbf{Prueba} & \textbf{Peso} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Operativa & & & & \\
+Técnica & & & & \\
+Económica & & & & \\
+Cronograma & & & & \\
+Legal & & & & \\
+\midrule
+\textbf{Total ponderado (sobre 5)} & 100\,\% & & & \\
+\textbf{Supera el filtro de eliminatorios} & & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Análisis de sensibilidad}
+\instruccion{Si la diferencia entre las dos mejores alternativas es menor a 0,3 puntos, pruebe otra distribución de pesos razonable y diga si la recomendación cambia.}
+\completar{Análisis de sensibilidad.}
+
+% =====================================================================
+\section{Propuesta del sistema}
+% =====================================================================
+\subsection{Alternativa recomendada}
+\instruccion{Nombre la alternativa y explique en un párrafo por qué, citando los resultados de las pruebas. Explique también por qué se descartaron las otras.}
+\completar{Recomendación.}
+
+\subsection{Condiciones para el éxito}
+\completar{Qué tiene que ocurrir para que la alternativa funcione (por ejemplo, cláusulas del contrato, capacitación, disponibilidad del personal).}
+
+\subsection{Plan de implementación por fases}
+\begin{tabularx}{\linewidth}{@{}l Y l l@{}}
+\toprule
+\textbf{Fase} & \textbf{Entregables y requisitos que cubre} & \textbf{Semana de inicio} & \textbf{Semana de fin} \\
+\midrule
+1 & & & \\
+2 & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Riesgos y mitigación}
+\begin{tabularx}{\linewidth}{@{}Y l l Y@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Probabilidad} & \textbf{Impacto} & \textbf{Mitigación} \\
+\midrule
+\completar{...} & \completar{baja/media/alta} & \completar{bajo/medio/alto} & \completar{...} \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Decisión solicitada}
+\completar{Qué se pide aprobar, con qué presupuesto y para cuándo.}
+
+% =====================================================================
+\section{Trazabilidad}
+% =====================================================================
+\instruccion{Relacione cada requisito clave con las pruebas y secciones donde se usó para evaluar las alternativas.}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Requisito} & \textbf{Pruebas en que se evaluó} & \textbf{Secciones} \\
+\midrule
+\completar{RF-01} & \completar{operativa, técnica} & \completar{6.1, 6.2} \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Declaración de uso de inteligencia artificial}
+% =====================================================================
+\instruccion{Nivel de uso autorizado para esta actividad: \textbf{N3} (evaluación crítica de propuestas, comparación de soluciones, verificación de información técnica). Complete una fila por cada uso de Microsoft Copilot.}
+\begin{tabularx}{\linewidth}{@{}Y Y Y Y@{}}
+\toprule
+\textbf{Para qué se usó} & \textbf{Prompt empleado} & \textbf{Resultado obtenido} & \textbf{Análisis y aporte propio} \\
+\midrule
+ & & & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+% =====================================================================
+\instruccion{Use formato APA 7. Incluya la bibliografía del sílabo, las normas y las fuentes de precios con su fecha de consulta.}
+\begin{itemize}[leftmargin=*,label={}]
+  \item Karner, G. (1993). \emph{Resource estimation for Objectory projects}. Objective Systems SF AB.
+  \item McConnell, S. (2006). \emph{Software estimation: Demystifying the black art}. Microsoft Press.
+  \item Baca Urbina, G. (2016). \emph{Proyectos de sistemas de información}. Grupo Editorial Patria.
+  \item ISO/IEC/IEEE. (2018). \emph{ISO/IEC/IEEE 29148:2018 Systems and software engineering -- Life cycle processes -- Requirements engineering}.
+  \item Ley Orgánica de Protección de Datos Personales. (2021). Registro Oficial Suplemento 459, 26 de mayo de 2021.
+  \item Reglamento General a la Ley Orgánica de Protección de Datos Personales. (2023). Decreto Ejecutivo 904, Registro Oficial Suplemento 435, 13 de noviembre de 2023.
+  \item \completar{Otras referencias.}
+\end{itemize}
+
+% =====================================================================
+\appendix
+\section{Cálculos económicos detallados}
+\completar{Procedimiento de cada indicador, año por año.}
+
+\section{Evidencias}
+\completar{Cotizaciones, capturas de precios con fecha, notas de entrevistas, resultados de la prueba de concepto.}
+
+% =====================================================================
+\section*{Lista de verificación antes de entregar}
+\addcontentsline{toc}{section}{Lista de verificación antes de entregar}
+% =====================================================================
+\begin{itemize}[label=$\square$]
+  \item Hay al menos tres alternativas reales y de naturaleza distinta.
+  \item Cada puntaje tiene una justificación que cita requisitos, cifras o evidencias.
+  \item La prueba técnica cubre las siete dimensiones e incluye infraestructura y perfil del equipo.
+  \item El costo de desarrollo se estimó con EDT con PERT y Puntos de Caso de Uso, se contrastó y se presenta como rango.
+  \item Cada cifra económica tiene su supuesto y su fuente.
+  \item Se calcularon recuperación, ROI y VAN para las tres alternativas.
+  \item Los pesos se fijaron y justificaron antes de calificar.
+  \item Se aplicó el filtro de requisitos eliminatorios.
+  \item La prueba legal identifica qué datos personales se tratan y dónde se almacenan.
+  \item El resumen ejecutivo cabe en una página y termina con una decisión concreta.
+  \item Se citan las normas en el texto y en las referencias.
+  \item Se completó la declaración de uso de IA.
+  \item Se eliminaron todos los recuadros de instrucciones y los textos entre corchetes.
+\end{itemize}
+
+\end{document}
