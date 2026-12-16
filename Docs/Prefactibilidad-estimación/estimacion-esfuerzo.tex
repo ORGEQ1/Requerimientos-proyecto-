@@ -1,0 +1,499 @@
+% =====================================================================
+%  Estimación del Esfuerzo de Desarrollo v0.1
+%  Ingeniería de Requerimientos - RdA3 - Estimación del costo de desarrollo
+%  Técnicas: EDT con PERT y Puntos de Caso de Uso
+%  PUCE Sede Ambato - Carrera de Sistemas de Información
+%  Compilar con: pdflatex estimacion-esfuerzo.tex (dos veces, por el índice)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array,tabularx,longtable,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\definecolor{azul}{HTML}{1B7FC4}
+\definecolor{azulclaro}{HTML}{EAF4FB}
+\definecolor{verde}{HTML}{0E8A7D}
+\definecolor{verdeclaro}{HTML}{E6F5F3}
+\definecolor{tinta}{HTML}{0F2A3D}
+\hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=azul}
+
+% ---------------------------------------------------------------------
+% Datos del proyecto: complete estas líneas una sola vez
+% ---------------------------------------------------------------------
+\newcommand{\proyecto}{Nombre del sistema}
+\newcommand{\cliente}{Nombre de la organización cliente}
+\newcommand{\equipo}{Nombre o número del equipo}
+\newcommand{\integrantes}{Integrante 1 \\ Integrante 2 \\ Integrante 3 \\ Integrante 4 \\ Integrante 5 \\ Integrante 6}
+\newcommand{\fecha}{dd/mm/2026}
+\newcommand{\version}{0.1}
+
+% ---------------------------------------------------------------------
+% \instruccion{...} : qué hacer en la sección (bórrelo al terminar)
+% \ejemplo{...}     : ejemplo resuelto con el caso Movimiento Vital (bórrelo al terminar)
+% \completar{...}   : espacio que el equipo debe reemplazar
+% ---------------------------------------------------------------------
+\newcommand{\instruccion}[1]{%
+  \par\noindent\fcolorbox{azul}{azulclaro}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Qué hacer.} #1}}\par\medskip}
+\newcommand{\ejemplo}[1]{%
+  \par\noindent\fcolorbox{verde}{verdeclaro}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Ejemplo (caso Movimiento Vital).} #1}}\par\medskip}
+\newcommand{\completar}[1]{\textcolor{azul}{[#1]}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Estimación del Esfuerzo de Desarrollo v\version}
+\rhead{\small \proyecto}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}p{1.9cm}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}p{1.5cm}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+% =====================================================================
+% PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+{\large PONTIFICIA UNIVERSIDAD CATÓLICA DEL ECUADOR \\ SEDE AMBATO\par}
+\vspace{0.4cm}
+{Escuela de Hábitat, Infraestructura y Creatividad \\ Carrera de Sistemas de Información\par}
+\vspace{2.2cm}
+{\color{azul}\rule{\linewidth}{1.2pt}}\par\vspace{0.4cm}
+{\Huge\bfseries Estimación del Esfuerzo\\[0.2cm] de Desarrollo\par}
+\vspace{0.3cm}
+{\large EDT con PERT y Puntos de Caso de Uso\par}
+\vspace{0.3cm}
+{\Large \proyecto\par}
+{\large Cliente: \cliente\par}
+{\color{azul}\rule{\linewidth}{1.2pt}}\par
+\vspace{1.6cm}
+\begin{tabular}{ll}
+Asignatura: & Ingeniería de Requerimientos \\
+Nivel y paralelo: & Tercero ``A'' \\
+Resultado de aprendizaje: & RdA3 \\
+Equipo: & \equipo \\
+Versión: & \version \\
+Fecha: & \fecha \\
+\end{tabular}
+
+\vspace{1.2cm}
+{\bfseries Integrantes\par}
+\vspace{0.2cm}
+\begin{tabular}{c}\integrantes\end{tabular}
+
+\vfill
+{Docente: Ing. Alex Mora. Mg.\par}
+{Periodo académico 2PO2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section*{Control de versiones}
+\addcontentsline{toc}{section}{Control de versiones}
+% =====================================================================
+\begin{tabularx}{\linewidth}{@{}l l l Y l@{}}
+\toprule
+\textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
+\midrule
+0.1 & \completar{dd/mm/aaaa} & \completar{nombre} & Primera versión de la estimación & \completar{PROY-00} \\
+ & & & & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Introducción}
+% =====================================================================
+\subsection{Propósito}
+Este documento estima el esfuerzo, en horas-persona, necesario para construir \proyecto{} mediante dos técnicas independientes: la descomposición del trabajo con estimación de tres puntos (EDT con PERT) y el método de Puntos de Caso de Uso (UCP). Sus resultados alimentan la prueba económica y la prueba de cronograma del Estudio de Prefactibilidad.
+
+\subsection{Alcance de la estimación}
+\instruccion{Indique qué alternativa se estima (normalmente la de desarrollo a medida), qué módulos incluye y qué queda fuera (por ejemplo, la facturación electrónica si se deja para una fase posterior). Todo lo que quede dentro del alcance debe aparecer en la EDT y en el modelo de casos de uso.}
+\ejemplo{Se estima la alternativa A, desarrollo a medida: agenda, recordatorios por WhatsApp, paquetes de sesiones, historia clínica, reportes, usuarios y roles, y dos sedes. No incluye facturación electrónica.}
+\completar{Alcance.}
+
+\subsection{Documentos de referencia}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\textbf{Documento} & \textbf{Versión} & \textbf{Ubicación en el repositorio} \\
+\midrule
+Documento de Requisitos & \completar{v0.x} & \completar{docs/...} \\
+Modelo de casos de uso y especificaciones & \completar{v0.x} & \completar{docs/...} \\
+Diagramas de procesos & \completar{v0.x} & \completar{docs/...} \\
+Estudio de Prefactibilidad & \completar{v0.x} & \completar{docs/...} \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Insumos de la estimación}
+% =====================================================================
+\subsection{Casos de uso del sistema}
+\instruccion{Liste todos los casos de uso del modelo con el mismo identificador. Estos casos de uso son la base de los módulos de la EDT (sección 3) y del conteo de transacciones (sección 5).}
+
+\begin{tabularx}{\linewidth}{@{}l Y L{3.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Actor principal} \\
+\midrule
+\completar{CU-01} & & \\
+\completar{CU-02} & & \\
+\completar{CU-03} & & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Actores del sistema}
+\begin{tabularx}{\linewidth}{@{}L{4.2cm} Y@{}}
+\toprule
+\textbf{Actor} & \textbf{Descripción y forma de interactuar con el sistema} \\
+\midrule
+\completar{Actor} & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Supuestos generales}
+\instruccion{Registre los supuestos que condicionan la estimación: tecnología prevista, tamaño y experiencia del equipo de desarrollo que construiría el sistema, nivel de calidad esperado.}
+\begin{enumerate}
+  \item \completar{Supuesto.}
+  \item \completar{Supuesto.}
+\end{enumerate}
+
+% =====================================================================
+\section{Estructura de desglose del trabajo (EDT)}
+% =====================================================================
+\instruccion{Divida todo el trabajo del proyecto en tareas que puedan estimarse. Aplique tres reglas:
+(1) \textbf{regla del 100\,\%}: la EDT contiene todo el trabajo, no solo la programación;
+(2) \textbf{tamaño de tarea}: entre 8 y 80 horas; una tarea mayor se divide;
+(3) \textbf{base en los casos de uso}: agrupe los casos de uso en módulos y añada las tareas transversales.}
+
+\subsection{Estructura jerárquica}
+\instruccion{Presente la EDT en niveles: 1 = proyecto; 2 = fases o módulos; 3 = tareas. Puede usar una lista numerada o insertar un diagrama.}
+\ejemplo{1. Sistema Movimiento Vital \\
+\hspace*{1em}1.1 Análisis y diseño \quad 1.2 Módulo de agenda (CU-01, CU-02, CU-09) \quad 1.3 Módulo de recordatorios (CU-03) \\
+\hspace*{1em}1.4 Módulo de paquetes (CU-04) \quad 1.5 Módulo de pacientes e historia (CU-05, CU-06) \quad 1.6 Reportes (CU-07) \\
+\hspace*{1em}1.7 Usuarios y seguridad (CU-08) \quad 1.8 Pruebas \quad 1.9 Despliegue \quad 1.10 Capacitación \quad 1.11 Gestión}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \completar{Nombre del sistema}
+  \begin{enumerate}[label=\arabic{enumi}.\arabic*]
+    \item \completar{Fase o módulo}
+    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
+      \item \completar{Tarea}
+    \end{enumerate}
+  \end{enumerate}
+\end{enumerate}
+
+\subsection{Diccionario de la EDT}
+\instruccion{Describa cada tarea de último nivel: qué incluye, qué casos de uso cubre y qué entregable produce. El diccionario evita que dos personas entiendan distinto la misma tarea.}
+
+\begin{tabularx}{\linewidth}{@{}l L{3.8cm} Y L{2.2cm} L{2.6cm}@{}}
+\toprule
+\textbf{Código} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Casos de uso} & \textbf{Entregable} \\
+\midrule
+\completar{1.1.1} & & & & \\
+\completar{1.2.1} & & & & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Verificación de tareas transversales}
+\instruccion{Marque las tareas transversales incluidas. Si alguna no aplica, justifique por qué.}
+\begin{itemize}[label=$\square$]
+  \item Análisis y diseño detallado
+  \item Modelo de datos y configuración del proyecto
+  \item Seguridad, roles y protección de datos personales
+  \item Integración con servicios externos (mensajería, pagos, facturación)
+  \item Pruebas y corrección de errores
+  \item Migración de datos existentes
+  \item Configuración del servidor, dominio, certificados y despliegue
+  \item Capacitación de usuarios y manual
+  \item Gestión del proyecto y reuniones
+\end{itemize}
+
+% =====================================================================
+\section{Estimación de tres puntos (PERT)}
+% =====================================================================
+\subsection{Criterios de estimación}
+\instruccion{Explique cómo definió los tres valores de cada tarea y quién participó. \textbf{Optimista (O)}: todo sale bien. \textbf{Más probable (M)}: condiciones normales. \textbf{Pesimista (P)}: aparecen problemas razonables, no catástrofes. Debe cumplirse $O \le M \le P$.}
+\completar{Criterios y participantes.}
+
+\subsection{Tabla de estimación}
+\instruccion{Para cada tarea calcule:
+\[
+E = \frac{O + 4M + P}{6} \qquad \sigma = \frac{P - O}{6} \qquad \sigma^2 = \left(\frac{P - O}{6}\right)^2
+\]
+Todos los valores en horas-persona, con dos decimales en $E$ y $\sigma$.}
+\ejemplo{Tarea ``Agenda y citas'': $O=140$, $M=190$, $P=280$. \;
+$E=(140+4\times190+280)/6=196{,}67$ h; \; $\sigma=(280-140)/6=23{,}33$ h; \; $\sigma^2=544{,}44$.}
+
+\begin{longtable}{@{}l L{4.0cm} *{6}{>{\raggedleft\arraybackslash}p{1.2cm}}@{}}
+\toprule
+\textbf{Código} & \textbf{Tarea} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{E} & \textbf{$\sigma$} & \textbf{$\sigma^2$} \\
+\midrule
+\endhead
+\completar{1.1.1} & & & & & & & \\
+\completar{1.2.1} & & & & & & & \\
+\completar{1.2.2} & & & & & & & \\
+ & & & & & & & \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total}} & & & & \textbf{} & & \textbf{} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Resultado de la EDT con PERT}
+\instruccion{La desviación total no es la suma de las desviaciones: es la raíz cuadrada de la suma de las varianzas.
+\[
+E_{total} = \sum E \qquad \sigma_{total} = \sqrt{\sum \sigma^2} \qquad \text{Rango 95\,\%} = E_{total} \pm 2\,\sigma_{total}
+\]}
+\ejemplo{13 tareas: $E_{total}=1.102{,}50$ h; $\sum\sigma^2=1.997{,}92$; $\sigma_{total}=\sqrt{1.997{,}92}=44{,}70$ h; rango 95\,\%: de 1.013 a 1.192 h.}
+
+\begin{tabularx}{\linewidth}{@{}Y R@{}}
+\toprule
+\textbf{Indicador} & \textbf{Valor (h)} \\
+\midrule
+Esfuerzo esperado total ($E_{total}$) & \\
+Suma de varianzas ($\sum\sigma^2$) & \\
+Desviación estándar total ($\sigma_{total}$) & \\
+Límite inferior ($E_{total} - 2\sigma_{total}$) & \\
+Límite superior ($E_{total} + 2\sigma_{total}$) & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Distribución del esfuerzo}
+\instruccion{Calcule qué porcentaje del esfuerzo corresponde a funcionalidades (módulos con casos de uso) y cuánto a tareas transversales. Un porcentaje de funcionalidades superior al 80\,\% suele indicar tareas transversales omitidas.}
+\ejemplo{Funcionalidades: 651{,}67 h (59\,\%). Tareas transversales: 450{,}83 h (41\,\%).}
+
+\begin{tabularx}{\linewidth}{@{}Y R R@{}}
+\toprule
+\textbf{Tipo de tarea} & \textbf{Horas} & \textbf{\%} \\
+\midrule
+Funcionalidades & & \\
+Tareas transversales & & \\
+\midrule
+\textbf{Total} & & 100 \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Tareas de mayor incertidumbre}
+\instruccion{Identifique las tres tareas con mayor $\sigma$. Explique la causa de la incertidumbre y cómo podría reducirse (dividir la tarea, prueba de concepto, consulta al cliente).}
+\begin{tabularx}{\linewidth}{@{}L{4cm} R Y@{}}
+\toprule
+\textbf{Tarea} & \textbf{$\sigma$ (h)} & \textbf{Causa y acción para reducirla} \\
+\midrule
+\completar{Tarea} & & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Puntos de Caso de Uso (UCP)}
+% =====================================================================
+\subsection{Paso 1. Peso de los casos de uso (UUCW)}
+\instruccion{Cuente las transacciones de cada caso de uso en su especificación. Una \textbf{transacción} es un par estímulo-respuesta: el actor realiza una acción y el sistema responde. Cuente las del flujo principal y las de los flujos alternativos. Clasificación: \textbf{simple} (hasta 3 transacciones) = 5; \textbf{medio} (4 a 7) = 10; \textbf{complejo} (más de 7) = 15.}
+\ejemplo{CU-01 Agendar cita. Flujo principal: (1) busca al paciente $\rightarrow$ muestra sus datos; (2) elige fisioterapeuta y fecha $\rightarrow$ muestra horarios libres; (3) elige horario $\rightarrow$ valida cruces; (4) confirma $\rightarrow$ registra la cita y programa el recordatorio. Flujos alternativos: (5) paciente nuevo $\rightarrow$ registro rápido; (6) horario ocupado $\rightarrow$ sugiere alternativas. Total: 6 transacciones, clase media, peso 10. Con los 9 casos de uso del caso: UUCW = 70.}
+
+\begin{tabularx}{\linewidth}{@{}l Y C C C R@{}}
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Flujo principal} & \textbf{Flujos alternativos} & \textbf{Clase} & \textbf{Peso} \\
+\midrule
+\completar{CU-01} & & & & & \\
+\completar{CU-02} & & & & & \\
+\completar{CU-03} & & & & & \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{UUCW}} & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Paso 2. Peso de los actores (UAW)}
+\instruccion{Clasifique cada actor. \textbf{Simple} = 1: sistema externo que se comunica mediante una API. \textbf{Medio} = 2: sistema externo que se comunica por protocolo, archivo o base de datos. \textbf{Complejo} = 3: persona que usa una interfaz gráfica.}
+\ejemplo{Recepcionista, fisioterapeuta y propietaria: complejos (3 cada uno). API de WhatsApp Business: simple (1). UAW = 10. El paciente no es actor porque no usa el sistema directamente.}
+
+\begin{tabularx}{\linewidth}{@{}Y L{3cm} R@{}}
+\toprule
+\textbf{Actor} & \textbf{Clase} & \textbf{Peso} \\
+\midrule
+\completar{Actor} & & \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{UAW}} & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\[
+UUCP = UUCW + UAW = \completar{\;\;} + \completar{\;\;} = \completar{\;\;}
+\]
+
+\subsection{Paso 3. Factor de complejidad técnica (TCF)}
+\instruccion{Califique cada factor de 0 (sin influencia) a 5 (influencia esencial). Resultado = peso $\times$ calificación. Cada calificación se justifica con un requisito (ID) o una característica del sistema.
+\[
+TCF = 0{,}6 + 0{,}01 \times \sum(\text{peso} \times \text{calificación})
+\]}
+\ejemplo{T11 Seguridad especial: calificación 3, porque el sistema trata datos de salud y exige roles y consentimiento (RNF-01, RN-01). Suma de los 13 factores del caso: 28; $TCF = 0{,}6 + 0{,}01 \times 28 = 0{,}88$.}
+
+\begin{longtable}{@{}L{4.3cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.0cm} L{4.2cm}@{}}
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
+\midrule
+\endhead
+T1 Sistema distribuido & 2 & & & \\
+T2 Objetivos de rendimiento & 1 & & & \\
+T3 Eficiencia para el usuario final & 1 & & & \\
+T4 Procesamiento interno complejo & 1 & & & \\
+T5 Código reutilizable & 1 & & & \\
+T6 Facilidad de instalación & 0,5 & & & \\
+T7 Facilidad de uso & 0,5 & & & \\
+T8 Portabilidad & 2 & & & \\
+T9 Facilidad de cambio & 1 & & & \\
+T10 Concurrencia & 1 & & & \\
+T11 Seguridad especial & 1 & & & \\
+T12 Acceso directo de terceros & 1 & & & \\
+T13 Capacitación especial & 1 & & & \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Suma}} & & \\
+\bottomrule
+\end{longtable}
+
+\[
+TCF = 0{,}6 + 0{,}01 \times \completar{\;\;} = \completar{\;\;}
+\]
+
+\subsection{Paso 4. Factor del entorno (ECF)}
+\instruccion{Califique de 0 a 5 los factores del equipo que construiría el sistema. Sea realista: sobrevalorar al equipo reduce artificialmente el resultado. E7 y E8 tienen peso negativo.
+\[
+ECF = 1{,}4 - 0{,}03 \times \sum(\text{peso} \times \text{calificación})
+\]}
+\ejemplo{E2 Experiencia en el dominio: calificación 2, porque es el primer sistema del equipo en el área de salud. Suma de los 8 factores del caso: 18; $ECF = 1{,}4 - 0{,}03 \times 18 = 0{,}86$.}
+
+\begin{longtable}{@{}L{4.3cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.0cm} L{4.2cm}@{}}
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
+\midrule
+\endhead
+E1 Familiaridad con el proceso de desarrollo & 1,5 & & & \\
+E2 Experiencia en el dominio & 0,5 & & & \\
+E3 Experiencia en orientación a objetos & 1 & & & \\
+E4 Capacidad del analista líder & 0,5 & & & \\
+E5 Motivación & 1 & & & \\
+E6 Estabilidad de los requisitos & 2 & & & \\
+E7 Personal a medio tiempo & $-1$ & & & \\
+E8 Dificultad del lenguaje & $-1$ & & & \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Suma}} & & \\
+\bottomrule
+\end{longtable}
+
+\[
+ECF = 1{,}4 - 0{,}03 \times \completar{\;\;} = \completar{\;\;}
+\]
+
+\subsection{Horas por punto}
+\instruccion{Regla de Schneider y Winters: cuente los factores E1 a E6 con calificación \textbf{menor a 3} y los factores E7 y E8 con calificación \textbf{mayor a 3}. Hasta 2 factores: 20 h por punto; 3 o 4: 28 h; 5 o más: 36 h.}
+\ejemplo{Solo E2 tiene calificación menor a 3; E7 y E8 no superan 3. Factores desfavorables: 1 $\Rightarrow$ 20 h por punto.}
+
+\begin{tabularx}{\linewidth}{@{}Y R@{}}
+\toprule
+\textbf{Concepto} & \textbf{Valor} \\
+\midrule
+Factores E1--E6 con calificación menor a 3 & \\
+Factores E7--E8 con calificación mayor a 3 & \\
+\textbf{Total de factores desfavorables} & \\
+\textbf{Horas por punto} & \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Paso 5. Resultado: puntos y esfuerzo}
+\instruccion{Calcule los puntos de caso de uso ajustados y el esfuerzo. Muestre el reemplazo de valores en cada fórmula.
+\[
+UCP = UUCP \times TCF \times ECF \qquad \text{Esfuerzo} = UCP \times \text{horas por punto}
+\]}
+\ejemplo{$UCP = 80 \times 0{,}88 \times 0{,}86 = 60{,}54$ puntos. \; Esfuerzo $= 60{,}54 \times 20 = 1.210{,}88$ h.}
+
+\begin{align*}
+UCP &= \completar{\;UUCP\;} \times \completar{\;TCF\;} \times \completar{\;ECF\;} = \completar{\;\;} \text{ puntos}\\
+\text{Esfuerzo} &= \completar{\;UCP\;} \times \completar{\;h\;} = \completar{\;\;} \text{ horas-persona}
+\end{align*}
+
+\begin{tabularx}{\linewidth}{@{}Y R@{}}
+\toprule
+\textbf{Indicador} & \textbf{Valor} \\
+\midrule
+UUCW & \\
+UAW & \\
+UUCP & \\
+TCF & \\
+ECF & \\
+UCP (puntos) & \\
+Horas por punto & \\
+\textbf{Esfuerzo (horas-persona)} & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\instruccion{Presente los resultados de ambas técnicas. El contraste entre ellas, la duración y el precio se desarrollarán en la siguiente etapa del Estudio de Prefactibilidad.}
+
+\begin{tabularx}{\linewidth}{@{}Y R@{}}
+\toprule
+\textbf{Técnica} & \textbf{Horas} \\
+\midrule
+EDT con PERT: esfuerzo esperado & \\
+EDT con PERT: rango 95\,\% & \completar{... a ...} \\
+Puntos de Caso de Uso & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Declaración de uso de inteligencia artificial}
+% =====================================================================
+\instruccion{Nivel autorizado: \textbf{N3}. Copilot puede usarse para revisar si la EDT omite tareas o para cuestionar las calificaciones de los factores. Los valores O, M, P y las calificaciones son decisión del equipo. Complete una fila por cada uso.}
+\begin{tabularx}{\linewidth}{@{}Y Y Y Y@{}}
+\toprule
+\textbf{Para qué se usó} & \textbf{Prompt empleado} & \textbf{Resultado obtenido} & \textbf{Análisis y aporte propio} \\
+\midrule
+ & & & \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+% =====================================================================
+\begin{itemize}[leftmargin=*,label={}]
+  \item Karner, G. (1993). \emph{Resource estimation for Objectory projects}. Objective Systems SF AB.
+  \item McConnell, S. (2006). \emph{Software estimation: Demystifying the black art}. Microsoft Press.
+  \item Project Management Institute. (2021). \emph{Guía de los fundamentos para la dirección de proyectos (Guía del PMBOK)} (7.\textsuperscript{a} ed.). PMI.
+  \item Schneider, G. y Winters, J. P. (2001). \emph{Applying use cases: A practical guide} (2.\textsuperscript{a} ed.). Addison-Wesley.
+  \item \completar{Otras referencias.}
+\end{itemize}
+
+% =====================================================================
+\section*{Lista de verificación antes de entregar}
+\addcontentsline{toc}{section}{Lista de verificación antes de entregar}
+% =====================================================================
+\begin{itemize}[label=$\square$]
+  \item Todos los casos de uso del modelo aparecen en la EDT y en el conteo de transacciones, con el mismo ID.
+  \item La EDT cumple la regla del 100\,\% e incluye las tareas transversales.
+  \item Ninguna tarea supera las 80 horas en su valor más probable.
+  \item En todas las tareas se cumple $O \le M \le P$.
+  \item $\sigma_{total}$ se calculó como raíz de la suma de varianzas.
+  \item Las transacciones de cada caso de uso coinciden con su especificación.
+  \item Los 13 factores técnicos y los 8 del entorno tienen calificación y justificación.
+  \item Cada fórmula muestra el reemplazo de valores.
+  \item Se completó la declaración de uso de IA.
+  \item Se eliminaron los recuadros de instrucciones, los ejemplos y los textos entre corchetes.
+\end{itemize}
+
+\end{document}
