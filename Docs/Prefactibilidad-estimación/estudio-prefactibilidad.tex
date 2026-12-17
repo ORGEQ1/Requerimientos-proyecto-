@@ -104,16 +104,16 @@ Fecha: & \fecha \\
 \section*{Control de versiones}
 \addcontentsline{toc}{section}{Control de versiones}
 % =====================================================================
-\instruccion{Registre cada versión que se suba al repositorio. Use el mismo número de versión del commit o de la etiqueta en GitHub y el código de la tarea de Jira.}
 
 \begin{tabularx}{\linewidth}{@{}l l l Y l@{}}
 \toprule
 \textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
 \midrule
-0.1 & \completar{dd/mm/aaaa} & \completar{nombre} & Primera versión del estudio & \completar{PROY-00} \\
- & & & & \\
+0.1 & 16/12/2026 & Naomi Vallejo & Primera versión del estudio & IR1-48 Prefactibilidad \\
+0.1 & 16/12/2026 & Doménica Viscarra & Primera versión del estudio & IR1-47 Prefactibilidad \\
 \bottomrule
 \end{tabularx}
+```[cite: 3, 4]
 
 % =====================================================================
 \section{Resumen ejecutivo}
@@ -822,39 +822,88 @@ C & 2 & Mayor riesgo por archivos compartidos, permisos amplios y auditoría lim
 % =====================================================================
 \section{Matriz de análisis de factibilidad}
 % =====================================================================
+
 \subsection{Pesos de cada prueba}
-\instruccion{Fije los pesos \textbf{antes} de calificar y justifíquelos según lo que más importa al cliente. Deben sumar 100\,\%. Sugerencia de partida: técnica 30\,\%, operativa 25\,\%, económica 20\,\%, cronograma 15\,\%, legal 10\,\%.}
-\completar{Justificación de los pesos.}
+Los pesos se fijaron en función de las prioridades operativas y comerciales de Licorería E35, asegurando que sumen el 100\,\%:
+
+\begin{itemize}
+\item \textbf{Técnica (30\,\%):} Es la dimensión de mayor peso porque la solución debe garantizar integridad transaccional (no descontar stock dos veces), seguridad por roles y portabilidad real en teléfonos Android.
+\item \textbf{Operativa (25\,\%):} El negocio atiende en horas pico y el personal tiene poca experiencia con sistemas complejos; si la herramienta no es ágil ni corrige los problemas PIECES (descuadres de caja y doble registro), volverán a usar papel.
+\item \textbf{Económica (20\,\%):} Al ser un negocio local pequeño, la inversión inicial y el retorno sobre la inversión son determinantes para su viabilidad financiera a 5 años.
+\item \textbf{Cronograma (15\,\%):} La fecha límite deseable (30/09/2027) busca que el sistema esté estable antes de la temporada alta de fin de año (whisky y champán), por lo que el tiempo de implantación es relevante pero admite fases.
+\item \textbf{Legal (10\,\%):} Aunque es indispensable cumplir la LOPDP y la normativa del SRI, ninguna alternativa emite facturación electrónica y el volumen de datos personales es acotado y manejable mediante controles básicos.
+\end{itemize}
 
 \subsection{Filtro de requisitos eliminatorios}
+En la sección 5.2 se identificaron los siete requisitos que actúan como filtro eliminatorio para diferenciar a las alternativas:
+
+{\small
 \begin{tabularx}{\linewidth}{@{}Y C C C@{}}
 \toprule
-\textbf{Requisito eliminatorio} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\enc
+\textbf{Requisito eliminatorio} & \textbf{A: a medida} & \textbf{B: Loyverse} & \textbf{C: Google Sheets y Forms} \\
 \midrule
-\completar{ID y descripción} & \completar{Sí/No} & & \\
+RF-04: Impedir el borrado de productos y conservar el historial & Sí & Parcial (restringe al vendedor; el propietario sí puede eliminar) & Parcial (protección de rangos editable) \\
+\addlinespace[3pt]
+\midrule[0.2pt]
+RF-12: Descontar las unidades una sola vez & Sí & Sí & Parcial (depende de fórmulas y evitar envíos duplicados) \\
+\addlinespace[3pt]
+\midrule[0.2pt]
+RF-16: Cerrar caja cuando decida la administradora & Sí & Sí (mediante turnos) & Parcial (cierre manual) \\
+\addlinespace[3pt]
+\midrule[0.2pt]
+RF-24: Solo el administrador cambia precios o da descuentos & Sí & Sí (con complemento de empleados) & Parcial (riesgo de edición manual) \\
+\addlinespace[3pt]
+\midrule[0.2pt]
+RF-25: Pago combinado & Sí & Sí & Parcial (registro manual de cada importe) \\
+\addlinespace[3pt]
+\midrule[0.2pt]
+RNF-02: Teléfono como equipo principal & Sí & Sí & Sí (con limitaciones para consultar hojas) \\
+\addlinespace[3pt]
+\midrule[0.2pt]
+RN-02: Exigir factura de compra, salvo en el conteo inicial & Sí & Parcial (se controla por procedimiento) & Sí (campo obligatorio en formulario) \\
+\midrule
+\textbf{Resultado del filtro} & \textbf{Supera} & \textbf{Supera con condiciones} (validar en prueba de 14 días) & \textbf{Descartada} (no garantiza integridad en 5 requisitos) \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 \subsection{Matriz ponderada}
-\instruccion{Puntaje ponderado de cada alternativa $= \sum (\text{peso} \times \text{puntaje})$. Las alternativas que no superan el filtro se marcan como descartadas.}
+Puntajes tomados directamente de las pruebas de factibilidad (secciones 6.1 a 6.5). Fórmula: $\text{Puntaje ponderado} = \sum (\text{peso} \times \text{puntaje})$.
+
+{\small
 \begin{tabularx}{\linewidth}{@{}Y C C C C@{}}
 \toprule
-\textbf{Prueba} & \textbf{Peso} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\enc
+\textbf{Prueba} & \textbf{Peso} & \textbf{A: a medida} & \textbf{B: Loyverse} & \textbf{C: Google Sheets y Forms} \\
 \midrule
-Operativa & & & & \\
-Técnica & & & & \\
-Económica & & & & \\
-Cronograma & & & & \\
-Legal & & & & \\
+Operativa & 25\,\% & 4 (1,00) & 3 (0,75) & 2 (0,50) \\
+Técnica & 30\,\% & 4 (1,20) & 3 (0,90) & 2 (0,60) \\
+Económica & 20\,\% & 2 (0,40) & 5 (1,00) & 4 (0,80) \\
+Cronograma & 15\,\% & 3 (0,45) & 5 (0,75) & 5 (0,75) \\
+Legal & 10\,\% & 4 (0,40) & 3 (0,30) & 2 (0,20) \\
 \midrule
-\textbf{Total ponderado (sobre 5)} & 100\,\% & & & \\
-\textbf{Supera el filtro de eliminatorios} & & & & \\
+\textbf{Total ponderado (sobre 5)} & \textbf{100\,\%} & \textbf{3,45} & \textbf{3,70} & \textbf{2,85} \\
+\textbf{Supera el filtro de eliminatorios} & --- & \textbf{Sí} & \textbf{Sí (condicional)} & \textbf{No (descartada)} \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 \subsection{Análisis de sensibilidad}
-\instruccion{Si la diferencia entre las dos mejores alternativas es menor a 0,3 puntos, pruebe otra distribución de pesos razonable y diga si la recomendación cambia.}
-\completar{Análisis de sensibilidad.}
+La diferencia entre las dos mejores alternativas (\textbf{B: 3,70} vs.\ \textbf{A: 3,45}) es de \textbf{0,25 puntos}, menor al umbral de 0,30. Por lo tanto, se evalúan dos escenarios adicionales:
+
+\begin{enumerate}
+\item \textbf{Escenario 1 (prioridad estricta al ajuste funcional y control --- Técnica 35\,\%, Operativa 30\,\%, Legal 15\,\%, Económica 10\,\%, Cronograma 10\,\%):}
+\begin{align*}
+A &= (4 \times 0{,}30) + (4 \times 0{,}35) + (2 \times 0{,}10) + (3 \times 0{,}10) + (4 \times 0{,}15) = \mathbf{3{,}70} \\
+B &= (3 \times 0{,}30) + (3 \times 0{,}35) + (5 \times 0{,}10) + (5 \times 0{,}10) + (3 \times 0{,}15) = \mathbf{3{,}50}
+\end{align*}
+\emph{Resultado:} La recomendación cambia a favor de \textbf{A} cuando se prioriza el cumplimiento exacto de los requisitos por encima del costo y el plazo.
+
+\item \textbf{Escenario 2 (sensibilidad económica --- desarrollo académico sin cobro de horas):}
+Como se calculó en la sección 6.4.7, si la alternativa \textbf{A} se desarrolla como proyecto académico sin cobrar el trabajo ni los costos directos (inversión local de USD 316 y VAN de USD 10.518), su puntaje económico subiría de \textbf{2} a \textbf{5}. Con los pesos originales, \textbf{A} pasaría a un puntaje total de \textbf{4,05 sobre 5} ($1{,}00 + 1{,}20 + 1{,}00 + 0{,}45 + 0{,}40$), superando claramente a \textbf{B (3,70)}.
+\end{enumerate}
+
+\textbf{Conclusión de sensibilidad:} A precios de mercado, \textbf{B (Loyverse)} gana porque es mucho más barata y rápida de implantar. Sin embargo, la decisión es sensible al costo de desarrollo: si la licorería no paga tarifa de mercado (escenario académico), \textbf{A} pasa a ser la mejor opción integral.
+```[cite: 1, 2, 3]
 
 % =====================================================================
 \section{Propuesta del sistema}
