@@ -82,21 +82,21 @@ Quedan fuera del alcance confirmado lo siguiente:
 
 | ID | Caso de uso | Actor principal |
 |---|---|---|
-| [CU-01] | Iniciar seción | Administrador/Vendedor |
+| [CU-01] | Iniciar sesión | Administrador/Vendedor |
 | [CU-02] | Gestionar usuarios y permisos | Administrador |
-| [CU-03] | Gestionar productos | Administrador/Vendedor  |
-| [CU-04] | Consultar Stock | Administrador/Vendedor |
+| [CU-03] | Gestionar productos | Administrador |
+| [CU-04] | Consultar stock | Administrador/Vendedor |
 | [CU-05] | Registrar compra | Administrador  |
-| [CU-06] | Registrar baja de un producto | Administrador |
+| [CU-06] | Registrar baja de inventario | Administrador |
 | [CU-07] | Gestionar contactos | Administrador |
 | [CU-08] | Registrar venta | Administrador/Venta |
-| [CU-09] | Registro gasto de caja | Administrador |
+| [CU-09] | Registrar gasto de caja | Administrador |
 | [CU-10] | Realizar cierre de caja | Administrador |
 | [CU-11] | Generar reportes | Administrador |
-| [CU-12] | Registrar inventario inicial | Administrador |
-| [CU-13] | Registrar devolución a un proveedor | Administrador |
+| [CU-12] | Registrar inventario inicial y ajustes | Administrador |
+| [CU-13] | Registrar devolución a proveedor | Administrador |
 | [CU-14] | Anular venta registrada | Administrador |
-| [CU-15] | Registrar devolución de un cliente | Administrador |
+| [CU-15] | Registrar devolución de cliente | Administrador |
 
 ### 2.2 Actores del sistema
 
@@ -133,57 +133,136 @@ Los siguientes actores no se incorporan dentro del sistema pero se manteiene com
 6. Disponibilidad: La aplicacion web requere que durante las 24 horas de los 7 dias de la semana este disponible para los usuarios previstos
 7. Datos iniciales: la cantidad de producto inicial es de un total de 223 productos activos y el stock de cada uno de ellos es diferente debido a las ventas de cada producto
 8. Reglas de operación: El precio que maneja el negocio es el ultimo costo de compra, el cierre de caja, la restriccion de cambios de precio solo puede ser usada o modificada por la cuenta de Administradolr
-9. Reportes: La exportacion de la informacion de los reportes es medianre archivos de CVS y pdf segun la eleccion del usuario Administrador
+9. Reportes: La exportacion de la informacion de los reportes es medianre archivos de PDF y Excel segun la eleccion del usuario Administrador
 10. Estabilidad del alcance: La estimacion se considera de forma estable el alcance de las validaciones de caso de uso, permisos y reglas del negocio con posteriores cambios o validaciones se requerira una revision y actualizacion del esfuerzo estimado.
 
 ## 3. Estructura de desglose del trabajo (EDT)
 
-> **Qué hacer.** Dividan todo el trabajo del proyecto en tareas que puedan estimarse. Apliquen tres reglas:
-> 1. **Regla del 100 %:** la EDT contiene todo el trabajo, no solo la programación.
-> 2. **Tamaño de tarea:** entre 8 y 80 horas; una tarea mayor se divide.
-> 3. **Base en los casos de uso:** agrupen los casos de uso en módulos y añadan las tareas transversales.
+Para estructurar el trabajo completo del sistema Inventario E35 se aplican la regla del 100 % (incluyendo módulos funcionales y tareas transversales), la descomposición en paquetes de trabajo acotados entre 8 y 80 horas, y la trazabilidad directa con los 15 casos de uso (CU-01 a CU-15).
 
 ### 3.1 Estructura jerárquica
 
-> **Qué hacer.** Presenten la EDT en niveles: 1 = proyecto; 2 = fases o módulos; 3 = tareas. Pueden usar una lista numerada o insertar un diagrama.
+La EDT se organiza en tres niveles: proyecto, fases o módulos, y tareas estimables.
 
-> **Ejemplo (caso Movimiento Vital).**
-> 1. Sistema Movimiento Vital
->    - 1.1 Análisis y diseño
->    - 1.2 Módulo de agenda (CU-01, CU-02, CU-09)
->    - 1.3 Módulo de recordatorios (CU-03)
->    - 1.4 Módulo de paquetes (CU-04)
->    - 1.5 Módulo de pacientes e historia (CU-05, CU-06)
->    - 1.6 Reportes (CU-07)
->    - 1.7 Usuarios y seguridad (CU-08)
->    - 1.8 Pruebas · 1.9 Despliegue · 1.10 Capacitación · 1.11 Gestión
-
-1. [Nombre del sistema]
-   - 1.1 [Fase o módulo]
-     - 1.1.1 [Tarea]
+1. Sistema Inventario E35
+   - 1.1 Análisis y diseño detallado
+     - 1.1.1 Análisis de requisitos y reglas
+     - 1.1.2 Diseño UX/UI
+   - 1.2 Arquitectura y base de datos
+     - 1.2.1 Modelo de datos
+     - 1.2.2 Arquitectura y entorno base
+   - 1.3 Acceso, usuarios y permisos (CU-01, CU-02)
+     - 1.3.1 Inicio de sesión
+     - 1.3.2 Usuarios, roles y permisos
+   - 1.4 Productos y consulta de stock (CU-03, CU-04)
+     - 1.4.1 Catálogo de productos
+     - 1.4.2 Categorías y precios
+     - 1.4.3 Consulta y búsqueda de stock
+     - 1.4.4 Alertas de stock mínimo
+   - 1.5 Compras y devolución a proveedor (CU-05, CU-13)
+     - 1.5.1 Registro de compras
+     - 1.5.2 Condición de pago y efectos
+     - 1.5.3 Devolución a proveedor
+   - 1.6 Bajas, inventario inicial y ajustes (CU-06, CU-12)
+     - 1.6.1 Registro de bajas
+     - 1.6.2 Inventario inicial
+     - 1.6.3 Ajustes de inventario
+   - 1.7 Contactos (CU-07)
+     - 1.7.1 Clientes
+     - 1.7.2 Proveedores
+   - 1.8 Ventas, anulación y devoluciones (CU-08, CU-14, CU-15)
+     - 1.8.1 Carrito y validación de stock
+     - 1.8.2 Pagos combinados y vuelto
+     - 1.8.3 Confirmación y movimientos
+     - 1.8.4 Comprobante y consulta de ventas
+     - 1.8.5 Anulación de ventas
+     - 1.8.6 Devolución de cliente
+   - 1.9 Gastos y cierre de caja (CU-09, CU-10)
+     - 1.9.1 Gastos de caja
+     - 1.9.2 Jornadas de caja
+     - 1.9.3 Arqueo por denominaciones
+     - 1.9.4 Cierre y apertura automática
+   - 1.10 Reportes y pantalla de inicio (CU-11)
+     - 1.10.1 Consultas y filtros
+     - 1.10.2 Exportación a PDF y Excel
+     - 1.10.3 Pantalla de inicio
+   - 1.11 Seguridad, protección de datos y respaldos
+     - 1.11.1 Seguridad y datos personales
+     - 1.11.2 Respaldos y restauración
+   - 1.12 Pruebas y corrección
+     - 1.12.1 Diseño de casos de prueba
+     - 1.12.2 Pruebas funcionales
+     - 1.12.3 Pruebas de integración y roles
+     - 1.12.4 Corrección y aceptación
+   - 1.13 Migración y despliegue
+     - 1.13.1 Migración de datos iniciales
+     - 1.13.2 Despliegue a producción
+   - 1.14 Capacitación
+     - 1.14.1 Capacitación y manual
+   - 1.15 Gestión del proyecto
+     - 1.15.1 Planificación
+     - 1.15.2 Seguimiento Scrum
+     - 1.15.3 Validación y cierre
 
 ### 3.2 Diccionario de la EDT
 
-> **Qué hacer.** Describan cada tarea de último nivel: qué incluye, qué casos de uso cubre y qué entregable produce. El diccionario evita que dos personas entiendan distinto la misma tarea.
-
 | Código | Tarea | Descripción | Casos de uso | Entregable |
 |---|---|---|---|---|
-| [1.1.1] | | | | |
-| [1.2.1] | | | | |
+| 1.1.1 | Análisis de requisitos y reglas | Resolver preguntas pendientes (Q-06 a Q-20) y validar flujos. | Transversal | Requisitos validados |
+| 1.1.2 | Diseño UX/UI | Flujos y prototipos para teléfono y portátil. | Transversal | Prototipos UX/UI |
+| 1.2.1 | Modelo de datos | Tablas, relaciones e integridad. | Transversal | Modelo y scripts de base de datos |
+| 1.2.2 | Arquitectura y entorno base | Proyecto Django, PostgreSQL y repositorio. | Transversal | Proyecto base |
+| 1.3.1 | Inicio de sesión | Autenticación, estado de cuenta y sesión. | CU-01, CU-02 | Acceso funcional |
+| 1.3.2 | Usuarios, roles y permisos | Alta, edición, deshabilitación y matriz de permisos. | CU-01, CU-02 | Módulo de usuarios |
+| 1.4.1 | Catálogo de productos | Alta, edición y desactivación. | CU-03, CU-04 | Módulo de productos |
+| 1.4.2 | Categorías y precios | Categorías, último costo y precio público. | CU-03, CU-04 | Gestión de precios |
+| 1.4.3 | Consulta y búsqueda de stock | Búsqueda por nombre, código o categoría. | CU-03, CU-04 | Vista de inventario |
+| 1.4.4 | Alertas de stock mínimo | Resaltado y aviso de reposición. | CU-03, CU-04 | Alertas de stock |
+| 1.5.1 | Registro de compras | Proveedor, factura, cantidades y costos. | CU-05, CU-13 | Formulario de compras |
+| 1.5.2 | Condición de pago y efectos | Contado o crédito, entrada de stock y último costo. | CU-05, CU-13 | Lógica de compras |
+| 1.5.3 | Devolución a proveedor | Salida respaldada con nota de crédito. | CU-05, CU-13 | Módulo de devolución |
+| 1.6.1 | Registro de bajas | Motivo, cantidad y descuento de stock. | CU-06, CU-12 | Módulo de bajas |
+| 1.6.2 | Inventario inicial | Carga por conteo físico. | CU-06, CU-12 | Módulo de inventario inicial |
+| 1.6.3 | Ajustes de inventario | Diferencias y movimientos justificados. | CU-06, CU-12 | Módulo de ajustes |
+| 1.7.1 | Clientes | Búsqueda, registro y edición. | CU-07 | Módulo de clientes |
+| 1.7.2 | Proveedores | Registro, categorías y deshabilitación. | CU-07 | Módulo de proveedores |
+| 1.8.1 | Carrito y validación de stock | Selección de productos, cantidades y totales. | CU-08, CU-14, CU-15 | Pantalla de venta |
+| 1.8.2 | Pagos combinados y vuelto | Efectivo, transferencia y tarjeta. | CU-08, CU-14, CU-15 | Módulo de cobro |
+| 1.8.3 | Confirmación y movimientos | Venta, stock y caja de forma consistente. | CU-08, CU-14, CU-15 | Lógica transaccional |
+| 1.8.4 | Comprobante y consulta de ventas | Registro interno e historial. | CU-08, CU-14, CU-15 | Comprobante interno |
+| 1.8.5 | Anulación de ventas | Reversión autorizada sin duplicar. | CU-08, CU-14, CU-15 | Módulo de anulación |
+| 1.8.6 | Devolución de cliente | Inspección, destino y resolución. | CU-08, CU-14, CU-15 | Módulo de devolución |
+| 1.9.1 | Gastos de caja | Egresos y vínculo con compras. | CU-09, CU-10 | Módulo de gastos |
+| 1.9.2 | Jornadas de caja | Apertura, fondo y cruce de medianoche. | CU-09, CU-10 | Control de jornada |
+| 1.9.3 | Arqueo por denominaciones | Conteo y cálculo de diferencias. | CU-09, CU-10 | Pantalla de arqueo |
+| 1.9.4 | Cierre y apertura automática | Cierre, reporte y nueva caja. | CU-09, CU-10 | Módulo de cierre |
+| 1.10.1 | Consultas y filtros | Reportes por tipo, fecha y jornada. | CU-11 | Reportes en pantalla |
+| 1.10.2 | Exportación a PDF y Excel | Archivos con los mismos datos y filtros. | CU-11 | Exportadores |
+| 1.10.3 | Pantalla de inicio | Resumen y accesos según el rol. | CU-11 | Pantalla de inicio |
+| 1.11.1 | Seguridad y datos personales | Protección de datos y acceso. | Transversal | Controles de seguridad |
+| 1.11.2 | Respaldos y restauración | Copias y prueba de restauración. | Transversal | Respaldo verificado |
+| 1.12.1 | Diseño de casos de prueba | Casos por flujo principal y alterno. | Transversal | Matriz de pruebas |
+| 1.12.2 | Pruebas funcionales | Ejecución por módulo. | Transversal | Resultados de pruebas |
+| 1.12.3 | Pruebas de integración y roles | Consistencia stock, ventas, caja y permisos. | Transversal | Informe de integración |
+| 1.12.4 | Corrección y aceptación | Defectos y validación con la representante. | Transversal | Sistema depurado |
+| 1.13.1 | Migración de datos iniciales | Limpieza y carga de productos y contactos. | Transversal | Datos verificados |
+| 1.13.2 | Despliegue a producción | Servidor, dominio y SSL. | Transversal | Aplicación en producción |
+| 1.14.1 | Capacitación y manual | Guías por rol y práctica. | Transversal | Manual y acta de capacitación |
+| 1.15.1 | Planificación | Sprints, tareas y riesgos. | Transversal | Plan y tablero Jira |
+| 1.15.2 | Seguimiento Scrum | Reuniones y control de avance. | Transversal | Actas de seguimiento |
+| 1.15.3 | Validación y cierre | Revisiones con la representante y cierre. | Transversal | Actas de validación |
 
 ### 3.3 Verificación de tareas transversales
 
-> **Qué hacer.** Marquen las tareas transversales incluidas. Si alguna no aplica, justifiquen por qué.
-
-- [ ] Análisis y diseño detallado
-- [ ] Modelo de datos y configuración del proyecto
-- [ ] Seguridad, roles y protección de datos personales
-- [ ] Integración con servicios externos (mensajería, pagos, facturación)
-- [ ] Pruebas y corrección de errores
-- [ ] Migración de datos existentes
-- [ ] Configuración del servidor, dominio, certificados y despliegue
-- [ ] Capacitación de usuarios y manual
-- [ ] Gestión del proyecto y reuniones
+- [x] Análisis y diseño detallado (incluido en la tareas 1.1.1 y 1.1.2).
+- [x] Modelo de datos y configuración del proyecto (incluido en la tareas 1.2.1 y 1.2.2).
+- [x] Seguridad, roles y protección de datos personales (incluido en las tareas 1.3.2, 1.11.1 y 1.11.2).
+- [x] Pruebas y corrección de errores (incluido en la tareas 1.12.1 a 1.12.4).
+- [x] Migración de datos existentes (incluido en la tarea 1.13.1 para los 223 productos iniciales).
+- [x] Configuración del servidor, dominio, certificados y despliegue (incluido en la tarea 1.13.2).
+- [x] Capacitación de usuarios y manual (incluido en la tarea 1.14.1).
+- [x] Gestión del proyecto y reuniones (incluido en la tareas 1.15.1 a 1.15.3).
+- [ ] Integración con servicios externos (mensajería, pagos, facturación): no aplica. Según la sección 1.2, quedan fuera el SRI, los bancos, WhatsApp y los sistemas de proveedores.
 
 ---
 
@@ -191,64 +270,96 @@ Los siguientes actores no se incorporan dentro del sistema pero se manteiene com
 
 ### 4.1 Criterios de estimación
 
-> **Qué hacer.** Expliquen cómo definieron los tres valores de cada tarea y quién participó. **Optimista (O):** todo sale bien. **Más probable (M):** condiciones normales. **Pesimista (P):** aparecen problemas razonables, no catástrofes. Debe cumplirse O ≤ M ≤ P.
+Los valores de esfuerzo en horas-persona parten de la ronda Delphi y de la tabla PERT del Estudio de Prefactibilidad (sección 6.4.2), con la participación del equipo de desarrollo (Scrum Master, Tester / Product Owner, Backend, Frontend, Full Stack y Diseñadora UX/UI) a partir del alcance funcional de CU-01 a CU-15, la organización de 4 cuentas previstas (1 administrador y 3 vendedores), la migración de 223 productos iniciales y las reglas operativas documentadas en la Sección 2.3:
 
-[Criterios y participantes.]
+- **Optimista (O):** Escenario favorable donde el alcance y las reglas de negocio se mantienen estables desde el inicio, no ocurren retrabajos por ambigüedades pendientes y la integración entre frontend, backend y base de datos fluye sin contratiempos.
+- **Más probable (M):** Escenario base en condiciones normales de trabajo del equipo, considerando ajustes menores de interfaz, validación de reglas de negocio, pruebas ordinarias y resolución moderada de incidencias.
+- **Pesimista (P):** Escenario con complicaciones razonables (sin llegar a catástrofes), tales como aclaraciones tardías de reglas pendientes (Q-06 a Q-20), ajustes en cálculos de caja/devoluciones, inconsistencias en datos iniciales o defectos de integración adicionales, cumpliéndose en todos los casos O ≤ M ≤ P.
+
+Los paquetes del Estudio se dividieron en tareas de hasta 80 horas, conservando la suma de O, M y P de cada paquete. Los valores están pendientes de confirmación por cada integrante.
 
 ### 4.2 Tabla de estimación
 
-> **Qué hacer.** Para cada tarea calculen:
-> - E = (O + 4M + P) ÷ 6
-> - σ = (P − O) ÷ 6
-> - σ² = ((P − O) ÷ 6)²
->
-> Todos los valores en horas-persona, con dos decimales en E y σ.
-
-> **Ejemplo (caso Movimiento Vital).** Tarea "Agenda y citas": O = 140, M = 190, P = 280. E = (140 + 4 × 190 + 280) ÷ 6 = 196,67 h; σ = (280 − 140) ÷ 6 = 23,33 h; σ² = 544,44.
+E = (O + 4M + P) ÷ 6 · σ = (P − O) ÷ 6 · σ² = ((P − O) ÷ 6)². Valores en horas-persona.
 
 | Código | Tarea | O | M | P | E | σ | σ² |
 |---|---|---:|---:|---:|---:|---:|---:|
-| [1.1.1] | | | | | | | |
-| [1.2.1] | | | | | | | |
-| [1.2.2] | | | | | | | |
-| **Total** | | | | | | | |
+| 1.1.1 | Análisis de requisitos y reglas | 50 | 70 | 100 | 71,67 | 8,33 | 69,44 |
+| 1.1.2 | Diseño UX/UI | 50 | 70 | 100 | 71,67 | 8,33 | 69,44 |
+| 1.2.1 | Modelo de datos | 50 | 72 | 105 | 73,83 | 9,17 | 84,03 |
+| 1.2.2 | Arquitectura y entorno base | 40 | 58 | 85 | 59,50 | 7,50 | 56,25 |
+| 1.3.1 | Inicio de sesión | 36 | 52 | 76 | 53,33 | 6,67 | 44,44 |
+| 1.3.2 | Usuarios, roles y permisos | 54 | 78 | 114 | 80,00 | 10,00 | 100,00 |
+| 1.4.1 | Catálogo de productos | 51 | 72 | 102 | 73,50 | 8,50 | 72,25 |
+| 1.4.2 | Categorías y precios | 34 | 48 | 68 | 49,00 | 5,67 | 32,11 |
+| 1.4.3 | Consulta y búsqueda de stock | 51 | 72 | 102 | 73,50 | 8,50 | 72,25 |
+| 1.4.4 | Alertas de stock mínimo | 34 | 48 | 68 | 49,00 | 5,67 | 32,11 |
+| 1.5.1 | Registro de compras | 53 | 74 | 105 | 75,67 | 8,67 | 75,11 |
+| 1.5.2 | Condición de pago y efectos | 49 | 69 | 99 | 70,67 | 8,33 | 69,44 |
+| 1.5.3 | Devolución a proveedor | 48 | 67 | 96 | 68,67 | 8,00 | 64,00 |
+| 1.6.1 | Registro de bajas | 33 | 48 | 69 | 49,00 | 6,00 | 36,00 |
+| 1.6.2 | Inventario inicial | 44 | 64 | 92 | 65,33 | 8,00 | 64,00 |
+| 1.6.3 | Ajustes de inventario | 33 | 48 | 69 | 49,00 | 6,00 | 36,00 |
+| 1.7.1 | Clientes | 30 | 45 | 70 | 46,67 | 6,67 | 44,44 |
+| 1.7.2 | Proveedores | 30 | 45 | 70 | 46,67 | 6,67 | 44,44 |
+| 1.8.1 | Carrito y validación de stock | 52 | 72 | 100 | 73,33 | 8,00 | 64,00 |
+| 1.8.2 | Pagos combinados y vuelto | 52 | 72 | 100 | 73,33 | 8,00 | 64,00 |
+| 1.8.3 | Confirmación y movimientos | 52 | 72 | 100 | 73,33 | 8,00 | 64,00 |
+| 1.8.4 | Comprobante y consulta de ventas | 26 | 36 | 50 | 36,67 | 4,00 | 16,00 |
+| 1.8.5 | Anulación de ventas | 39 | 54 | 75 | 55,00 | 6,00 | 36,00 |
+| 1.8.6 | Devolución de cliente | 39 | 54 | 75 | 55,00 | 6,00 | 36,00 |
+| 1.9.1 | Gastos de caja | 38 | 55 | 80 | 56,33 | 7,00 | 49,00 |
+| 1.9.2 | Jornadas de caja | 37 | 55 | 80 | 56,17 | 7,17 | 51,36 |
+| 1.9.3 | Arqueo por denominaciones | 45 | 66 | 96 | 67,50 | 8,50 | 72,25 |
+| 1.9.4 | Cierre y apertura automática | 30 | 44 | 64 | 45,00 | 5,67 | 32,11 |
+| 1.10.1 | Consultas y filtros | 52 | 72 | 104 | 74,00 | 8,67 | 75,11 |
+| 1.10.2 | Exportación a PDF y Excel | 46 | 63 | 91 | 64,83 | 7,50 | 56,25 |
+| 1.10.3 | Pantalla de inicio | 32 | 45 | 65 | 46,17 | 5,50 | 30,25 |
+| 1.11.1 | Seguridad y datos personales | 48 | 72 | 108 | 74,00 | 10,00 | 100,00 |
+| 1.11.2 | Respaldos y restauración | 32 | 48 | 72 | 49,33 | 6,67 | 44,44 |
+| 1.12.1 | Diseño de casos de prueba | 36 | 52 | 76 | 53,33 | 6,67 | 44,44 |
+| 1.12.2 | Pruebas funcionales | 54 | 78 | 114 | 80,00 | 10,00 | 100,00 |
+| 1.12.3 | Pruebas de integración y roles | 45 | 65 | 95 | 66,67 | 8,33 | 69,44 |
+| 1.12.4 | Corrección y aceptación | 45 | 65 | 95 | 66,67 | 8,33 | 69,44 |
+| 1.13.1 | Migración de datos iniciales | 20 | 35 | 55 | 35,83 | 5,83 | 34,03 |
+| 1.13.2 | Despliegue a producción | 20 | 35 | 55 | 35,83 | 5,83 | 34,03 |
+| 1.14.1 | Capacitación y manual | 30 | 40 | 60 | 41,67 | 5,00 | 25,00 |
+| 1.15.1 | Planificación | 39 | 54 | 75 | 55,00 | 6,00 | 36,00 |
+| 1.15.2 | Seguimiento Scrum | 52 | 72 | 100 | 73,33 | 8,00 | 64,00 |
+| 1.15.3 | Validación y cierre | 39 | 54 | 75 | 55,00 | 6,00 | 36,00 |
+| **Total** | | **1770** | **2530** | **3650** | **2590,00** | — | **2368,94** |
 
 ### 4.3 Resultado de la EDT con PERT
 
-> **Qué hacer.** La desviación total no es la suma de las desviaciones: es la raíz cuadrada de la suma de las varianzas.
-> - E total = Σ E
-> - σ total = √(Σ σ²)
-> - Rango 95 % = E total ± 2 σ total
-
-> **Ejemplo (caso Movimiento Vital).** 13 tareas: E total = 1.102,50 h; Σ σ² = 1.997,92; σ total = √1.997,92 = 44,70 h; rango 95 %: de 1.013 a 1.192 h.
+- E total = Σ E = 2590,00 h
+- σ total = √(Σ σ²) = √2368,94 = 48,67 h
+- Rango 95 % = 2590,00 ± 2 × 48,67 = de 2492,66 h a 2687,34 h
 
 | Indicador | Valor (h) |
 |---|---:|
-| Esfuerzo esperado total (E total) | |
-| Suma de varianzas (Σ σ²) | |
-| Desviación estándar total (σ total) | |
-| Límite inferior (E total − 2 σ total) | |
-| Límite superior (E total + 2 σ total) | |
+| Esfuerzo esperado total (E total) | 2590,00 |
+| Suma de varianzas (Σ σ²) | 2368,94 |
+| Desviación estándar total (σ total) | 48,67 |
+| Límite inferior (E total − 2 σ total) | 2492,66 |
+| Límite superior (E total + 2 σ total) | 2687,34 |
 
 ### 4.4 Distribución del esfuerzo
 
-> **Qué hacer.** Calculen qué porcentaje del esfuerzo corresponde a funcionalidades (módulos con casos de uso) y cuánto a tareas transversales. Un porcentaje de funcionalidades superior al 80 % suele indicar tareas transversales omitidas.
-
-> **Ejemplo (caso Movimiento Vital).** Funcionalidades: 651,67 h (59 %). Tareas transversales: 450,83 h (41 %).
+Las funcionalidades corresponden a las fases 1.3 a 1.10; las tareas transversales, a las fases 1.1, 1.2 y 1.11 a 1.15.
 
 | Tipo de tarea | Horas | % |
 |---|---:|---:|
-| Funcionalidades | | |
-| Tareas transversales | | |
-| **Total** | | 100 |
+| Funcionalidades | 1626,67 | 62,81 |
+| Tareas transversales | 963,33 | 37,19 |
+| **Total** | **2590,00** | **100** |
 
 ### 4.5 Tareas de mayor incertidumbre
 
-> **Qué hacer.** Identifiquen las tres tareas con mayor σ. Expliquen la causa de la incertidumbre y cómo podría reducirse (dividir la tarea, prueba de concepto, consulta al cliente).
-
 | Tarea | σ (h) | Causa y acción para reducirla |
 |---|---:|---|
-| [Tarea] | | |
+| 1.3.2 Usuarios, roles y permisos | 10,00 | **Causa:** los permisos del vendedor son contradictorios (Q-06, Q-20). **Acción:** validar la matriz de permisos con la representante antes de programar. |
+| 1.11.1 Seguridad y datos personales | 10,00 | **Causa:** el equipo aún debe aprender seguridad web. **Acción:** prototipo temprano y revisión de código. |
+| 1.12.2 Pruebas funcionales | 10,00 | **Causa:** dependen de la calidad de todos los módulos y de sus flujos alternos. **Acción:** preparar los casos de prueba desde el análisis y probar al cierre de cada módulo. |
 
 ---
 
@@ -256,128 +367,116 @@ Los siguientes actores no se incorporan dentro del sistema pero se manteiene com
 
 ### 5.1 Paso 1. Peso de los casos de uso (UUCW)
 
-> **Qué hacer.** Cuenten las transacciones de cada caso de uso en su especificación. Una **transacción** es un par estímulo-respuesta: el actor realiza una acción y el sistema responde. Cuenten las del flujo principal y las de los flujos alternativos. Clasificación: **simple** (hasta 3 transacciones) = 5; **medio** (4 a 7) = 10; **complejo** (más de 7) = 15.
-
-> **Ejemplo (caso Movimiento Vital).** CU-01 Agendar cita.
-> - Flujo principal: (1) busca al paciente → muestra sus datos; (2) elige fisioterapeuta y fecha → muestra horarios libres; (3) elige horario → valida cruces; (4) confirma → registra la cita y programa el recordatorio.
-> - Flujos alternativos: (5) paciente nuevo → registro rápido; (6) horario ocupado → sugiere alternativas.
-> - Total: 6 transacciones, clase media, peso 10. Con los 9 casos de uso del caso: UUCW = 70.
+Simple (hasta 3 transacciones) = 5; medio (4 a 7) = 10; complejo (más de 7) = 15. Conteo según las especificaciones v0.3: pasos del flujo principal, más alternativas (A) y excepciones (E).
 
 | ID | Caso de uso | Flujo principal | Flujos alternativos | Clase | Peso |
 |---|---|:---:|:---:|:---:|---:|
-| [CU-01] | | | | | |
-| [CU-02] | | | | | |
-| [CU-03] | | | | | |
-| **UUCW** | | | | | |
+| CU-01 | Iniciar sesión | 3 | 3 | Medio | 10 |
+| CU-02 | Gestionar usuarios y permisos | 4 | 4 | Complejo | 15 |
+| CU-03 | Gestionar productos | 4 | 5 | Complejo | 15 |
+| CU-04 | Consultar stock | 4 | 2 | Medio | 10 |
+| CU-05 | Registrar compra | 5 | 5 | Complejo | 15 |
+| CU-06 | Registrar baja de inventario | 4 | 2 | Medio | 10 |
+| CU-07 | Gestionar contactos | 4 | 4 | Complejo | 15 |
+| CU-08 | Registrar venta | 6 | 6 | Complejo | 15 |
+| CU-09 | Registrar gasto de caja | 4 | 5 | Complejo | 15 |
+| CU-10 | Realizar cierre de caja | 5 | 4 | Complejo | 15 |
+| CU-11 | Generar reportes | 4 | 5 | Complejo | 15 |
+| CU-12 | Registrar inventario inicial y ajustes | 4 | 4 | Complejo | 15 |
+| CU-13 | Registrar devolución a proveedor | 4 | 3 | Medio | 10 |
+| CU-14 | Anular venta registrada | 4 | 4 | Complejo | 15 |
+| CU-15 | Registrar devolución de cliente | 4 | 4 | Complejo | 15 |
+| **UUCW** | | | | | **205** |
 
 ### 5.2 Paso 2. Peso de los actores (UAW)
 
-> **Qué hacer.** Clasifiquen cada actor. **Simple** = 1: sistema externo que se comunica mediante una API. **Medio** = 2: sistema externo que se comunica por protocolo, archivo o base de datos. **Complejo** = 3: persona que usa una interfaz gráfica.
-
-> **Ejemplo (caso Movimiento Vital).** Recepcionista, fisioterapeuta y propietaria: complejos (3 cada uno). API de WhatsApp Business: simple (1). UAW = 10. El paciente no es actor porque no usa el sistema directamente.
-
 | Actor | Clase | Peso |
 |---|---|---:|
-| [Actor] | | |
-| **UAW** | | |
+| Administrador (AC-01) | Complejo | 3 |
+| Vendedor (AC-02) | Complejo | 3 |
+| **UAW** | | **6** |
 
-UUCP = UUCW + UAW = [ ] + [ ] = [ ]
+Cliente, Proveedor y SRI no se cuentan porque no interactúan con el sistema.
+
+UUCP = UUCW + UAW = 205 + 6 = 211
 
 ### 5.3 Paso 3. Factor de complejidad técnica (TCF)
 
-> **Qué hacer.** Califiquen cada factor de 0 (sin influencia) a 5 (influencia esencial). Resultado = peso × calificación. Cada calificación se justifica con un requisito (ID) o una característica del sistema.
->
-> TCF = 0,6 + 0,01 × Σ(peso × calificación)
-
-> **Ejemplo (caso Movimiento Vital).** T11 Seguridad especial: calificación 3, porque el sistema trata datos de salud y exige roles y consentimiento (RNF-01, RN-01). Suma de los 13 factores del caso: 28; TCF = 0,6 + 0,01 × 28 = 0,88.
+TCF = 0,6 + 0,01 × Σ(peso × calificación)
 
 | Factor | Peso | Calificación | Resultado | Justificación |
 |---|:---:|:---:|:---:|---|
-| T1 Sistema distribuido | 2 | | | |
-| T2 Objetivos de rendimiento | 1 | | | |
-| T3 Eficiencia para el usuario final | 1 | | | |
-| T4 Procesamiento interno complejo | 1 | | | |
-| T5 Código reutilizable | 1 | | | |
-| T6 Facilidad de instalación | 0,5 | | | |
-| T7 Facilidad de uso | 0,5 | | | |
-| T8 Portabilidad | 2 | | | |
-| T9 Facilidad de cambio | 1 | | | |
-| T10 Concurrencia | 1 | | | |
-| T11 Seguridad especial | 1 | | | |
-| T12 Acceso directo de terceros | 1 | | | |
-| T13 Capacitación especial | 1 | | | |
-| **Suma** | | | | |
+| T1 Sistema distribuido | 2 | 3 | 6 | Aplicación web cliente y servidor. |
+| T2 Objetivos de rendimiento | 1 | 3 | 3 | Venta rápida (RNF-05). |
+| T3 Eficiencia para el usuario final | 1 | 5 | 5 | Uso en horas de alta afluencia. |
+| T4 Procesamiento interno complejo | 1 | 2 | 2 | Caja, vuelto y pagos combinados. |
+| T5 Código reutilizable | 1 | 2 | 2 | Un solo local. |
+| T6 Facilidad de instalación | 0,5 | 3 | 1,5 | Acceso por navegador. |
+| T7 Facilidad de uso | 0,5 | 5 | 2,5 | Personal con poca experiencia. |
+| T8 Portabilidad | 2 | 4 | 8 | Teléfono y portátil (RNF-02). |
+| T9 Facilidad de cambio | 1 | 3 | 3 | Permisos y reglas pendientes. |
+| T10 Concurrencia | 1 | 3 | 3 | Hasta cuatro usuarios. |
+| T11 Seguridad especial | 1 | 3 | 3 | Roles, caja y datos personales. |
+| T12 Acceso directo de terceros | 1 | 0 | 0 | No existe. |
+| T13 Capacitación especial | 1 | 2 | 2 | Capacitación práctica corta. |
+| **Suma** | | | **41** | |
 
-TCF = 0,6 + 0,01 × [ ] = [ ]
+TCF = 0,6 + 0,01 × 41 = 1,010
 
 ### 5.4 Paso 4. Factor del entorno (ECF)
 
-> **Qué hacer.** Califiquen de 0 a 5 los factores del equipo que construiría el sistema. Sean realistas: sobrevalorar al equipo reduce artificialmente el resultado. E7 y E8 tienen peso negativo.
->
-> ECF = 1,4 − 0,03 × Σ(peso × calificación)
-
-> **Ejemplo (caso Movimiento Vital).** E2 Experiencia en el dominio: calificación 2, porque es el primer sistema del equipo en el área de salud. Suma de los 8 factores del caso: 18; ECF = 1,4 − 0,03 × 18 = 0,86.
+ECF = 1,4 − 0,03 × Σ(peso × calificación)
 
 | Factor | Peso | Calificación | Resultado | Justificación |
 |---|:---:|:---:|:---:|---|
-| E1 Familiaridad con el proceso de desarrollo | 1,5 | | | |
-| E2 Experiencia en el dominio | 0,5 | | | |
-| E3 Experiencia en orientación a objetos | 1 | | | |
-| E4 Capacidad del analista líder | 0,5 | | | |
-| E5 Motivación | 1 | | | |
-| E6 Estabilidad de los requisitos | 2 | | | |
-| E7 Personal a medio tiempo | −1 | | | |
-| E8 Dificultad del lenguaje | −1 | | | |
-| **Suma** | | | | |
+| E1 Familiaridad con el proceso de desarrollo | 1,5 | 3 | 4,5 | Experiencia académica. |
+| E2 Experiencia en el dominio | 0,5 | 3 | 1,5 | Cuatro entrevistas realizadas. |
+| E3 Experiencia en orientación a objetos | 1 | 3 | 3 | Cursos de programación. |
+| E4 Capacidad del analista líder | 0,5 | 3 | 1,5 | Intermedia. |
+| E5 Motivación | 1 | 4 | 4 | Alta. |
+| E6 Estabilidad de los requisitos | 2 | 2 | 4 | Preguntas pendientes (Q-06 a Q-20). |
+| E7 Personal a medio tiempo | −1 | 5 | −5 | Todo el equipo estudia. |
+| E8 Dificultad del lenguaje | −1 | 2 | −2 | Python ya conocido. |
+| **Suma** | | | **11,5** | |
 
-ECF = 1,4 − 0,03 × [ ] = [ ]
+ECF = 1,4 − 0,03 × 11,5 = 1,055
 
 ### 5.5 Horas por punto
 
-> **Qué hacer.** Regla de Schneider y Winters: cuenten los factores E1 a E6 con calificación **menor a 3** y los factores E7 y E8 con calificación **mayor a 3**. Hasta 2 factores: 20 h por punto; 3 o 4: 28 h; 5 o más: 36 h.
-
-> **Ejemplo (caso Movimiento Vital).** Solo E2 tiene calificación menor a 3; E7 y E8 no superan 3. Factores desfavorables: 1 → 20 h por punto.
+Se cuentan E1 a E6 con calificación menor a 3 (E6) y E7 a E8 con calificación mayor a 3 (E7). Hasta 2 factores: 20 h; 3 o 4: 28 h; 5 o más: 36 h.
 
 | Concepto | Valor |
 |---|---:|
-| Factores E1–E6 con calificación menor a 3 | |
-| Factores E7–E8 con calificación mayor a 3 | |
-| **Total de factores desfavorables** | |
-| **Horas por punto** | |
+| Factores E1–E6 con calificación menor a 3 | 1 |
+| Factores E7–E8 con calificación mayor a 3 | 1 |
+| **Total de factores desfavorables** | **2** |
+| **Horas por punto** | **20** |
 
 ### 5.6 Paso 5. Resultado: puntos y esfuerzo
 
-> **Qué hacer.** Calculen los puntos de caso de uso ajustados y el esfuerzo. Muestren el reemplazo de valores en cada fórmula.
-> - UCP = UUCP × TCF × ECF
-> - Esfuerzo = UCP × horas por punto
-
-> **Ejemplo (caso Movimiento Vital).** UCP = 80 × 0,88 × 0,86 = 60,54 puntos. Esfuerzo = 60,54 × 20 = 1.210,88 h.
-
-- UCP = [UUCP] × [TCF] × [ECF] = [ ] puntos
-- Esfuerzo = [UCP] × [h] = [ ] horas-persona
+- UCP = 211 × 1,010 × 1,055 = 224,83 puntos
+- Esfuerzo = 224,83 × 20 = 4496,60 horas-persona
 
 | Indicador | Valor |
 |---|---:|
-| UUCW | |
-| UAW | |
-| UUCP | |
-| TCF | |
-| ECF | |
-| UCP (puntos) | |
-| Horas por punto | |
-| **Esfuerzo (horas-persona)** | |
+| UUCW | 205 |
+| UAW | 6 |
+| UUCP | 211 |
+| TCF | 1,010 |
+| ECF | 1,055 |
+| UCP (puntos) | 224,83 |
+| Horas por punto | 20 |
+| **Esfuerzo (horas-persona)** | **4496,60** |
 
 ---
 
 ## 6. Resumen de resultados
 
-> **Qué hacer.** Presenten los resultados de ambas técnicas. El contraste entre ellas, la duración y el precio se desarrollarán en la siguiente etapa del Estudio de Prefactibilidad.
-
 | Técnica | Horas |
 |---|---:|
-| EDT con PERT: esfuerzo esperado | |
-| EDT con PERT: rango 95 % | [... a ...] |
-| Puntos de Caso de Uso | |
+| EDT con PERT: esfuerzo esperado | 2590,00 |
+| EDT con PERT: rango 95 % | 2492,66 a 2687,34 |
+| Puntos de Caso de Uso | 4496,60 |
 
 ---
 
