@@ -1,3 +1,32 @@
+% =====================================================================
+%  Estimación del Esfuerzo de Desarrollo v0.1
+%  Ingeniería de Requerimientos - RdA3 - Estimación del costo de desarrollo
+%  Técnicas: EDT con PERT y Puntos de Caso de Uso
+%  PUCE Sede Ambato - Carrera de Sistemas de Información
+%  Compilar con: pdflatex estimacion-esfuerzo.tex (dos veces, por el índice)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array,tabularx,longtable,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\definecolor{azul}{HTML}{1B7FC4}
+\definecolor{azulclaro}{HTML}{EAF4FB}
+\definecolor{verde}{HTML}{0E8A7D}
+\definecolor{verdeclaro}{HTML}{E6F5F3}
+\definecolor{tinta}{HTML}{0F2A3D}
+\hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=azul}
+
 % ---------------------------------------------------------------------
 % Datos del proyecto: complete estas líneas una sola vez
 % ---------------------------------------------------------------------
@@ -213,6 +242,7 @@ SRI (AC-05) & Servicio externo utilizado para facturación electrónica (fuera d
   \item \textbf{Reglas de operación:} El precio manejado por el negocio corresponde al último costo de compra; el cierre de caja y la restricción de cambios de precio únicamente pueden ser ejecutados o modificados por la cuenta de Administrador.
   \item \textbf{Reportes:} La exportación de la información de los reportes se realiza en archivos CSV y PDF, según la elección del usuario Administrador.
   \item \textbf{Estabilidad del alcance:} La estimación se considera estable respecto al alcance validado de casos de uso, permisos y reglas de negocio; cambios o validaciones posteriores requerirán revisar y actualizar el esfuerzo estimado.
+\end{enumerate}
 
 % =====================================================================
 \section{Estructura de desglose del trabajo (EDT)}
@@ -267,7 +297,7 @@ SRI (AC-05) & Servicio externo utilizado para facturación electrónica (fuera d
 \end{enumerate}
 
 \subsection{Diccionario de la EDT}
-\begin{longtable}{@{}l L{3.2cm} Y L{1.9cm} L{2.6cm}@{}}
+\begin{longtable}{@{}l L{3.2cm} L{5.2cm} L{1.9cm} L{2.6cm}@{}}
 \toprule
 \textbf{Código} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Casos de uso} & \textbf{Entregable} \\
 \midrule
@@ -388,11 +418,23 @@ Anulación de ventas y devoluciones de clientes (1.7.2) & 4{,}33 & Definición d
 \toprule
 \textbf{ID} & \textbf{Caso de uso} & \textbf{Flujo principal} & \textbf{Flujos alternativos} & \textbf{Clase} & \textbf{Peso} \\
 \midrule
-\completar{CU-01} & & & & & \\
-\completar{CU-02} & & & & & \\
-\completar{CU-03} & & & & & \\
+CU-01 & Iniciar sesión & 3 & 3 & Medio & 10 \\
+CU-02 & Gestionar usuarios y permisos & 4 & 4 & Complejo & 15 \\
+CU-03 & Gestionar productos & 4 & 5 & Complejo & 15 \\
+CU-04 & Consultar stock & 4 & 2 & Medio & 10 \\
+CU-05 & Registrar compra & 5 & 5 & Complejo & 15 \\
+CU-06 & Registrar baja de un producto & 4 & 2 & Medio & 10 \\
+CU-07 & Gestionar contactos & 4 & 4 & Complejo & 15 \\
+CU-08 & Registrar venta & 6 & 6 & Complejo & 15 \\
+CU-09 & Registrar gasto de caja & 4 & 5 & Complejo & 15 \\
+CU-10 & Realizar cierre de caja & 5 & 4 & Complejo & 15 \\
+CU-11 & Generar reportes & 4 & 5 & Complejo & 15 \\
+CU-12 & Registrar inventario inicial & 4 & 4 & Complejo & 15 \\
+CU-13 & Registrar devolución a un proveedor & 4 & 3 & Medio & 10 \\
+CU-14 & Anular venta registrada & 4 & 4 & Complejo & 15 \\
+CU-15 & Registrar devolución de un cliente & 4 & 4 & Complejo & 15 \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{UUCW}} & \\
+\multicolumn{5}{@{}l}{\textbf{UUCW}} & \textbf{205} \\
 \bottomrule
 \end{tabularx}
 
@@ -404,15 +446,16 @@ Anulación de ventas y devoluciones de clientes (1.7.2) & 4{,}33 & Definición d
 \toprule
 \textbf{Actor} & \textbf{Clase} & \textbf{Peso} \\
 \midrule
-\completar{Actor} & & \\
+Administrador (AC-01) & Complejo & 3 \\
+Vendedor (AC-02) & Complejo & 3 \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{UAW}} & \\
+\multicolumn{2}{@{}l}{\textbf{UAW}} & \textbf{6} \\
 \bottomrule
 \end{tabularx}
 
 \medskip
 \[
-UUCP = UUCW + UAW = \completar{\;\;} + \completar{\;\;} = \completar{\;\;}
+UUCP = UUCW + UAW = 205 + 6 = 211
 \]
 
 \subsection{Paso 3. Factor de complejidad técnica (TCF)}
@@ -427,26 +470,26 @@ TCF = 0{,}6 + 0{,}01 \times \sum(\text{peso} \times \text{calificación})
 \textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
 \midrule
 \endhead
-T1 Sistema distribuido & 2 & & & \\
-T2 Objetivos de rendimiento & 1 & & & \\
-T3 Eficiencia para el usuario final & 1 & & & \\
-T4 Procesamiento interno complejo & 1 & & & \\
-T5 Código reutilizable & 1 & & & \\
-T6 Facilidad de instalación & 0,5 & & & \\
-T7 Facilidad de uso & 0,5 & & & \\
-T8 Portabilidad & 2 & & & \\
-T9 Facilidad de cambio & 1 & & & \\
-T10 Concurrencia & 1 & & & \\
-T11 Seguridad especial & 1 & & & \\
-T12 Acceso directo de terceros & 1 & & & \\
-T13 Capacitación especial & 1 & & & \\
+T1 Sistema distribuido & 2 & 3 & 6 & Aplicación web cliente y servidor. \\
+T2 Objetivos de rendimiento & 1 & 3 & 3 & Venta rápida (RNF-05). \\
+T3 Eficiencia para el usuario final & 1 & 5 & 5 & Uso en horas de alta afluencia. \\
+T4 Procesamiento interno complejo & 1 & 2 & 2 & Caja, vuelto y pagos combinados. \\
+T5 Código reutilizable & 1 & 2 & 2 & Un solo local. \\
+T6 Facilidad de instalación & 0,5 & 3 & 1{,}5 & Acceso por navegador. \\
+T7 Facilidad de uso & 0,5 & 5 & 2{,}5 & Personal con poca experiencia. \\
+T8 Portabilidad & 2 & 4 & 8 & Teléfono y portátil (RNF-02). \\
+T9 Facilidad de cambio & 1 & 3 & 3 & Permisos y reglas pendientes. \\
+T10 Concurrencia & 1 & 3 & 3 & Hasta cuatro usuarios. \\
+T11 Seguridad especial & 1 & 3 & 3 & Roles, caja y datos personales. \\
+T12 Acceso directo de terceros & 1 & 0 & 0 & No existe. \\
+T13 Capacitación especial & 1 & 2 & 2 & Capacitación práctica corta. \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Suma}} & & \\
+\multicolumn{3}{@{}l}{\textbf{Suma}} & \textbf{41} & \\
 \bottomrule
 \end{longtable}
 
 \[
-TCF = 0{,}6 + 0{,}01 \times \completar{\;\;} = \completar{\;\;}
+TCF = 0{,}6 + 0{,}01 \times 41 = 1{,}010
 \]
 
 \subsection{Paso 4. Factor del entorno (ECF)}
@@ -461,21 +504,21 @@ ECF = 1{,}4 - 0{,}03 \times \sum(\text{peso} \times \text{calificación})
 \textbf{Factor} & \textbf{Peso} & \textbf{Calificación} & \textbf{Resultado} & \textbf{Justificación} \\
 \midrule
 \endhead
-E1 Familiaridad con el proceso de desarrollo & 1,5 & & & \\
-E2 Experiencia en el dominio & 0,5 & & & \\
-E3 Experiencia en orientación a objetos & 1 & & & \\
-E4 Capacidad del analista líder & 0,5 & & & \\
-E5 Motivación & 1 & & & \\
-E6 Estabilidad de los requisitos & 2 & & & \\
-E7 Personal a medio tiempo & $-1$ & & & \\
-E8 Dificultad del lenguaje & $-1$ & & & \\
+E1 Familiaridad con el proceso de desarrollo & 1,5 & 3 & 4{,}5 & Experiencia académica. \\
+E2 Experiencia en el dominio & 0,5 & 3 & 1{,}5 & Cuatro entrevistas realizadas. \\
+E3 Experiencia en orientación a objetos & 1 & 3 & 3 & Cursos de programación. \\
+E4 Capacidad del analista líder & 0,5 & 3 & 1{,}5 & Intermedia. \\
+E5 Motivación & 1 & 4 & 4 & Alta. \\
+E6 Estabilidad de los requisitos & 2 & 2 & 4 & Preguntas pendientes (Q-06 a Q-20). \\
+E7 Personal a medio tiempo & $-1$ & 5 & $-5$ & Todo el equipo estudia. \\
+E8 Dificultad del lenguaje & $-1$ & 2 & $-2$ & Python ya conocido. \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Suma}} & & \\
+\multicolumn{3}{@{}l}{\textbf{Suma}} & \textbf{11{,}5} & \\
 \bottomrule
 \end{longtable}
 
 \[
-ECF = 1{,}4 - 0{,}03 \times \completar{\;\;} = \completar{\;\;}
+ECF = 1{,}4 - 0{,}03 \times 11{,}5 = 1{,}055
 \]
 
 \subsection{Horas por punto}
@@ -486,10 +529,10 @@ ECF = 1{,}4 - 0{,}03 \times \completar{\;\;} = \completar{\;\;}
 \toprule
 \textbf{Concepto} & \textbf{Valor} \\
 \midrule
-Factores E1--E6 con calificación menor a 3 & \\
-Factores E7--E8 con calificación mayor a 3 & \\
-\textbf{Total de factores desfavorables} & \\
-\textbf{Horas por punto} & \\
+Factores E1--E6 con calificación menor a 3 & 1 \\
+Factores E7--E8 con calificación mayor a 3 & 1 \\
+\textbf{Total de factores desfavorables} & 2 \\
+\textbf{Horas por punto} & 20 \\
 \bottomrule
 \end{tabularx}
 
@@ -501,22 +544,22 @@ UCP = UUCP \times TCF \times ECF \qquad \text{Esfuerzo} = UCP \times \text{horas
 \ejemplo{$UCP = 80 \times 0{,}88 \times 0{,}86 = 60{,}54$ puntos. \; Esfuerzo $= 60{,}54 \times 20 = 1.210{,}88$ h.}
 
 \begin{align*}
-UCP &= \completar{\;UUCP\;} \times \completar{\;TCF\;} \times \completar{\;ECF\;} = \completar{\;\;} \text{ puntos}\\
-\text{Esfuerzo} &= \completar{\;UCP\;} \times \completar{\;h\;} = \completar{\;\;} \text{ horas-persona}
+UCP &= 211 \times 1{,}010 \times 1{,}055 = 224{,}83 \text{ puntos}\\
+\text{Esfuerzo} &= 224{,}83 \times 20 = 4496{,}60 \text{ horas-persona}
 \end{align*}
 
 \begin{tabularx}{\linewidth}{@{}Y R@{}}
 \toprule
 \textbf{Indicador} & \textbf{Valor} \\
 \midrule
-UUCW & \\
-UAW & \\
-UUCP & \\
-TCF & \\
-ECF & \\
-UCP (puntos) & \\
-Horas por punto & \\
-\textbf{Esfuerzo (horas-persona)} & \\
+UUCW & 205 \\
+UAW & 6 \\
+UUCP & 211 \\
+TCF & 1{,}010 \\
+ECF & 1{,}055 \\
+UCP (puntos) & 224{,}83 \\
+Horas por punto & 20 \\
+\textbf{Esfuerzo (horas-persona)} & 4496{,}60 \\
 \bottomrule
 \end{tabularx}
 
@@ -529,9 +572,9 @@ Horas por punto & \\
 \toprule
 \textbf{Técnica} & \textbf{Horas} \\
 \midrule
-EDT con PERT: esfuerzo esperado & \\
-EDT con PERT: rango 95\,\% & \completar{... a ...} \\
-Puntos de Caso de Uso & \\
+EDT con PERT: esfuerzo esperado & 405{,}34 \\
+EDT con PERT: rango 95\,\% & 378{,}16 a 432{,}52 \\
+Puntos de Caso de Uso & 4496{,}60 \\
 \bottomrule
 \end{tabularx}
 
