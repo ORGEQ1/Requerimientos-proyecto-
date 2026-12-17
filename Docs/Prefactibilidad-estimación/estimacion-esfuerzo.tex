@@ -217,125 +217,163 @@ SRI (AC-05) & Servicio externo utilizado para facturación electrónica (fuera d
 % =====================================================================
 \section{Estructura de desglose del trabajo (EDT)}
 % =====================================================================
-\instruccion{Divida todo el trabajo del proyecto en tareas que puedan estimarse. Aplique tres reglas:
-(1) \textbf{regla del 100\,\%}: la EDT contiene todo el trabajo, no solo la programación;
-(2) \textbf{tamaño de tarea}: entre 8 y 80 horas; una tarea mayor se divide;
-(3) \textbf{base en los casos de uso}: agrupe los casos de uso en módulos y añada las tareas transversales.}
-
 \subsection{Estructura jerárquica}
-\instruccion{Presente la EDT en niveles: 1 = proyecto; 2 = fases o módulos; 3 = tareas. Puede usar una lista numerada o insertar un diagrama.}
-\ejemplo{1. Sistema Movimiento Vital \\
-\hspace*{1em}1.1 Análisis y diseño \quad 1.2 Módulo de agenda (CU-01, CU-02, CU-09) \quad 1.3 Módulo de recordatorios (CU-03) \\
-\hspace*{1em}1.4 Módulo de paquetes (CU-04) \quad 1.5 Módulo de pacientes e historia (CU-05, CU-06) \quad 1.6 Reportes (CU-07) \\
-\hspace*{1em}1.7 Usuarios y seguridad (CU-08) \quad 1.8 Pruebas \quad 1.9 Despliegue \quad 1.10 Capacitación \quad 1.11 Gestión}
-
 \begin{enumerate}[label=\arabic*.]
-  \item \completar{Nombre del sistema}
+  \item Sistema Inventario E35 (Licorería E35)
   \begin{enumerate}[label=\arabic{enumi}.\arabic*]
-    \item \completar{Fase o módulo}
+    \item Análisis y diseño del sistema
     \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
-      \item \completar{Tarea}
+      \item Levantamiento técnico, arquitectura web y diseño UX/UI
+    \end{enumerate}
+    \item Módulo de administración y acceso (CU-01, CU-02)
+    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
+      \item Autenticación de sesión y control de acceso por rol
+      \item Gestión de usuarios, roles y permisos
+    \end{enumerate}
+    \item Módulo de inventario y catálogo (CU-03, CU-04, CU-06, CU-12)
+    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
+      \item Gestión de productos, categorías, precios y stock mínimo
+      \item Consulta de existencias y alertas de reposición
+      \item Registro de bajas de inventario por pérdida o deterioro
+      \item Carga de inventario inicial y ajustes de existencias
+    \end{enumerate}
+    \item Módulo de compras (CU-05)
+    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
+      \item Registro de compras, facturas de proveedor y actualización de último costo
+    \end{enumerate}
+    \item Módulo de ventas y contactos (CU-07, CU-08)
+    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
+      \item Gestión de contactos (clientes y proveedores)
+      \item Registro de ventas, pagos combinados, vuelto y descuento de stock
+    \end{enumerate}
+    \item Módulo de caja y gastos (CU-09, CU-10)
+    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
+      \item Registro de gastos de caja y vinculación con compras/insumos
+      \item Cierre de caja por jornada, conteo por denominaciones y diferencias
+    \end{enumerate}
+    \item Módulo de devoluciones y anulaciones (CU-13, CU-14, CU-15)
+    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
+      \item Registro de devoluciones a proveedores
+      \item Anulación de ventas registradas y devoluciones de clientes
+    \end{enumerate}
+    \item Módulo de reportes y tareas transversales (CU-11)
+    \begin{enumerate}[label=\arabic{enumi}.\arabic{enumii}.\arabic*]
+      \item Generación y exportación de reportes (PDF y CSV)
+      \item Modelo de base de datos, seguridad y configuración del proyecto
+      \item Pruebas funcionales, corrección de errores y migración de datos iniciales
+      \item Despliegue en servidor, capacitación de usuarios, manual y gestión
     \end{enumerate}
   \end{enumerate}
 \end{enumerate}
 
 \subsection{Diccionario de la EDT}
-\instruccion{Describa cada tarea de último nivel: qué incluye, qué casos de uso cubre y qué entregable produce. El diccionario evita que dos personas entiendan distinto la misma tarea.}
-
-\begin{tabularx}{\linewidth}{@{}l L{3.8cm} Y L{2.2cm} L{2.6cm}@{}}
+\begin{longtable}{@{}l L{3.2cm} Y L{1.9cm} L{2.6cm}@{}}
 \toprule
 \textbf{Código} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Casos de uso} & \textbf{Entregable} \\
 \midrule
-\completar{1.1.1} & & & & \\
-\completar{1.2.1} & & & & \\
+\endhead
+1.1.1 & Levantamiento técnico, arquitectura y UX/UI & Refinamiento de reglas, flujos BPMN/UML, arquitectura web responsiva y prototipos de interfaz para móvil y laptop. & Transversal & Especificación técnica y diseño UX/UI \\
+1.2.1 & Autenticación y control de acceso & Inicio y cierre de sesión, validación de credenciales y cuentas activas, carga de rol y vistas permitidas. & CU-01 & Módulo de login y control de sesión \\
+1.2.2 & Gestión de usuarios y permisos & Creación, edición y deshabilitación de cuentas conservando historial y asignación de roles/permisos. & CU-02 & Gestión de usuarios y roles \\
+1.3.1 & Gestión de productos y catálogo & Registro, edición y desactivación de productos con código único, categoría obligatoria, último costo, precio público y stock mínimo. & CU-03 & Catálogo de productos y categorías \\
+1.3.2 & Consulta de stock y alertas & Búsqueda por nombre, código o categoría (y barras opcional), visualización de existencias y aviso de reposición. & CU-04 & Consulta de stock y alertas \\
+1.3.3 & Bajas de inventario & Registro de salidas por pérdida, rotura o deterioro con motivo, justificación y actualización de existencias. & CU-06 & Registro de bajas de inventario \\
+1.3.4 & Inventario inicial y ajustes & Carga de toma física inicial y ajustes posteriores con justificación, trazabilidad y control de duplicidad. & CU-12 & Inventario inicial y ajustes \\
+1.4.1 & Registro de compras & Registro de compras con proveedor, fecha, factura, unidades, condición contado/crédito, aumento de stock y último costo. & CU-05 & Módulo de compras y movimientos \\
+1.5.1 & Gestión de contactos & Registro, consulta, edición y deshabilitación de clientes y proveedores evitando duplicados y conservando historial. & CU-07 & Catálogo de clientes y proveedores \\
+1.5.2 & Registro de ventas & Selección de cliente, validación de stock, pagos combinados, cálculo de vuelto, confirmación y descuento único de stock. & CU-08 & Punto de registro de ventas \\
+1.6.1 & Registro de gastos de caja & Registro de egresos con concepto, comprobante y tipo (insumo o compra vinculada) validando saldo disponible. & CU-09 & Registro de gastos de caja \\
+1.6.2 & Cierre de caja por jornada & Consolidación por jornada (incluso cruzando medianoche), conteo por denominaciones, diferencia y apertura siguiente. & CU-10 & Cierre de caja y comprobante \\
+1.7.1 & Devoluciones a proveedores & Registro de devoluciones respaldadas por nota de crédito vinculadas a compra previa y actualización de existencias. & CU-13 & Registro de devolución a proveedor \\
+1.7.2 & Anulación de ventas y devoluciones de clientes & Reversión controlada de ventas conservando auditoría y registro de devoluciones de clientes con autorización y destino. & CU-14, CU-15 & Flujos de anulación y devolución \\
+1.8.1 & Generación de reportes & Consulta con filtros de fechas/jornada y exportación en PDF y CSV de ventas, compras, inventario, bajas, caja y contactos. & CU-11 & Reportes operativos y exportación \\
+1.8.2 & Modelo de datos, seguridad y base & Diseño relacional, integridad transaccional entre movimientos, cifrado de credenciales y configuración del entorno. & Transversal & Esquema BD y configuración base \\
+1.8.3 & Pruebas, errores y migración de datos & Pruebas funcionales y de consistencia, corrección de defectos y carga inicial de 223 productos y contactos base. & Transversal & Reporte de pruebas y datos cargados \\
+1.8.4 & Despliegue, capacitación y gestión & Despliegue de la aplicación web 24/7, manual de usuario, capacitación del equipo/local y seguimiento del proyecto. & Transversal & Sistema desplegado, manual y gestión \\
 \bottomrule
-\end{tabularx}
+\end{longtable}
 
 \subsection{Verificación de tareas transversales}
-\instruccion{Marque las tareas transversales incluidas. Si alguna no aplica, justifique por qué.}
 \begin{itemize}[label=$\square$]
-  \item Análisis y diseño detallado
-  \item Modelo de datos y configuración del proyecto
-  \item Seguridad, roles y protección de datos personales
-  \item Integración con servicios externos (mensajería, pagos, facturación)
-  \item Pruebas y corrección de errores
-  \item Migración de datos existentes
-  \item Configuración del servidor, dominio, certificados y despliegue
-  \item Capacitación de usuarios y manual
-  \item Gestión del proyecto y reuniones
+  \item \textbf{Análisis y diseño detallado:} Incluido en la tarea 1.1.1.
+  \item \textbf{Modelo de datos y configuración del proyecto:} Incluido en la tarea 1.8.2.
+  \item \textbf{Seguridad, roles y protección de datos personales:} Incluido en las tareas 1.2.1, 1.2.2 y 1.8.2.
+  \item \textbf{Integración con servicios externos (mensajería, pagos, facturación):} No aplica en el alcance confirmado; facturación SRI, WhatsApp, pasarelas y bancos quedan fuera o pendientes de validación.
+  \item \textbf{Pruebas y corrección de errores:} Incluido en la tarea 1.8.3.
+  \item \textbf{Migración de datos existentes:} Incluido en la tarea 1.8.3 (carga inicial de 223 productos y catálogos base).
+  \item \textbf{Configuración del servidor, dominio, certificados y despliegue:} Incluido en la tarea 1.8.4.
+  \item \textbf{Capacitación de usuarios y manual:} Incluido en la tarea 1.8.4.
+  \item \textbf{Gestión del proyecto y reuniones:} Incluido en la tarea 1.8.4.
 \end{itemize}
 
 % =====================================================================
 \section{Estimación de tres puntos (PERT)}
 % =====================================================================
 \subsection{Criterios de estimación}
-\instruccion{Explique cómo definió los tres valores de cada tarea y quién participó. \textbf{Optimista (O)}: todo sale bien. \textbf{Más probable (M)}: condiciones normales. \textbf{Pesimista (P)}: aparecen problemas razonables, no catástrofes. Debe cumplirse $O \le M \le P$.}
-\completar{Criterios y participantes.}
+Los valores optimista ($O$), más probable ($M$) y pesimista ($P$) se estimaron en horas-persona bajo la condición $O \le M \le P$, considerando la complejidad funcional de los 15 casos de uso, las reglas de consistencia transaccional y las preguntas pendientes de validación (`Q-06` a `Q-20`). Participaron los integrantes del equipo según sus roles: gestión (Gabriel Guambo), calidad y producto (Naomi Vallejo), backend (Katherine Santamaría), frontend (Paula Camacho), full stack (Misael Quishpe) y diseño UX/UI (Doménica Viscarra).
 
 \subsection{Tabla de estimación}
-\instruccion{Para cada tarea calcule:
-\[
-E = \frac{O + 4M + P}{6} \qquad \sigma = \frac{P - O}{6} \qquad \sigma^2 = \left(\frac{P - O}{6}\right)^2
-\]
-Todos los valores en horas-persona, con dos decimales en $E$ y $\sigma$.}
-\ejemplo{Tarea ``Agenda y citas'': $O=140$, $M=190$, $P=280$. \;
-$E=(140+4\times190+280)/6=196{,}67$ h; \; $\sigma=(280-140)/6=23{,}33$ h; \; $\sigma^2=544{,}44$.}
-
-\begin{longtable}{@{}l L{4.0cm} *{6}{>{\raggedleft\arraybackslash}p{1.2cm}}@{}}
+\begin{longtable}{@{}l L{3.6cm} *{6}{>{\raggedleft\arraybackslash}p{1.2cm}}@{}}
 \toprule
 \textbf{Código} & \textbf{Tarea} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{E} & \textbf{$\sigma$} & \textbf{$\sigma^2$} \\
 \midrule
 \endhead
-\completar{1.1.1} & & & & & & & \\
-\completar{1.2.1} & & & & & & & \\
-\completar{1.2.2} & & & & & & & \\
- & & & & & & & \\
+1.1.1 & Levantamiento técnico, arquitectura y UX/UI & 28 & 40 & 58 & 41{,}00 & 5{,}00 & 25{,}00 \\
+1.2.1 & Autenticación y control de acceso & 10 & 14 & 20 & 14{,}33 & 1{,}67 & 2{,}78 \\
+1.2.2 & Gestión de usuarios y permisos & 10 & 16 & 24 & 16{,}33 & 2{,}33 & 5{,}44 \\
+1.3.1 & Gestión de productos y catálogo & 18 & 24 & 36 & 25{,}00 & 3{,}00 & 9{,}00 \\
+1.3.2 & Consulta de stock y alertas & 8 & 12 & 18 & 12{,}33 & 1{,}67 & 2{,}78 \\
+1.3.3 & Bajas de inventario & 8 & 12 & 18 & 12{,}33 & 1{,}67 & 2{,}78 \\
+1.3.4 & Inventario inicial y ajustes & 12 & 18 & 28 & 18{,}67 & 2{,}67 & 7{,}11 \\
+1.4.1 & Registro de compras & 18 & 26 & 38 & 26{,}67 & 3{,}33 & 11{,}11 \\
+1.5.1 & Gestión de contactos & 10 & 14 & 22 & 14{,}67 & 2{,}00 & 4{,}00 \\
+1.5.2 & Registro de ventas & 26 & 36 & 54 & 37{,}33 & 4{,}67 & 21{,}78 \\
+1.6.1 & Registro de gastos de caja & 10 & 14 & 22 & 14{,}67 & 2{,}00 & 4{,}00 \\
+1.6.2 & Cierre de caja por jornada & 18 & 26 & 40 & 27{,}00 & 3{,}67 & 13{,}44 \\
+1.7.1 & Devoluciones a proveedores & 10 & 16 & 24 & 16{,}33 & 2{,}33 & 5{,}44 \\
+1.7.2 & Anulación de ventas y devoluciones de clientes & 18 & 28 & 44 & 29{,}00 & 4{,}33 & 18{,}78 \\
+1.8.1 & Generación de reportes & 16 & 24 & 36 & 24{,}67 & 3{,}33 & 11{,}11 \\
+1.8.2 & Modelo de datos, seguridad y base & 20 & 28 & 42 & 29{,}00 & 3{,}67 & 13{,}44 \\
+1.8.3 & Pruebas, errores y migración de datos & 22 & 32 & 46 & 32{,}67 & 4{,}00 & 16{,}00 \\
+1.8.4 & Despliegue, capacitación y gestión & 20 & 28 & 40 & 28{,}67 & 3{,}33 & 11{,}11 \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{Total}} & & & & \textbf{} & & \textbf{} \\
+\multicolumn{2}{@{}l}{\textbf{Total}} & 274 & 400 & 614 & \textbf{405{,}34} & & \textbf{184{,}57} \\
 \bottomrule
 \end{longtable}
 
 \subsection{Resultado de la EDT con PERT}
-\instruccion{La desviación total no es la suma de las desviaciones: es la raíz cuadrada de la suma de las varianzas.
-\[
-E_{total} = \sum E \qquad \sigma_{total} = \sqrt{\sum \sigma^2} \qquad \text{Rango 95\,\%} = E_{total} \pm 2\,\sigma_{total}
-\]}
-\ejemplo{13 tareas: $E_{total}=1.102{,}50$ h; $\sum\sigma^2=1.997{,}92$; $\sigma_{total}=\sqrt{1.997{,}92}=44{,}70$ h; rango 95\,\%: de 1.013 a 1.192 h.}
-
 \begin{tabularx}{\linewidth}{@{}Y R@{}}
 \toprule
 \textbf{Indicador} & \textbf{Valor (h)} \\
 \midrule
-Esfuerzo esperado total ($E_{total}$) & \\
-Suma de varianzas ($\sum\sigma^2$) & \\
-Desviación estándar total ($\sigma_{total}$) & \\
-Límite inferior ($E_{total} - 2\sigma_{total}$) & \\
-Límite superior ($E_{total} + 2\sigma_{total}$) & \\
+Esfuerzo esperado total ($E_{total}$) & 405{,}34 \\
+Suma de varianzas ($\sum\sigma^2$) & 184{,}57 \\
+Desviación estándar total ($\sigma_{total}$) & 13{,}59 \\
+Límite inferior ($E_{total} - 2\sigma_{total}$) & 378{,}16 \\
+Límite superior ($E_{total} + 2\sigma_{total}$) & 432{,}52 \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Distribución del esfuerzo}
-\instruccion{Calcule qué porcentaje del esfuerzo corresponde a funcionalidades (módulos con casos de uso) y cuánto a tareas transversales. Un porcentaje de funcionalidades superior al 80\,\% suele indicar tareas transversales omitidas.}
-\ejemplo{Funcionalidades: 651{,}67 h (59\,\%). Tareas transversales: 450{,}83 h (41\,\%).}
-
 \begin{tabularx}{\linewidth}{@{}Y R R@{}}
 \toprule
 \textbf{Tipo de tarea} & \textbf{Horas} & \textbf{\%} \\
 \midrule
-Funcionalidades & & \\
-Tareas transversales & & \\
+Funcionalidades & 274{,}00 & 67{,}60 \\
+Tareas transversales & 131{,}34 & 32{,}40 \\
 \midrule
-\textbf{Total} & & 100 \\
+\textbf{Total} & 405{,}34 & 100 \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Tareas de mayor incertidumbre}
-\instruccion{Identifique las tres tareas con mayor $\sigma$. Explique la causa de la incertidumbre y cómo podría reducirse (dividir la tarea, prueba de concepto, consulta al cliente).}
 \begin{tabularx}{\linewidth}{@{}L{4cm} R Y@{}}
 \toprule
 \textbf{Tarea} & \textbf{$\sigma$ (h)} & \textbf{Causa y acción para reducirla} \\
 \midrule
-\completar{Tarea} & & \\
+Levantamiento técnico, arquitectura y UX/UI (1.1.1) & 5{,}00 & Reglas y preguntas abiertas (`Q-06` a `Q-20`) y diseño adaptable a móvil y laptop. Acción: realizar sesión de validación con la administradora antes de codificar. \\
+Registro de ventas (1.5.2) & 4{,}67 & Pagos combinados, cálculo de vuelto, validación de stock y reglas de caja/crédito (`Q-09`, `Q-14`). Acción: definir casos de prueba y reglas de cobro por adelantado. \\
+Anulación de ventas y devoluciones de clientes (1.7.2) & 4{,}33 & Definición de permisos, plazos, caja cerrada y destino de mercancía dañada (`Q-07`, `Q-08`, `Q-18`). Acción: consensuar políticas de reversión y auditoría antes de implementar. \\
 \bottomrule
 \end{tabularx}
 
