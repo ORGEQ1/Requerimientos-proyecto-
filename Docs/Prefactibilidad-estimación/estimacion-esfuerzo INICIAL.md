@@ -31,7 +31,8 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 | | | | | |
 | 0.1 | [16/12/2026] | [Misael Quishpe] | Elaboración de los puntos 5 y 6 | [IR1-53] |
 | 0.1 | [16/12/2026] | [Paula Camacho] | Revisión del documento de estimación de esfuerzo. | [IRI-27] |
-| 0.1 | [16/12/2026] | [Gabriel Guambo] |  Elaboración de las secciones 3 y 4. | [IR1-52] |
+| 0.1 | [16/12/2026] | [Katherine Santamaría] | Declaración de IA | [IR1-49] |
+
 ---
 
 ## 1. Introducción
