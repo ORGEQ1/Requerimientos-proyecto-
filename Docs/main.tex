@@ -1,0 +1,411 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\geometry{margin=2.2cm}
+\definecolor{azul}{HTML}{17365D}
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul,pdftitle={Documento de Elicitación de Requerimientos - Versión 0.1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\LTpre}{0.4em}
+\setlength{\LTpost}{0.8em}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textit{Documento de elicitación}}
+\rhead{\textit{Versión 0.1}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{azul} Documento de elicitación de requerimientos\par}
+\vspace{0.35em}
+{\large Versión 0.1 -- Planificación de la Elicitación\par}
+\end{center}
+\vspace{0.7em}
+\section*{1. Información general del proyecto}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Campo} & \textbf{Información} \\ \hline
+Nombre del proyecto & Inventario E35 \\ \hline
+Equipo & Equipo N° 1 \\ \hline
+Fecha & 16/10/2026 \\ \hline
+Versión del documento & 0.1 \\ \hline
+Stakeholder & Caterine Parreño/Alex Mora \\ \hline
+\end{longtable}
+\subsection*{1.1 Integrantes y roles}
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Integrante} & \textbf{Rol dentro\newline del equipo} & \textbf{Responsabilidad durante la elicitación} \\ \hline
+Gabriel\newline Guambo & SCRUM\newline Master & Planifica el trabajo, gestiona el flujo del equipo\newline y mantiene informado al cliente o a los\newline stakeholders. \\ \hline
+Naomi Vallejo & Tester /\newline Product\newline Owner & Revisa que el sistema funcione correctamente\newline y sin errores antes de llegar al cliente. \\ \hline
+Katherine\newline Santamaría & Backend & Desarrolla la lógica del sistema y la gestión de\newline los datos. \\ \hline
+Paula\newline Camacho & Frontend & Construye la parte visible del sistema, con la\newline que interactúa la persona usuaria. \\ \hline
+Misael\newline Quishpe & Full Stack & Cubre tanto frontend como backend,\newline aportando flexibilidad al equipo. \\ \hline
+Doménica\newline Viscarra & Diseñadora\newline UX/UI & Define cómo se ve el sistema y cómo se\newline comporta para quien lo usa. \\ \hline
+\end{longtable}
+\section*{2. Contexto del proyecto}
+\subsection*{2.1 Descripción inicial}
+\par\noindent Conocer el proceso existente de inventario de la licorería E35; las necesidades, reglas y restricciones presentes en el negocio que limitan las ventas diarias y el manejo de productos. ¿Qué problema general busca abordar el proyecto? El inventario llevado actualmente presenta limitaciones operativas, la persona encargada experimenta complicaciones frecuentes al momento de ordenar y reponer los productos, lo que genera desabastecimiento.\par
+\subsection*{2.2 Contexto}
+\par\noindent Describir el entorno en el que se presenta el problema.\par
+\par\noindent\textbf{Considerar:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item Organización o contexto.
+\item Personas involucradas.
+\item Proceso actual conocido.
+\item Situación que motivó la propuesta.
+\item Información disponible hasta el momento.
+\end{itemize}
+\par\noindent\textbf{Descripción:}\par
+\par\noindent En la licorería E35 se lleva a cabo un inventario manual que resulta cansado y confuso donde se llega a omitir el pedido de productos que son necesarios para el stock.\par
+\subsection*{2.3 Situación actual conocida}
+\par\noindent ¿Qué conoce actualmente el equipo sobre el problema?\par
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Aspecto} & \textbf{Información conocida} & \textbf{Fuente} \\ \hline
+Proceso actual & En la licorería E35 se lleva a cabo un\newline inventario manual para gestionar el\newline stock, el control de entrada / salida de\newline productos con el propósito de\newline reabastecer el producto & Entrevista realizada a\newline Caterine Parreño y\newline María Parreño \\ \hline
+\end{longtable}
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+Actores\newline involucrados & Caterine Parreño (Administradora del\newline negocio), María Parreño (Atención del\newline cliente), Alex Mora (Stakeholder) & Entrevista hecha con\newline Stakeholders de la\newline Licorería E35 \\ \hline
+Problema\newline observado & El inventario manual resulta confuso y\newline tiende a omitir el pedido de productos\newline que son necesarios en el stock & Observación realizada\newline en el proceso de\newline entrevista \\ \hline
+Consecuencias & Desabastecimiento de productos\newline clave y la perdida de ventas diarias & Entrevista realzada al\newline personal y\newline administradora de la\newline licoreria E35 \\ \hline
+Soluciones\newline actuales & El personal comunica verbalmente la\newline falta de producto o se apoya en mesas\newline de texto & Respuestas obtenidas\newline mediante la entrevista \\ \hline
+\end{longtable}
+\section*{3. Objetivo de la elicitación}
+\subsection*{3.1 Objetivo general}
+\par\noindent Comprender el proceso de inventario actual, las necesidades reales, además de las reglas y restricciones del negocio con una entrevista estructurada hacia el stakeholder para determinar las carencias del sistema actual.\par
+\par\noindent\textbf{Objetivo del equipo:}\par
+\par\noindent Desarrollar una plataforma que permita el control del inventario de la licorería E35.\par
+\subsection*{3.2 Objetivos específicos}
+\par\noindent\textbf{La elicitación deberá permitir:}\par
+\begin{enumerate}[leftmargin=*,itemsep=0.15em]
+\item Facilitar el acceso a los productos en stock y generar una alerta para los productos que están por acabarse.
+\item Notificar a los dueños la falta de stock para evitar pérdidas en las ventas semanales.
+\item Crear un inventario digital donde se registre la entrada y salida de productos.
+\end{enumerate}
+\section*{4. Alcance de la elicitación}
+\subsection*{4.1 Temas que se investigarán}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Tema} & \textbf{¿Qué queremos conocer?} \\ \hline
+Proceso actual & ¿Cómo se realiza actualmente?\newline Registro manual de entradas, salidas y conteos físicos de productos\newline en cuadernos u hojas de cálculo sin automatización. \\ \hline
+Actores & ¿Quién participa?\newline Dueña del local, su ayudante y los proveedores. \\ \hline
+Información & ¿Qué datos se utilizan?\newline Nombre del producto, precio de compra, precio de venta, fecha de\newline caducidad y datos de los proveedores. \\ \hline
+Problemas & ¿Qué dificultades existen?\newline Pérdida de tiempo en conteos manuales, lentitud al buscar precios,\newline disponibilidad y falta de alertas de stock mínimo, duplicación de\newline pedidos y productos faltantes. \\ \hline
+Necesidades & ¿Qué debería mejorar?\newline Automatizar el registro de compras y ventas, actualización del stock\newline y generación de reportes con la cantidad de los productos. \\ \hline
+Reglas & ¿Qué condiciones deben cumplirse?\newline Actualización inmediata del inventario tras una venta, enviar una\newline notificación cuando un producto esté a punto de acabarse, conocer\newline todos los productos con sus cantidades en stock. \\ \hline
+Excepciones & ¿Qué ocurre cuando algo sale mal?\newline Manejo de botellas rotas, devoluciones de clientes y errores en el\newline manejo de precios con el inventario manual \\ \hline
+Restricciones & ¿Qué limitaciones existen?\newline Presupuesto para infraestructura, uso de equipos informáticos\newline existentes en el local y poca experiencia previa del personal con\newline nuevos sistemas. \\ \hline
+\end{longtable}
+\subsection*{4.2 Temas fuera del alcance inicial}
+\par\noindent Indicar qué aspectos no serán investigados en esta primera interacción.\par
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Tema} & \textbf{Motivo} \\ \hline
+Venta online / Comercio\newline electrónico & El sistema está diseñado con el fin de controlar el\newline inventario de la licorería E35 \\ \hline
+Integración automática\newline con sistema de\newline proveedores externos & Se requiere una coordinación técnica avanzada al igual\newline que una infraestructura externa \\ \hline
+Estados financieros & El sistema abarca la gestión operativa del inventario,\newline entradas / salidas y las alertas de stock, dejando el\newline estado financiero para etapas futuras \\ \hline
+\end{longtable}
+\section*{5. Stakeholder}
+\subsection*{5.1 Identificación}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Campo} & \textbf{Información} \\ \hline
+Nombre & Caterine Parreño \\ \hline
+Rol & Administradora de la licorería \\ \hline
+Organización & Licorería \\ \hline
+Relación con el proceso & Administración \\ \hline
+Nivel de conocimiento & Alto \\ \hline
+\end{longtable}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Campo} & \textbf{Información} \\ \hline
+Nombre & María Parreño \\ \hline
+Rol & Personal \\ \hline
+Organización & Licorería \\ \hline
+Relación con el proceso & Atención al cliente \\ \hline
+Nivel de conocimiento & Alto \\ \hline
+\end{longtable}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Campo} & \textbf{Información} \\ \hline
+Nombre & Alex Mora \\ \hline
+Rol & Personal \\ \hline
+Organización & Licorería \\ \hline
+Relación con el proceso & Stakeholder \\ \hline
+Nivel de conocimiento & Medio \\ \hline
+\end{longtable}
+\subsection*{5.2 Información que se espera obtener del stakeholder}
+\par\noindent\textbf{El equipo considera que el stakeholder puede proporcionar información relacionada con:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item Proceso actual.
+\item Problemas.
+\item Necesidades.
+\item Actores.
+\item Reglas de negocio.
+\item Excepciones.
+\item Restricciones.
+\item Prioridades.
+\item Expectativas.
+\end{itemize}
+\section*{6. Técnica de elicitación}
+\subsection*{6.1 Técnica seleccionada}
+\par\noindent Técnica principal: Entrevista La entrevista es una técnica ideal para el proyecto ya que permite una interacción directa\par
+\par\noindent\textbf{con los Stakeholders y esto facilita a:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item Profundizar: Conocer mediante preguntas tanto al personal como a la dueña de que trata el negocio, que rol tiene cada una y el problema principal del negocio.
+\item Aclaración en tiempo real: Se realiza preguntas de profundización y la solicitud de ejemplos prácticos con el fin de obtener más de las sobre las necesidades del negocio
+\item Compresión de expectativas: Ayuda con las necesidades reales del negocio así reduciendo las ambigüedades en los requerimientos
+\end{itemize}
+\subsection*{6.2 Técnicas complementarias}
+\par\noindent\textbf{Si corresponde:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item Observación.
+\item Cuestionario.
+\item Análisis documental.
+\item Brainstorming.
+\item Workshop.
+\item Prototipado.
+\item Otra: Entrevista semiestructurada.
+\end{itemize}
+\par\noindent\textbf{Justificación:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item Observación: Se aplicó cuando la entrevistada mostró la hoja física que utiliza para registrar las ventas diarias. Además, se mostraron los sellos de seguridad de los productos, lo que permitió conocer cómo se realizan algunos procesos del negocio.
+\item Análisis documental: Se identificó parcialmente cuando se presentó la hoja de registro de ventas y se explicó el uso de facturas y registros manuales de inventario. Esto permitió conocer cómo se almacena actualmente la información. Sin embargo, no se evidencia una revisión detallada de estos documentos.
+\item Entrevista semiestructurada: Se utilizó porque la entrevistadora realizó preguntas previamente orientadas a conocer el funcionamiento del negocio, pero también formuló preguntas adicionales según las respuestas recibidas. Esto permitió profundizar en los problemas de inventario, ventas, caja y abastecimiento.
+\end{itemize}
+\section*{7. Plan de la entrevista}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Elemento} & \textbf{Planificación} \\ \hline
+Fecha & 11/10/2026 \\ \hline
+Hora & 20:30pm \\ \hline
+Duración & 30 minutos \\ \hline
+Modalidad & Virtual \\ \hline
+Entrevistado & Caterine Parreño/ María Parreño \\ \hline
+Entrevistadores & Naomi Vallejo, Paula Camacho, Gabriel Guambo \\ \hline
+\end{longtable}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+Responsable de dirigir & Doménica Viscarra, Katherine Santamaría \\ \hline
+Responsable de registrar & Misael Quishpe \\ \hline
+Responsable de controlar tiempo & Naomi Vallejo \\ \hline
+\end{longtable}
+\section*{8. Roles durante la entrevista}
+\par\noindent Definir qué integrante será responsable de cada actividad.\par
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Responsabilidad} & \textbf{Integrante} \\ \hline
+Dirigir la entrevista & Naomi Vallejo, Paula Camacho \\ \hline
+Realizar preguntas & Naomi Vallejo, Paula Camacho, Gabriel\newline Guambo \\ \hline
+Tomar notas & Misael Quishpe \\ \hline
+Controlar el tiempo & Naomi Vallejo \\ \hline
+Registrar información importante & Naomi Vallejo, Katherine Santamaría \\ \hline
+Observar y detectar temas\newline pendientes & Doménica Viscarra, Katherine Santamaría \\ \hline
+\end{longtable}
+\par\noindent Nota: los roles pueden combinarse cuando sea necesario.\par
+\section*{9. Estructura de la entrevista}
+\par\noindent\textbf{La entrevista se organizará en las siguientes etapas:}\par
+\subsection*{9.1 Introducción}
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item Saludo (Diálogo entrevista virtual) Naomi (Entrevistadora): Buenas noches, me presento, soy Naomi. ¿Podrían ayudarme con su nombre, por favor?
+\item Presentación (Diálogo entrevista virtual) Mari (Entrevistada 1): Yo soy la señora Mari Parreño. Katherine (Entrevistada 2): Mi nombre es Katherine Parreño.
+\end{itemize}
+\subsection*{9.2 Comprensión del contexto}
+\par\noindent\textbf{Investigar:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item ¿A qué se dedica su negocio? Es una licorería abierta desde 2024 y vende bebidas alcohólicas y no alcohólicas embotelladas, como licores, cerveza, whisky, ron, vinos, aguardientes, bebidas saborizadas, gaseosas, energizantes y agua, aunque también se vende snacks, dulces y cosas para picar manejando más de 200 productos y atiende todos los días, de domingo a domingo, de 2:00 p. m. a 1:00 a. m.
+\item ¿Cuál es el rol que desempeña en el negocio? Mary es la encargada de vender y tiene contacto directo con los proveedores y los clientes. También recibe los pedidos y revisa cada producto con la factura. Katty es la administradora y propietaria, y es quien hace los pedidos a los proveedores.
+\item ¿Cuál es el problema principal del negocio? El problema principal es el control del inventario ya que no pueden llevar un control diario de la mercadería que sale porque los productos rotan mucho y al final del día no tienen un reporte con las cantidades que hay causando que dupliquen pedidos de productos que ya tienen lo que deriva en un descuadre de la caja al no poder anotar todas las ventas o pedidos, especialmente en fines de semana que es cuando más flujo de gente existe
+\item ¿Quién realiza el inventario? Dos personas Mary y Katty, Mary lo hace de forma manual mientras atiende clientes por lo que a veces se queda a medias además Katty hace una revisión rápida para armar el pedido semanal a los proveedores además Mary le avisa a Katty por mensaje o por teléfono lo que falta que es normalmente una vez por semana.
+\end{itemize}
+\subsection*{9.3 Identificación de problemas}
+\par\noindent\textbf{Investigar:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item ¿Como ustedes resuelven este problema o que alternativa han utilizado para resolver estos problemas? La alternativa que Katty ha ocupado muchas de las veces es hacer el pedido al proveedor que más rápido nos puede entregar. Nuestro proveedor nos entrega 2 días a la semana, es decir, el martes y el jueves el producto, pero si algo se nos pasó de vender de hacer el pedido.
+\end{itemize}
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item ¿Como llevan el registro de sus productos? En cada producto el registro es manual, Mary anota en un cuaderno toda la salida de productos, también colocan una pegatina con el sello de la empresa con el monto, la fecha. Ya que se debe reservar los licores para cada venta.
+\item ¿Tiene algún registro de la entrada de productos? Los dueños de la licorería siguen anotando los productos manualmente en hojas, cuando hay una mayor afluencia de clientes no tiene el tiempo de anotar y llevar un buen registro de entrada y salida de los productos
+\item ¿Con que frecuencia realizan el inventario? El negocio hace inventario cada 4 o cada 7 días y tienen problemas que cada que se hace el inventario llegan clientes haciendo que el inventario se quede a medias en hacer el registro de los productos entrantes.
+\end{itemize}
+\subsection*{9.4 Identificación de necesidades}
+\par\noindent\textbf{Investigar:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item ¿Qué debería mejorar? Lo que se debería mejorar es el control de inventario porque todo se registra a mano en hojas y necesitan una solución para ello, además de que con esa solución se logre un cuadre de caja diario que sea confiable y un lugar donde registrar los gastos para no depender de la memoria al final del día y también quieren dejar de hacer doble trabajo ya que anotan las ventas en una hoja y las entradas y salidas del inventario en otra.
+\item ¿Qué resultado se espera conseguir? Se espera tener un inventario al día con el que puedan saber en cualquier momento qué producto falta y cuántas unidades quedan y que la caja cuadre con las ventas y pedidos realizados en el día.
+\item ¿Qué actividades son especialmente problemáticas? La actividad más problemática es anotar las ventas en las horas de mucha afluencia como las noches y los fines de semana porque con varios clientes a la vez se les pasan productos, transferencias o gastos, también es problemática la revisión manual del inventario ya que toma mucho tiempo y a menudo queda a medias porque hay que atender a los clientes y con más de 200 productos el hecho de registrar producto por
+\end{itemize}
+\par\noindent producto las entradas y salidas es muy complejo, sobre todo con artículos pequeños que se venden muchas veces, como cigarrillos, chupetes y chicles.\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item ¿Qué información sería importante conocer? La cantidad de producto mínimo que suelen tener en stock antes de pedir a los proveedores, ya que varía demasiado entre cada producto y también un ejemplo de cómo es el ingreso, salida y venta al ser registrada manualmente
+\end{itemize}
+\subsection*{9.5 Excepciones y reglas}
+\par\noindent\textbf{Investigar:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item ¿Qué ocurre cuando algo sale mal? Cuando falta o sobra dinero en la caja debido al registro manual durante horas de alta afluencia. Al final del día no coinciden los valores porque se olvidó anotar una venta, no se registró un gasto menor realizado en el momento o se confundieron transferencias bancarias. El personal termina teniendo que intentar acordarse o "adivinar" en qué se gastó o qué no se anotó. Cuando un producto de alta rotación se agota imprevistamente y no hay tiempo para el pedido normal, recurren a un proveedor secundario que vende más costoso o intentan ofrecer un producto sustituto al cliente, si el cliente no lo acepta, se pierde la venta. Si un proveedor entrega botellas rotas, la encargada de ventas realiza la verificación al momento de la entrega con la factura y el proveedor realiza el cambio inmediatamente.
+\item ¿Qué situaciones especiales existen? Cuando hay mayor afluencia de clientes, principalmente durante los fines de semana en horarios nocturnos. En estos momentos se complica anotar cada venta en papel. De igual manera, en temporadas de alta demanda cambia el patrón de consumo. No se dejan de pedir los productos habituales, pero aumenta significativamente la venta y demanda de whiskies y champán, requiriendo aumentar el stock general y el presupuesto de compra.
+\item ¿Qué reglas deben cumplirse? Cumplir el horario de atención permitido para licorerías a nivel nacional, de lunes a domingo desde las 14:00 pm hasta la 01:00 am. Además, todo licor embotellado que se ponga a la venta debe contar obligatoriamente con su sello de seguridad visible, garantizando que el producto no sea adulterado.
+\end{itemize}
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item ¿Quién puede tomar determinadas decisiones? La propietaria decide qué licores comprar, realiza los pedidos a los proveedores y define la cantidad de cada licor que se va a comprar; además, gestiona el inventario según las temporadas.
+\end{itemize}
+\subsection*{9.6 Cierre}
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item Resumir lo entendido. La licorería opera de domingo a domingo en un horario de 14:00 a 01:00 y maneja un catálogo de más de 200 productos, abarcando licores, cervezas, bebidas no alcohólicas, snacks y artículos menores como cigarrillos, caramelos, etc. Actualmente, el control de stock se lleva a cabo de forma manual mediante hojas de papel con la fecha del día. La problemática central radica en la dificultad para mantener un control de inventario en tiempo real y realizar un cuadre de caja exacto al final de cada jornada. Durante los momentos de mayor afluencia de clientes, el registro manual resulta poco viable, omitiéndose el apunte de algunas ventas y pequeños gastos en efectivo. Esto genera incongruencias de dinero sobrante o faltante. La consecuencia directa es la duplicación accidental de compras o el agotamiento imprevisto de productos de alta rotación como aguas, obligando a acudir a proveedores secundarios más costosos o a la pérdida de ventas por falta de stock mínimo.
+\item Confirmar información importante. A través de la entrevista se confirma la división clara de funciones entre las dos colaboradoras, donde Katherine ejerce el rol administrativo tomando decisiones de abastecimiento y gestión, mientras que María Alexandra se encarga de la atención al cliente, el cobro diario y la recepción de los pedidos. En cuanto al reabastecimiento, los licores y cervezas se solicitan mediante WhatsApp o aplicaciones móviles con entrega a domicilio, mientras que los snacks y aperitivos se compran presencialmente en mayoristas. También es obligatorio verificar los sellos de seguridad de los licores al momento del ingreso para garantizar su autenticidad. Respecto al comportamiento de las ventas, la cerveza es el producto con rotación constante durante todo el año, pero en festividades de fin de año se incrementa notablemente la demanda de licores de mayor valor como el whisky y el champán.
+\item Preguntar si existe algún aspecto relevante que no haya sido tratado. Información pendiente por recolectar.
+\end{itemize}
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item Identificar temas que deberán investigarse posteriormente. En una etapa posterior será necesario verificar la infraestructura tecnológica con la que cuenta el local, como computadoras, conexión a internet o lectores de barras. Además, quedará pendiente definir el proceso para registrar pérdidas o productos dañados, aparte de precisar los reportes de ventas que la administración requiere revisar periódicamente.
+\end{itemize}
+\section*{10. Banco de preguntas}
+\subsection*{10.1 Contexto}
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+P-01 & ¿Qué productos vende en su negocio? & Identificar información\newline general de los productos \\ \hline
+P-02 & ¿Cómo lleva el registro de sus productos,\newline muéstrenos un ejemplo? & Comprender el proceso\newline de registro \\ \hline
+P-03 & ¿Quién realiza el inventario y con qué\newline frecuencia? & Identificar actores y\newline frecuencia de la\newline actividad \\ \hline
+P-04 & ¿Qué productos son los más vendidos y\newline cuál es la temporada de mayor venta? & Identificar información\newline de ventas y demanda \\ \hline
+P-05 & ¿De qué productos se reabastecen\newline ustedes mismo y cuales los reabastece un\newline proveedor? & Identificar actores y\newline responsabilidades en el\newline proceso \\ \hline
+\end{longtable}
+\subsection*{10.2 Problemas}
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+P-06 & ¿Qué problemática existe actualmente en\newline el negocio? & Identificar problemas\newline actuales \\ \hline
+\end{longtable}
+\subsection*{10.3 Necesidades}
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+P-07 & ¿Con que cantidad de productos\newline necesita reabastecer el stock? & Identificar necesidades\newline de inventario \\ \hline
+P-08 & ¿A qué característica le da más\newline importancia a los productos (nombre,\newline grados alcohol, marca)? & Identificar criterios de\newline preferencia \\ \hline
+\end{longtable}
+\subsection*{10.4 Proceso y comportamiento}
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+P-09 & ¿Si un producto no se vende que hacen\newline con su restante? ¿Al salir un producto\newline nuevo a la venta con que cantidad se\newline abastece? & Comprender flujo y\newline excepciones del proceso \\ \hline
+P-10 & ¿En fechas de alta demanda que cambios\newline de abastecimiento presenta el negocio? & Comprender\newline comportamiento ante\newline variaciones de demanda \\ \hline
+\end{longtable}
+\subsection*{10.5 Reglas y restricciones}
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+P-11 & ¿Cuál es el horario de los proveedores? & Identificar restricciones\newline de tiempo \\ \hline
+P-12 & ¿Los proveedores tienen un horario\newline establecido para las visitas? & Identificar reglas\newline operativas \\ \hline
+P-13 & ¿Tiene algún control de calidad para el\newline ingreso de los productos? & Identificar reglas y\newline restricciones de calidad \\ \hline
+\end{longtable}
+\subsection*{10.6 Preguntas de profundización}
+\par\noindent\textbf{Estas preguntas deberán utilizarse cuando una respuesta necesite mayor detalle:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em]
+\item ¿Qué alternativas ha utilizado para resolver ese problema?
+\item ¿Utiliza una plataforma como Excel o en donde lleva el registro?
+\item ¿El personal le avisa al propietario la falta de productos?
+\item ¿Cuál es el producto que tiene mayor prioridad de compra y con qué frecuencia pide ese producto?
+\item ¿Qué hace en caso de que el proveedor no llegue el día establecido?
+\item ¿Esta cantidad aplica para todos los productos o solo para productos específicos?
+\item En caso de que el proveedor entregue mercadería en mal estado, ¿cómo resuelve este problema?
+\item ¿Aparte del control de calidad tiene otros reglamentos?
+\end{itemize}
+\section*{11. Buenas prácticas consideradas}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+\textbf{Buena práctica} & \textbf{¿Cómo la aplicaremos?} \\ \hline
+Utilizar preguntas abiertas & Formular preguntas amplias como "¿Qué\newline problemática existe actualmente?" para obtener\newline explicaciones detalladas. \\ \hline
+No asumir información & Preguntar directamente sobre el registro de\newline productos sin dar por sentado el uso de\newline herramientas específicas. \\ \hline
+Escuchar activamente & Prestar atención sin interrumpir mientras se\newline explican los procesos e inventarios. \\ \hline
+Solicitar ejemplos & Pedir una demostración práctica al consultar\newline "¿Cómo lleva el registro..., muéstrenos un\newline ejemplo?". \\ \hline
+Realizar preguntas de\newline seguimiento & Usar repreguntas de profundización para aclarar o\newline ampliar respuestas incompletas. \\ \hline
+Investigar excepciones & Averiguar situaciones atípicas como cambios en\newline fechas de alta demanda o falta de proveedores. \\ \hline
+\end{longtable}
+\begin{longtable}{|p{0.40\textwidth}|p{0.54\textwidth}|}
+\hline
+Evitar imponer soluciones & Preguntar sobre necesidades de stock sin sugerir\newline respuestas o sistemas predefinidos. \\ \hline
+Confirmar información & Repetir y validar las respuestas para evitar\newline malentendidos. \\ \hline
+Registrar información & Tomar apuntes durante la entrevista. \\ \hline
+Mantener neutralidad & Consultar sobre preferencias de productos sin\newline proporcionar una opinión. \\ \hline
+\end{longtable}
+\section*{12. Riesgos durante la elicitación}
+\par\noindent Identificar posibles dificultades.\par
+\begin{longtable}{|p{0.17\textwidth}|p{0.43\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Riesgo} & \textbf{Consecuencia} & \textbf{Acción preventiva} \\ \hline
+El stakeholder proporciona\newline información incompleta & Requerimientos\newline ambiguos & Realizar preguntas de\newline profundización \\ \hline
+El equipo asume una solución & Requerimientos\newline sesgados & Separar problema y\newline solución \\ \hline
+Falta de tiempo & Temas sin investigar & Priorizar preguntas \\ \hline
+Respuestas contradictorias & Requerimientos\newline inconsistentes & Registrar y solicitar\newline aclaración \\ \hline
+Se pierde información & Información no\newline trazable & Asignar responsable de\newline documentación \\ \hline
+\end{longtable}
+\section*{13. Criterios para finalizar la entrevista}
+\par\noindent La entrevista no necesariamente termina cuando se acaban las preguntas.\par
+\par\noindent\textbf{Antes de finalizar, el equipo deberá verificar:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em,label=$\checkmark$]
+\item Comprendemos el problema principal.
+\item Identificamos los actores principales.
+\item Comprendemos el proceso actual.
+\item Identificamos las principales dificultades.
+\item Identificamos necesidades.
+\end{itemize}
+\begin{itemize}[leftmargin=*,itemsep=0.15em,label=$\checkmark$]
+\item Identificamos reglas de negocio relevantes.
+\item Identificamos restricciones conocidas.
+\item Investigamos situaciones excepcionales.
+\item Registramos información que requiere aclaración.
+\item Confirmamos con el stakeholder los puntos principales.
+\end{itemize}
+\section*{14. Preparación para el análisis posterior}
+\par\noindent Después de la entrevista, la información será organizada en una nueva versión del documento.\par
+\par\noindent\textbf{El equipo deberá transformar progresivamente:}\par
+\par\noindent Información obtenida ↓ Problemas identificados ↓ Necesidades ↓ Requerimientos ↓ Validación ↓ Priorización\par
+\section*{15. Preguntas pendientes antes de la entrevista}
+\par\noindent Registrar aspectos que el equipo considera importantes pero que todavía necesita investigar.\par
+\begin{longtable}{|p{0.14\textwidth}|p{0.24\textwidth}|p{0.28\textwidth}|p{0.28\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tema} & \textbf{Pregunta} & \textbf{Motivo} \\ \hline
+PND-01 & Gestión de\newline alertas & ¿Qué criterios se\newline utilizará para definir el\newline stock mínimo? & Es necesario establecer las\newline reglas claras para el\newline sistema de alertas \\ \hline
+\end{longtable}
+\begin{longtable}{|p{0.14\textwidth}|p{0.24\textwidth}|p{0.28\textwidth}|p{0.28\textwidth}|}
+\hline
+PND-02 & Control de\newline artículos de\newline baja escala & ¿Cómo se podría\newline automatizar el registro\newline de salida de productos\newline pequeños en horas\newline pico? & Durante la entrevista\newline realizada se mencionó que\newline este tipo de productos se\newline venden frecuentemente y\newline causa errores al cuadrar la\newline caja diariamente \\ \hline
+PND-03 & Historial de\newline costos & ¿Cómo se va a integrar\newline al sistema el registro de\newline productos comprados\newline por los proveedores\newline secundarios? & La administradora señaló\newline que muchas veces debe\newline acudir a terceros para la\newline compra de emergencia de\newline los productos resultando\newline en un costo más elevado \\ \hline
+\end{longtable}
+\section*{16. Checklist final del documento v0.1}
+\par\noindent\textbf{Antes de realizar la entrevista, comprobar:}\par
+\begin{itemize}[leftmargin=*,itemsep=0.15em,label=$\checkmark$]
+\item El problema inicial está descrito.
+\item El objetivo de la entrevista está definido.
+\item El stakeholder está identificado.
+\item Los temas que se investigarán están definidos.
+\item La técnica de elicitación está justificada.
+\item Los roles están asignados.
+\item Existe un banco de preguntas.
+\item Las preguntas están organizadas por temas.
+\item Existen preguntas de profundización.
+\item Se consideraron excepciones.
+\item Se identificaron buenas prácticas.
+\item Se identificaron posibles riesgos.
+\item Se definieron preguntas pendientes.
+\item El documento fue revisado por otro equipo.
+\end{itemize}
+\section*{17. Estado del documento}
+\par\noindent Versión: 0.1 Estado: Preparación de la elicitación.\par
+\par\noindent\textbf{Importante:}\par
+\par\noindent Este documento representa lo que el equipo planea investigar, no los requerimientos definitivos del sistema. Los problemas, necesidades y requerimientos deberán ser determinados y documentados después de analizar la información obtenida durante la interacción con el stakeholder.\par
+\end{document}
+
