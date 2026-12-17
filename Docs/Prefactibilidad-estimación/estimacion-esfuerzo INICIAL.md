@@ -27,7 +27,7 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 
 | Versión | Fecha | Autor | Descripción del cambio | Tarea Jira |
 |---|---|---|---|---|
-| 0.1 | [16/12/2026] | [Naomi Vallejo] | Elaboracion inicial del documento: Punto 1: Introduccion y Punto 2: Insumos de la estimación | [PROY-00] |
+| 0.1 | [16/12/2026] | [Naomi Vallejo] | Elaboracion inicial del documento: Punto 1: Introduccion y Punto 2: Insumos de la estimación | [IR1-51] |
 | | | | | |
 
 ---
@@ -72,7 +72,7 @@ Quedan fuera del alcance confirmado lo siguiente:
 | Modelo de casos de uso y especificaciones | [v0.3] | [EquipoN1_CasosUso_Procesos_v0.3] |
 | Documentos de Elicitación de Requerimientos | [v0.3] | [Documento de elicitacion Version 0.3] |
 | Project Charter | [v0.01] | [Project_Charter] |
-| Estudio de Prefactibilidad | [v0.1] | [docs/...] |
+| Estudio de Prefactibilidad | [v0.1] | [Estudio de Prefactibilidad v0.1] |
 
 ---
 
