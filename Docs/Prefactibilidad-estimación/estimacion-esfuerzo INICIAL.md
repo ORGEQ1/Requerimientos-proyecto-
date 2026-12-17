@@ -12,7 +12,7 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 | Asignatura | Ingeniería de Requerimientos |
 | Nivel y paralelo | Tercero "A" |
 | Resultado de aprendizaje | RdA3 |
-| Equipo | [Nombre o número del equipo] |
+| Equipo | Numero 1 |
 | Integrantes | Gabriel Guambo, Katherine Santamaría, Paula Camacho, Misael Quishpe, Naomi Vallejo y Doménica Viscarra |
 | Versión | 0.1 |
 | Fecha | [16/12/2026] |
@@ -29,6 +29,7 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 |---|---|---|---|---|
 | 0.1 | [16/12/2026] | [Naomi Vallejo] | Elaboracion inicial del documento: Punto 1: Introduccion y Punto 2: Insumos de la estimación | [IR1-51] |
 | | | | | |
+| 0.1 | [16/12/2026] | [Misael Quishpe] | Elaboración de los puntos 5 y 6 | [IR1-53] |
 
 ---
 
