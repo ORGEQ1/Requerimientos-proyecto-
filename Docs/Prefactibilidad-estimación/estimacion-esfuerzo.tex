@@ -1,40 +1,11 @@
-% =====================================================================
-%  Estimación del Esfuerzo de Desarrollo v0.1
-%  Ingeniería de Requerimientos - RdA3 - Estimación del costo de desarrollo
-%  Técnicas: EDT con PERT y Puntos de Caso de Uso
-%  PUCE Sede Ambato - Carrera de Sistemas de Información
-%  Compilar con: pdflatex estimacion-esfuerzo.tex (dos veces, por el índice)
-% =====================================================================
-\documentclass[11pt,a4paper]{article}
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[spanish,es-tabla]{babel}
-\usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{array,tabularx,longtable,booktabs}
-\usepackage[table]{xcolor}
-\usepackage{enumitem}
-\usepackage{amsmath,amssymb}
-\usepackage{fancyhdr}
-\usepackage{parskip}
-\usepackage{hyperref}
-
-\definecolor{azul}{HTML}{1B7FC4}
-\definecolor{azulclaro}{HTML}{EAF4FB}
-\definecolor{verde}{HTML}{0E8A7D}
-\definecolor{verdeclaro}{HTML}{E6F5F3}
-\definecolor{tinta}{HTML}{0F2A3D}
-\hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=azul}
-
 % ---------------------------------------------------------------------
 % Datos del proyecto: complete estas líneas una sola vez
 % ---------------------------------------------------------------------
-\newcommand{\proyecto}{Nombre del sistema}
-\newcommand{\cliente}{Nombre de la organización cliente}
-\newcommand{\equipo}{Nombre o número del equipo}
-\newcommand{\integrantes}{Integrante 1 \\ Integrante 2 \\ Integrante 3 \\ Integrante 4 \\ Integrante 5 \\ Integrante 6}
-\newcommand{\fecha}{dd/mm/2026}
+\newcommand{\proyecto}{Inventario E35}
+\newcommand{\cliente}{Licorería E35}
+\newcommand{\equipo}{\completar{Nombre o número del equipo}}
+\newcommand{\integrantes}{Gabriel Guambo \\ Katherine Santamaría \\ Paula Camacho \\ Misael Quishpe \\ Naomi Vallejo \\ Doménica Viscarra}
+\newcommand{\fecha}{16/12/2026}
 \newcommand{\version}{0.1}
 
 % ---------------------------------------------------------------------
@@ -112,7 +83,7 @@ Fecha: & \fecha \\
 \toprule
 \textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
 \midrule
-0.1 & \completar{dd/mm/aaaa} & \completar{nombre} & Primera versión de la estimación & \completar{PROY-00} \\
+0.1 & 16/12/2026 & Naomi Vallejo & Elaboración inicial del documento: Punto 1 (Introducción) y Punto 2 (Insumos de la estimación). & IR1-51 \\
  & & & & \\
 \bottomrule
 \end{tabularx}
@@ -121,22 +92,49 @@ Fecha: & \fecha \\
 \section{Introducción}
 % =====================================================================
 \subsection{Propósito}
-Este documento estima el esfuerzo, en horas-persona, necesario para construir \proyecto{} mediante dos técnicas independientes: la descomposición del trabajo con estimación de tres puntos (EDT con PERT) y el método de Puntos de Caso de Uso (UCP). Sus resultados alimentan la prueba económica y la prueba de cronograma del Estudio de Prefactibilidad.
+El presente documento tiene el propósito de estimar el esfuerzo de desarrollo, expresado en horas-persona, del sistema \proyecto{} propuesto para la \cliente{}, local ubicado en Riobamba, Ecuador. La estimación se realizará mediante dos técnicas independientes: la Estructura de Desglose del Trabajo con estimación de tres puntos (EDT con PERT) y los Puntos de Caso de Uso (UCP). Los resultados formarán parte de la prueba económica y del cronograma del Estudio de Prefactibilidad, ayudando a evaluar los recursos y el tiempo necesarios para la construcción de la solución propuesta.
 
 \subsection{Alcance de la estimación}
-\instruccion{Indique qué alternativa se estima (normalmente la de desarrollo a medida), qué módulos incluye y qué queda fuera (por ejemplo, la facturación electrónica si se deja para una fase posterior). Todo lo que quede dentro del alcance debe aparecer en la EDT y en el modelo de casos de uso.}
-\ejemplo{Se estima la alternativa A, desarrollo a medida: agenda, recordatorios por WhatsApp, paquetes de sesiones, historia clínica, reportes, usuarios y roles, y dos sedes. No incluye facturación electrónica.}
-\completar{Alcance.}
+Se estima la alternativa para el desarrollo de una aplicación web destinada a la gestión de inventario de la \cliente{}, accesible desde teléfonos móviles y laptops mediante conexión a internet. La estimación y la construcción abarcan la solución planteada en los requisitos y modelos de casos de uso.
+
+Se contemplan los siguientes módulos:
+
+\begin{tabularx}{\linewidth}{@{}L{4.2cm} Y@{}}
+\toprule
+\textbf{Módulo} & \textbf{Funcionalidades consideradas} \\
+\midrule
+Administración y acceso & Inicio de sesión, gestión de usuarios, roles y permisos. \\
+Inventario & Gestión de productos y categorías, consulta de existencias, mínimos de stock, movimientos, bajas, inventario inicial y ajustes. \\
+Compras & Registro de mercadería recibida y factura del proveedor, cantidades, costos y referencia del último precio de compra. \\
+Ventas & Registro interno de ventas, actualización de existencias, pagos combinados y cálculo de vuelto. \\
+Contactos & Registro y actualización de clientes y proveedores. \\
+Caja y gastos & Registro de gastos, gestión de caja por jornada, conteo por denominaciones y registro de sobrantes o faltantes. \\
+Reportes & Consulta y exportación de información operativa de productos, movimientos, ventas, compras, contactos y caja. \\
+Devoluciones y anulaciones & Devoluciones a proveedores y clientes, y anulación de ventas conservando el historial, sujetas a las reglas pendientes de validación. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+Quedan fuera del alcance confirmado los siguientes elementos:
+\begin{itemize}
+  \item Ventas en línea.
+  \item Integración del sistema con proveedores.
+  \item Facturación electrónica y declaraciones ante el SRI.
+  \item Estados financieros.
+  \item Operaciones sin conexión a internet.
+  \item Integraciones con WhatsApp o bancos.
+\end{itemize}
 
 \subsection{Documentos de referencia}
-\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\begin{tabularx}{\linewidth}{@{}L{5.2cm} l Y@{}}
 \toprule
 \textbf{Documento} & \textbf{Versión} & \textbf{Ubicación en el repositorio} \\
 \midrule
-Documento de Requisitos & \completar{v0.x} & \completar{docs/...} \\
-Modelo de casos de uso y especificaciones & \completar{v0.x} & \completar{docs/...} \\
-Diagramas de procesos & \completar{v0.x} & \completar{docs/...} \\
-Estudio de Prefactibilidad & \completar{v0.x} & \completar{docs/...} \\
+Documento de Requisitos & v0.3 & \texttt{EquipoN1\_Documento\_Requisitos\_v0.3} \\
+Modelo de casos de uso y especificaciones & v0.3 & \texttt{EquipoN1\_CasosUso\_Procesos\_v0.3} \\
+Documentos de Elicitación de Requerimientos & v0.3 & \texttt{Documento de elicitacion Version 0.3} \\
+Project Charter & v0.01 & \texttt{Project\_Charter} \\
+Estudio de Prefactibilidad & v0.1 & \completar{docs/...} \\
 \bottomrule
 \end{tabularx}
 
@@ -144,33 +142,77 @@ Estudio de Prefactibilidad & \completar{v0.x} & \completar{docs/...} \\
 \section{Insumos de la estimación}
 % =====================================================================
 \subsection{Casos de uso del sistema}
-\instruccion{Liste todos los casos de uso del modelo con el mismo identificador. Estos casos de uso son la base de los módulos de la EDT (sección 3) y del conteo de transacciones (sección 5).}
-
-\begin{tabularx}{\linewidth}{@{}l Y L{3.6cm}@{}}
+\begin{tabularx}{\linewidth}{@{}l Y L{4.0cm}@{}}
 \toprule
 \textbf{ID} & \textbf{Caso de uso} & \textbf{Actor principal} \\
 \midrule
-\completar{CU-01} & & \\
-\completar{CU-02} & & \\
-\completar{CU-03} & & \\
+CU-01 & Iniciar sesión & Administrador / Vendedor \\
+CU-02 & Gestionar usuarios y permisos & Administrador \\
+CU-03 & Gestionar productos & Administrador / Vendedor \\
+CU-04 & Consultar stock & Administrador / Vendedor \\
+CU-05 & Registrar compra & Administrador \\
+CU-06 & Registrar baja de un producto & Administrador \\
+CU-07 & Gestionar contactos & Administrador \\
+CU-08 & Registrar venta & Administrador / Vendedor \\
+CU-09 & Registrar gasto de caja & Administrador \\
+CU-10 & Realizar cierre de caja & Administrador \\
+CU-11 & Generar reportes & Administrador \\
+CU-12 & Registrar inventario inicial & Administrador \\
+CU-13 & Registrar devolución a un proveedor & Administrador \\
+CU-14 & Anular venta registrada & Administrador \\
+CU-15 & Registrar devolución de un cliente & Administrador \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Actores del sistema}
-\begin{tabularx}{\linewidth}{@{}L{4.2cm} Y@{}}
+\begin{tabularx}{\linewidth}{@{}L{4.5cm} Y@{}}
 \toprule
 \textbf{Actor} & \textbf{Descripción y forma de interactuar con el sistema} \\
 \midrule
-\completar{Actor} & \\
+Administrador (AC-01) & Persona que interactúa con todos los módulos, con acceso total para configuración y autorización de operaciones restringidas. \\
+Vendedor (AC-02) & Persona que interactúa únicamente con los módulos designados, sin el acceso ni los permisos totales de los que dispone el Administrador. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+Los siguientes actores no interactúan directamente dentro del sistema, pero se mantienen como contexto del mismo:
+
+\begin{tabularx}{\linewidth}{@{}L{4.5cm} Y@{}}
+\toprule
+\textbf{Actor} & \textbf{Descripción y forma de interactuar con el sistema} \\
+\midrule
+Cliente (AC-03) & Persona que solicita un producto del negocio y puede realizar pagos o devolver mercadería. \\
+Proveedor (AC-04) & Persona que entrega mercadería y documentos de respaldo como la factura. \\
+SRI (AC-05) & Servicio externo utilizado para facturación electrónica (fuera del alcance del sistema actual). \\
 \bottomrule
 \end{tabularx}
 
 \subsection{Supuestos generales}
-\instruccion{Registre los supuestos que condicionan la estimación: tecnología prevista, tamaño y experiencia del equipo de desarrollo que construiría el sistema, nivel de calidad esperado.}
 \begin{enumerate}
-  \item \completar{Supuesto.}
-  \item \completar{Supuesto.}
-\end{enumerate}
+  \item \textbf{Plataforma:} Se considera una aplicación web utilizable desde teléfonos móviles y laptops.
+  \item \textbf{Conectividad:} El funcionamiento de la aplicación web requiere conexión a internet fija y estable, ya que ningún módulo opera sin conexión.
+  \item \textbf{Equipo de desarrollo:}
+  \begin{center}
+  \begin{tabularx}{0.85\linewidth}{@{}Y L{4.5cm}@{}}
+  \toprule
+  \textbf{Integrante} & \textbf{Rol documentado} \\
+  \midrule
+  Gabriel Guambo & Scrum Master \\
+  Naomi Vallejo & Tester / Product Owner \\
+  Katherine Santamaría & Backend \\
+  Paula Camacho & Frontend \\
+  Misael Quishpe & Full Stack \\
+  Doménica Viscarra & Diseñadora UX/UI \\
+  \bottomrule
+  \end{tabularx}
+  \end{center}
+  \item \textbf{Usuarios previstos:} Se contemplan 4 usuarios previstos: una cuenta de Administrador y 3 cuentas de Vendedor bajo una organización inicial establecida.
+  \item \textbf{Calidad:} La solución propuesta debe ofrecer una interfaz de fácil acceso, conservación del historial y consistencia entre ventas, compras, inventario y caja.
+  \item \textbf{Disponibilidad:} La aplicación web requiere estar disponible las 24 horas del día, los 7 días de la semana, para los usuarios previstos.
+  \item \textbf{Datos iniciales:} La cantidad inicial de inventario es de 223 productos activos, cada uno con existencias diferenciadas según las ventas registradas.
+  \item \textbf{Reglas de operación:} El precio manejado por el negocio corresponde al último costo de compra; el cierre de caja y la restricción de cambios de precio únicamente pueden ser ejecutados o modificados por la cuenta de Administrador.
+  \item \textbf{Reportes:} La exportación de la información de los reportes se realiza en archivos CSV y PDF, según la elección del usuario Administrador.
+  \item \textbf{Estabilidad del alcance:} La estimación se considera estable respecto al alcance validado de casos de uso, permisos y reglas de negocio; cambios o validaciones posteriores requerirán revisar y actualizar el esfuerzo estimado.
 
 % =====================================================================
 \section{Estructura de desglose del trabajo (EDT)}
