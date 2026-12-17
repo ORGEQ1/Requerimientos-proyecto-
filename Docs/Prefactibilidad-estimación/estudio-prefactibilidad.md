@@ -5,15 +5,15 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 
 | Campo | Valor |
 |---|---|
-| Proyecto | [Nombre del sistema] |
-| Cliente | [Nombre de la organización cliente] |
+| Proyecto | Inventario E35 |
+| Cliente | Licorería E35 (Riobamba, Ecuador) |
 | Asignatura | Ingeniería de Requerimientos |
 | Nivel y paralelo | Tercero "A" |
 | Resultado de aprendizaje | RdA3 – Criterio 1 |
-| Equipo | [Nombre o número del equipo] |
-| Integrantes | [Integrante 1], [Integrante 2], [Integrante 3], [Integrante 4], [Integrante 5], [Integrante 6] |
+| Equipo | Equipo N.º 1 |
+| Integrantes | Gabriel Guambo, Naomi Vallejo, Katherine Santamaría, Paula Camacho, Misael Quishpe, Doménica Viscarra |
 | Versión | 0.1 |
-| Fecha | [dd/mm/2026] |
+| Fecha | 16/12/2026 |
 | Docente | Ing. Alex Mora. Mg. |
 | Periodo académico | 2PO2026 |
 
@@ -31,17 +31,23 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 | | | | | |
 | 0.1 | [16/12/2026] | [Doménica Viscarra] | Primera versión del estudio | [IR1-47 Prefactibilidad] |
 | | | | | |
+| 0.1 | [16/12/2026] | [Paula Camacho] | Levantamiento de información, diagnóstico y requisitos clave. | [IR1-27 prefactibilidad] |
+| | | | | |
 | 0.1 | [16/12/2026] | [Misael Quishpe] | Primera versión del estudio | [IR1-46 Prefactibilidad] |
 
 ---
 
 ## 1. Resumen ejecutivo
 
-> **Qué recopilar.** Escríbanlo al final, en una sola página, para quien decide y paga. Debe contener: (1) el problema con una cifra que lo dimensione; (2) las alternativas evaluadas en una frase; (3) la alternativa recomendada; (4) su inversión, costo anual, beneficio anual, período de recuperación y VAN; (5) el plazo y las fases; (6) la decisión concreta que se solicita.
->
-> *Ejemplo del caso Movimiento Vital:* "El centro pierde cerca del 15 % de sus citas por inasistencia [...] Recomendamos el desarrollo a medida, con una inversión de $15.312 [...] Decisión solicitada: aprobar la fase 1."
+La Licorería E35 de Riobamba registra en papel las compras, las ventas y los gastos de caja. Según la primera entrevista, el personal cuenta la mercadería cada cuatro o siete días. Como la misma persona atiende el mostrador, el conteo suele quedar a medias. Cuando la administradora prepara un pedido con información incompleta, puede comprar de nuevo un producto que aún tiene o dejar fuera otro que está por agotarse.
 
-[Redacten aquí el resumen ejecutivo, entre 250 y 400 palabras.]
+La dificultad aumenta por la noche y durante los fines de semana. El personal anota la venta en una hoja y la salida del producto en otra. Si anota el cobro y olvida descontar la salida, la hoja de inventario indica que aún queda mercadería que ya se vendió. También hay diferencias al cerrar la caja si se olvida anotar un gasto menor o si se cuenta como efectivo un pago hecho por transferencia.
+
+El estudio compara tres alternativas para integrar inventario, ventas y caja. La aplicación web a medida, Inventario E35, cubriría los siete requisitos eliminatorios, pero su desarrollo tomaría 33 semanas. Google Sheets y Forms requerirían cuatro semanas y cumplirían solo parcialmente cinco de esos requisitos. Por ese motivo, esta opción queda descartada.
+
+Loyverse obtiene la mayor puntuación inicial (3,70 sobre 5), seguido de Inventario E35 (3,45). De las seis semanas previstas para su implantación, una se dedicaría a la configuración inicial, dos a la adaptación, dos a las pruebas y una a la migración y capacitación. Su viabilidad depende de comprobar si permite impedir el borrado de productos y conservar el historial y exigir factura en las compras posteriores al inventario inicial.
+
+Con los supuestos del equipo, Loyverse requeriría una inversión inicial de USD 700 y un costo anual de USD 847,50. El beneficio bruto estimado de USD 3.315 al año permitiría recuperar la inversión en 3,4 meses. A cinco años y con una tasa de descuento del 10 %, el valor actual neto (VAN) sería de USD 8.654. Si el equipo asumiera el trabajo y los costos directos del desarrollo a medida, Inventario E35 pasaría al primer lugar con 4,05 puntos.
 
 ---
 
@@ -49,38 +55,37 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 
 ### 2.1 Propósito del estudio
 
-> **Qué recopilar.** Expliquen qué decisión debe apoyar este estudio y para quién se escribe (patrocinador, propietario, gerencia).
-
-[Propósito.]
+Se documenta cómo se controla la mercadería y cómo se cuadra la caja en la Licorería E35. Con los requisitos recogidos en las entrevistas, compara tres alternativas para registrar las operaciones sin demorar la atención en el mostrador.
 
 ### 2.2 Alcance del estudio
 
-> **Qué recopilar.** Indiquen qué procesos y áreas del cliente cubre el estudio y cuáles quedan fuera. Aclaren que es un estudio de **prefactibilidad**: compara alternativas con estimaciones razonadas y supuestos escritos, no con cotizaciones firmes.
+El levantamiento abarca el inventario por unidades, las compras con factura, la reposición, las ventas presenciales, la caja y los gastos. Incluye contactos, permisos, reportes, bajas, ajustes, devoluciones y anulaciones. Según la cuarta entrevista, el contador recibirá el reporte de compras sin acceso propio. Siguen abiertos los permisos adicionales del vendedor y las reglas de crédito, reintegro y anulación.
 
-[Alcance.]
+Quedan fuera la facturación ante el SRI, las declaraciones, los estados financieros, el comercio electrónico y las conexiones automáticas con proveedores, bancos y WhatsApp. En esta etapa de prefactibilidad, los costos, plazos y beneficios son estimaciones sujetas a confirmación.
 
 ### 2.3 Documentos de referencia
 
-> **Qué recopilar.** Listen los documentos previos del proyecto en los que se basa el estudio, con su versión y su ubicación en el repositorio.
+Las rutas corresponden al repositorio [ORGEQ1/Requerimientos-proyecto-](https://github.com/ORGEQ1/Requerimientos-proyecto-).
 
 | Documento | Versión | Ubicación en el repositorio |
 |---|---|---|
-| Project Charter | [v0.x] | [docs/...] |
-| Documento de Elicitación | [v0.x] | [docs/...] |
-| Documento de Requisitos | [v0.x] | [docs/...] |
-| Modelo de casos de uso | [v0.x] | [docs/...] |
-| Diagramas de procesos | [v0.x] | [docs/...] |
+| Project Charter | v0.01 | [Docs/Project_Charter](https://github.com/ORGEQ1/Requerimientos-proyecto-/tree/main/Docs/Project_Charter) (30/09/2026). |
+| Documento de Elicitación | v0.3 | [Docs/02-elicitacion](https://github.com/ORGEQ1/Requerimientos-proyecto-/tree/main/Docs/02-elicitacion) (16/11/2026). |
+| Documento de Requisitos | v0.3 | [Docs/03-requisitos](https://github.com/ORGEQ1/Requerimientos-proyecto-/tree/main/Docs/03-requisitos) (16/11/2026). |
+| Modelo de casos de uso | v0.3 | [Docs/04-casos de uso](https://github.com/ORGEQ1/Requerimientos-proyecto-/tree/main/Docs/04-casos%20de%20uso) (15/12/2026). |
+| Diagramas de procesos | v0.3 | [Docs/04-casos de uso](https://github.com/ORGEQ1/Requerimientos-proyecto-/tree/main/Docs/04-casos%20de%20uso) (15/12/2026). |
+
+Para reconstruir el proceso manual se consultaron Elicitación v0.1 y Requisitos v0.1. Elicitación v0.2 detalla los equipos y Casos de uso v0.2 aporta una estimación del volumen de ventas.
 
 ### 2.4 Normas y estándares aplicados
 
-> **Qué recopilar.** Citen las normas que respaldan el estudio y digan para qué usan cada una. Mínimo: ISO/IEC/IEEE 29148:2018 (característica *factible* de los requisitos), ISO/IEC/IEEE 15288 (análisis del negocio y evaluación de alternativas de solución) y, si el sistema trata datos de personas, la Ley Orgánica de Protección de Datos Personales (LOPDP) y su Reglamento General. Agreguen la normativa propia del sector del cliente.
-
 | Norma | Uso en este estudio |
 |---|---|
-| ISO/IEC/IEEE 29148:2018 | [...] |
-| ISO/IEC/IEEE 15288 | [...] |
-| LOPDP (2021) y Reglamento (2023) | [...] |
-| [Normativa del sector] | [...] |
+| [ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html) | Comprobar la factibilidad de cada requisito según los recursos y el plazo previstos. |
+| [ISO/IEC/IEEE 15288:2023](https://www.iso.org/standard/81702.html) | Analizar el negocio y comparar las alternativas con criterios comunes. |
+| [LOPDP (2021) y Reglamento (2023)](https://www.spdp.gob.ec/docs/proteccion-de-datos-personales/general/normativa/) | Revisar la finalidad, la base legal, el acceso y la conservación de los datos de contacto. |
+| [Ley Orgánica de Salud, art. 47](https://www.conasa.gob.ec/biblioteca-conasa/Otros/Ley%20Org%C3 %A1nica%20de%20Salud.pdf) | Verificar en el mostrador que no se entregue alcohol a menores de 18 años. |
+| [Reglamento de Comprobantes de Venta, Retención y Documentos Complementarios](https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/9fb49475-f058-49a1-b08a-f31bf4deb074/Reglamento_Comprobantes_Venta_RetencionYDC_29122023.pdf) | Distinguir la venta interna de la emisión de facturas y notas de crédito ante el SRI. |
 
 ---
 
@@ -88,54 +93,72 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 
 ### 3.1 Descripción del sistema actual
 
-> **Qué recopilar.** Describan cómo trabaja hoy el cliente: qué procesos realiza, con qué herramientas (papel, hojas de cálculo, sistemas), quiénes intervienen y qué problemas se observaron en la elicitación. Usen la información del Documento de Requisitos y de los diagramas de procesos.
+**Recepción y reposición.** Caterine Parreño decide qué comprar y en qué cantidad. María Parreño recibe los pedidos, compara los productos con la factura y revisa los sellos y el estado de las botellas. Si una llega rota, solicita el cambio al proveedor en la entrega. Las entradas se anotan a mano. María comunica los faltantes por teléfono o mensaje y Caterine revisa las existencias antes de pedir. Cuando un artículo se agota antes de la entrega habitual, recurren a un proveedor más caro u ofrecen un sustituto.
 
-[Descripción.]
+**Venta y cobro.** Quien atiende el mostrador también cuenta la mercadería. Cada vez que llega un cliente interrumpe el conteo para despachar, cobrar y anotar la venta. Los fines de semana es fácil pasar por alto artículos pequeños como chicles o cigarrillos. Si el cliente combina efectivo y transferencia, hay que distinguir cuánto ingresó por cada medio y cuánto corresponde devolver. La administradora señaló que la mayor dificultad es seleccionar los productos con rapidez mientras esperan otros clientes.
+
+**Gastos y cierre.** Al terminar la jornada, la administradora cuenta el dinero y contrasta el resultado con las ventas y los retiros anotados. Cuando falta un apunte, el personal intenta recordar si hubo un gasto menor o si parte de una venta se pagó por transferencia. Una venta de madrugada puede pertenecer a la misma caja que las de la tarde anterior. El corte lo determina la administradora. La facturación electrónica se realiza por separado en el portal del SRI.
+
+**Herramientas y registros.** El personal usa cuadernos y hojas sueltas para anotar los movimientos. Según la segunda entrevista, el teléfono es el dispositivo de uso habitual y el portátil sirve de apoyo. El personal depende de una conexión estable a internet para verificar las transferencias.
 
 ### 3.2 Datos del negocio
 
-> **Qué recopilar.** Reúnan las cifras que usarán en las pruebas económica y de cronograma. Cada cifra debe tener una fuente: entrevista (a quién y en qué fecha), documento del cliente, observación o referencia de mercado. Si una cifra es estimada, díganlo.
+En las tablas, E1 corresponde a la entrevista con Caterine y María Parreño del 11/10/2026. E2 y E3 identifican las sesiones con Caterine Parreño del 03/11/2026 y del 16/11/2026. E4 corresponde a la cuarta entrevista, recogida en el modelo de casos de uso del 15/12/2026.
 
 | Indicador | Valor | Unidad | Fuente |
 |---|---|---|---|
-| [Ej.: transacciones, citas o pedidos por día] | | | |
-| [Ej.: precio o valor promedio] | | | |
-| [Ej.: tasa de errores, pérdidas o inasistencias] | | | |
-| [Ej.: horas dedicadas a tareas manuales] | | | |
-| [Ej.: costo por hora del personal] | | | |
-| [Ej.: días laborables al año] | | | |
-| [Ej.: fecha límite del cliente] | | | |
+| Horario de atención | 14:00 a 01:30 | hora local | Requisitos v0.3. |
+| Disponibilidad solicitada | 24 | horas al día | Requisitos v0.3. |
+| Intervalo entre conteos | 4 o 7 | días | E1, Elicitación v0.1. |
+| Listado recibido | 128 | productos | E3, Elicitación v0.3. |
+| Días de atención | 7 | días por semana | E1, Elicitación v0.1. |
+| Administración | 1 | cuenta prevista | E2 y E4, modelo v0.3. |
+| Ventas | 3 | cuentas previstas | E2 y E4, modelo v0.3. |
+
+**Catálogo y reposición.** En la primera entrevista se mencionaron más de 200 productos. El listado entregado para la tercera entrevista contiene 128 y en esa sesión se trabajó con 125. Para establecer cuántos productos se venden actualmente hay que comparar el listado con el inventario físico y establecer el mínimo de cada artículo.
+
+**Volumen de ventas.** El caso de uso CU-08 de la versión 0.2 estimaba entre 50 y 150 ventas diarias. La versión 0.3 no confirma esa frecuencia. Ese intervalo no permite establecer el promedio de ventas del local ni calcular el valor de las operaciones que se omiten en las horas de mayor afluencia.
+
+**Datos por confirmar.** Se estima que cada mes se dedican 60 horas al conteo y al doble registro, se pierden 40 ventas, se realizan 8 compras urgentes y se acumulan USD 80 en faltantes de caja. El apartado 6.4.1 detalla estos supuestos.
 
 ### 3.3 Análisis PIECES
 
-> **Qué recopilar.** Clasifiquen los problemas del sistema actual en las seis categorías de PIECES. Cada problema necesita una evidencia y debe vincularse con los requisitos que lo atienden. Si una categoría no presenta problemas, escríbanlo.
+Las referencias E1 y E3 remiten a los apartados de Elicitación v0.1 y v0.3. Los códigos de la última columna corresponden al Documento de Requisitos v0.3.
 
 | Categoría | Problema observado | Evidencia | Requisitos |
 |---|---|---|---|
-| Rendimiento | [...] | [...] | [RF-xx] |
-| Información | [...] | [...] | |
-| Economía | [...] | [...] | |
-| Control y seguridad | [...] | [...] | |
-| Eficiencia | [...] | [...] | |
-| Servicio | [...] | [...] | |
+| Rendimiento | El registro se retrasa cuando se acumulan clientes. | E3, apartado 9.3. La prioridad es elegir el producto sin demorar el cobro. | RF-22<br>RNF-05 |
+| Información | La cantidad anotada difiere de la disponible. | E1, apartado 9.4. Se omiten salidas de artículos pequeños. | RF-01<br>RF-12 |
+| Economía | Una compra urgente eleva el costo de reposición. | E1, apartado 9.5. El proveedor alternativo cobra más. | RF-06<br>RF-32 |
+| Control y seguridad | Es difícil explicar los descuadres de efectivo. | E1, apartado 9.5. Se confunden transferencias y se omiten retiros. | RF-14<br>RF-15<br>RF-27 |
+| Eficiencia | El personal registra dos veces la misma salida. | E1, apartado 9.4. Ventas e inventario se anotan en hojas distintas. | RF-12 |
+| Servicio | La falta de existencias puede costar una venta. | E1, apartado 9.5. El comprador puede rechazar el sustituto. | RF-06<br>RF-20 |
 
 ---
 
 ## 4. Requisitos clave para la evaluación
 
-> **Qué recopilar.** Seleccionen del Documento de Requisitos entre 8 y 15 requisitos que realmente diferencian a las alternativas (funcionales, no funcionales y reglas de negocio). Asignen a cada uno una prioridad:
-> - **Eliminatorio:** si una alternativa no lo cumple, se descarta.
-> - **Obligatorio:** debe cumplirse, pero admite soluciones parciales o por fases.
-> - **Deseable.**
->
-> Conserven los mismos ID del Documento de Requisitos para mantener la trazabilidad e indiquen quién lo pidió.
+La selección sigue la numeración del Documento de Requisitos v0.3. La fuente identifica la entrevista con Caterine Parreño. Los apartados 5.2 y 7.2 comparan las alternativas frente a los siete requisitos eliminatorios.
 
 | ID | Requisito | Tipo | Prioridad | Fuente |
 |---|---|---|---|---|
-| [RF-01] | [...] | Funcional | [Eliminatorio] | [stakeholder] |
-| [RF-02] | | | | |
-| [RNF-01] | | No funcional | | |
-| [RN-01] | | Regla de negocio | | |
+| RF-04 | Impedir el borrado de productos y conservar su historial. | Funcional | Eliminatorio | E2 y E3 |
+| RF-06 | Fijar un mínimo por producto y alertar al alcanzarlo. | Funcional | Obligatorio | E2 |
+| RF-12 | Descontar las unidades una sola vez al registrar la venta interna. | Funcional | Eliminatorio | E2 y E3 |
+| RF-15 | Descontar los gastos operativos de caja sin sumarlos al inventario. | Funcional | Obligatorio | E2 y E3 |
+| RF-16 | Generar el reporte al cerrar la caja cuando lo decida la administradora, incluso pasada la medianoche. | Funcional | Eliminatorio | E3 |
+| RF-24 | Permitir solo al administrador cambiar precios o dar descuentos. | Funcional | Eliminatorio | E3 |
+| RF-25 | Combinar efectivo, transferencia y tarjeta de crédito hasta cubrir el total. | Funcional | Eliminatorio | E3 |
+| RF-26 | Calcular el vuelto según el efectivo recibido y el aplicado al cobro. | Funcional | Obligatorio | E3 |
+| RF-27 | Calcular diferencias al contar billetes y monedas por denominación. | Funcional | Obligatorio | E3 |
+| RF-28 | Abrir caja automáticamente con la siguiente venta y fondo fijo o cero. | Funcional | Obligatorio | E3 |
+| RF-32 | Registrar proveedor, productos, cantidades y precios con el último costo como referencia. | Funcional | Obligatorio | E3 |
+| RNF-01 | Ofrecer acceso web las 24 horas. | No funcional | Obligatorio | E2 y E3 |
+| RNF-02 | Usar el teléfono como equipo principal y el portátil como apoyo. | No funcional | Eliminatorio | E2 |
+| RN-02 | Exigir factura de compra, salvo para el conteo manual inicial. | Regla de negocio | Eliminatorio | E2 |
+| RN-07 | Usar como costo el último precio de compra, separado del de venta. | Regla de negocio | Obligatorio | E3 |
+
+**Relación con los procesos.** El registro de la venta (CU-08, PR-02) vincula la salida de inventario con el cobro. El cierre (CU-10, PR-05) distingue el efectivo de las transferencias y tarjetas. La compra (CU-05, PR-03) identifica las unidades recibidas y el último costo.
 
 ---
 
