@@ -30,6 +30,7 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 | 0.1 | [16/12/2026] | [Naomi Vallejo] | Elaboracion inicial del documento: Punto 1: Introduccion y Punto 2: Insumos de la estimación | [IR1-51] |
 | | | | | |
 | 0.1 | [16/12/2026] | [Misael Quishpe] | Elaboración de los puntos 5 y 6 | [IR1-53] |
+| 0.1 | [16/12/2026] | [Paula Camacho] | Revisión del documento de estimación de esfuerzo. | [IRI-27] |
 
 ---
 
