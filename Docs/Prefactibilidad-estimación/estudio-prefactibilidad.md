@@ -27,7 +27,9 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 
 | Versión | Fecha | Autor | Descripción del cambio | Tarea Jira |
 |---|---|---|---|---|
-| 0.1 | [dd/mm/aaaa] | [nombre] | Primera versión del estudio | [PROY-00] |
+| 0.1 | [16/12/2026] | [Naomi Vallejo] | Primera versión del estudio | [IR1-48 Prefactibilidad] |
+| | | | | |
+| 0.1 | [16/12/2026] | [Doménica Viscarra] | Primera versión del estudio | [IR1-47 Prefactibilidad] |
 | | | | | |
 
 ---
@@ -521,37 +523,56 @@ Para todas las alternativas se debe informar la finalidad, identificar la base l
 
 ### 7.1 Pesos de cada prueba
 
-> **Qué recopilar.** Fijen los pesos **antes** de calificar y justifíquenlos según lo que más importa al cliente. Deben sumar 100 %. Sugerencia de partida: técnica 30 %, operativa 25 %, económica 20 %, cronograma 15 %, legal 10 %.
-
-[Justificación de los pesos.]
+Los pesos se establecieron por las prioridades operativas y las comerciales de la Licoreria E35:
+-Técnica(30%): Es la dimension de mayor peso ya que la solucion debe garantizar la seguridad por roles y la integridad transaccional y el uso real en telefonos y laptops
+-Operativa(25%): En el negocio tiene mayores ventas en horas pico y el personal tiene poca experiencia son los sistemas complejos, si la herramineta propuesta no es agil no corrige los problemas PIECES volveran al ocupar papel como en actualmente
+-Economica(20%): Licoreria E35 al ser un negocio pequeño la inversion inicial y el retorno de la inversion es importante para la posibilidad financiera dentro de 5 año
+-Cronograma(15%): La fecha limite deseada es el 30 de septiembre del año 2027 ya que el sistema busca ser estable antes de la temporada alta de fin de año
+-Legal(10%): Es indispensable cumplir la LOPDP y la normativa del SRI, ninguna de las alternativas planteadas emite facturacion electronica y el volumen de datos personales es manejable mediante controles basicos.
 
 ### 7.2 Filtro de requisitos eliminatorios
 
+En la sección 5.2 se lograron identificar 7 requisitos que actuan cmo un filtro eliminatorio para la diferenciar las alternativas:
+
 | Requisito eliminatorio | A | B | C |
-|---|:---:|:---:|:---:|
-| [ID y descripción] | [Sí/No] | | |
+|:---|:---:|:---:|:---:|
+| RF-04: Impedir el borrado de productos y conservar el historial | Sí | Parcial (restringe al vendedor; el propietario sí puede eliminar) | Parcial (protección de rangos editable) |
+| RF-12: Descontar las unidades una sola vez | Sí | Sí | Parcial (depende de fórmulas y evitar envíos duplicados) |
+| RF-16: Cerrar caja cuando decida la administradora | Sí | Sí (mediante turnos) | Parcial (cierre manual) |
+| RF-24: Solo el administrador cambia precios o da descuentos | Sí | Sí (con complemento de empleados) | Parcial (riesgo de edición manual) |
+| RF-25: Pago combinado | Sí | Sí | Parcial (registro manual de cada importe) |
+| RNF-02: Teléfono como equipo principal | Sí | Sí | Sí (con limitaciones para consultar hojas) |
+| RN-02: Exigir factura de compra, salvo en el conteo inicial | Sí | Parcial (se controla por procedimiento) | Sí (campo obligatorio en formulario) |
+| Resultado del filtro | Supera | Supera con condiciones (validar en prueba de 14 días) | Descartada (no garantiza integridad en 5 requisitos) |
 
 ### 7.3 Matriz ponderada
 
-> **Qué recopilar.** Puntaje ponderado de cada alternativa = Σ (peso × puntaje). Las alternativas que no superan el filtro se marcan como descartadas.
+Los puntajes son tomados directamente de las pruebas de factibilidad en las secciones 6.1 a la 6.5 con la siguiente formula: $$\text{Puntaje ponderado} = \sum (\text{peso} \times \text{puntaje})$$
 
 | Prueba | Peso | A | B | C |
-|---|:---:|:---:|:---:|:---:|
-| Operativa | | | | |
-| Técnica | | | | |
-| Económica | | | | |
-| Cronograma | | | | |
-| Legal | | | | |
-| **Total ponderado (sobre 5)** | 100 % | | | |
-| **Supera el filtro de eliminatorios** | | | | |
+|:---|:---:|:---:|:---:|:---:|
+| Operativa | 25 % | 4 (1,00) | 3 (0,75) | 2 (0,50) |
+| Técnica | 30 % | 4 (1,20) | 3 (0,90) | 2 (0,60) |
+| Económica | 20 % | 2 (0,40) | 5 (1,00) | 4 (0,80) |
+| Cronograma | 15 % | 3 (0,45) | 5 (0,75) | 5 (0,75) |
+| Legal | 10 % | 4 (0,40) | 3 (0,30) | 2 (0,20) |
+| **Total ponderado (sobre 5)** | 100 % | 3,45 | 3,70 | 2,85 |
+| **Supera el filtro de eliminatorios** | — | Sí | Sí (condicional) | No (descartada) |
 
 ### 7.4 Análisis de sensibilidad
 
-> **Qué recopilar.** Si la diferencia entre las dos mejores alternativas es menor a 0,3 puntos, prueben otra distribución de pesos razonable y digan si la recomendación cambia.
+La diferencia entre las mejores alternaticas es de 0,25 puntos menor al umbral de 0.30 por lo que se van a evaluar dos escenarios adicionales:
 
-[Análisis de sensibilidad.]
+1.Escenario 1 (prioridad estricta al ajuste funcional y control — Técnica 35 %, Operativa 30 %, Legal 15 %, Económica 10 %, Cronograma 10 %)
+* **A:** $(4 \times 0,30) + (4 \times 0,35) + (2 \times 0,10) + (3 \times 0,10) + (4 \times 0,15) = \mathbf{3,70}$
+* **B:** $(3 \times 0,30) + (3 \times 0,35) + (5 \times 0,10) + (5 \times 0,10) + (3 \times 0,15) = \mathbf{3,50}$
+* **Resultado:** La recomendación cambia a favor de A cuando se prioriza el cumplimiento exacto de los requisitos por encima del costo y el plazo.
 
----
+2. Escenario 2 (sensibilidad económica — desarrollo académico sin cobro de horas)
+
+Como se calculó en la sección 6.4.7, si la alternativa A se desarrolla como proyecto académico sin cobrar el trabajo ni los costos directos (inversión local de USD 316 y VAN de USD 10.518), su puntaje económico subiría de 2 a 5.
+
+Con los pesos originales, A pasaría a un puntaje total de **4,05 sobre 5** ($1,00 + 1,20 + 1,00 + 0,45 + 0,40$), superando claramente a B (**3,70**).
 
 ## 8. Propuesta del sistema
 
