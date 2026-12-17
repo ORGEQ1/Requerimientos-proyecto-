@@ -33,6 +33,7 @@ Escuela de Hábitat, Infraestructura y Creatividad · Carrera de Sistemas de Inf
 | | | | | |
 | 0.1 | [16/12/2026] | [Paula Camacho] | Levantamiento de información, diagnóstico y requisitos clave. | [IR1-27 prefactibilidad] |
 | | | | | |
+| 0.1 | [16/12/2026] | [Misael Quishpe] | Primera versión del estudio | [IR1-46 Prefactibilidad] |
 
 ---
 
