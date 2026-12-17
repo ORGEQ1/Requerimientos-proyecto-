@@ -72,7 +72,7 @@ Quedan fuera del alcance confirmado lo siguiente:
 | Modelo de casos de uso y especificaciones | [v0.3] | [EquipoN1_CasosUso_Procesos_v0.3] |
 | Documentos de Elicitación de Requerimientos | [v0.3] | [Documento de elicitacion Version 0.3] |
 | Project Charter | [v0.01] | [Project_Charter] |
-| Estudio de Prefactibilidad | [v0.1] | [docs/...] |
+| Estudio de Prefactibilidad | [v0.1] | [Estudio de Prefactibilidad v0.1] |
 
 ---
 
