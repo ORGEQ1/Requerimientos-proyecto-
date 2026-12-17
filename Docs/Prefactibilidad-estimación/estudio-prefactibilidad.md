@@ -578,32 +578,56 @@ Con los pesos originales, A pasaría a un puntaje total de **4,05 sobre 5** ($1,
 
 ### 8.1 Alternativa recomendada
 
-> **Qué recopilar.** Nombren la alternativa y expliquen en un párrafo por qué, citando los resultados de las pruebas. Expliquen también por qué se descartaron las otras.
+Se recomienda la **Alternativa A: sistema web a medida (Inventario E35)**, desarrollado por el Grupo N.º 1 y accesible desde teléfono y portátil. Es la única opción que cubre los 15 casos de uso especificados, incluidas las necesidades propias del negocio que surgieron en las entrevistas: cierre de caja diario, pagos, justificación de gastos, separación entre gastos de insumos y compras de mercadería, y devoluciones con autorización. 
 
-[Recomendación.]
+Se descartó la **Alternativa B (software comercial de punto de venta)** porque [resultado de la prueba]: su modelo de caja diaria y de permisos no se ajusta a las reglas del negocio (RN-10, RN-11) y genera un costo de licencia recurrente. Se descartó la **Alternativa C (mejorar el registro manual con hojas de cálculo)** porque [resultado de la prueba]: no descuenta el stock en tiempo real, no controla permisos por rol y mantiene los problemas que dieron origen al proyecto (ventas no anotadas, gastos registrados de memoria y cierres de caja sin respaldo).
+
 
 ### 8.2 Condiciones para el éxito
 
-[Qué tiene que ocurrir para que la alternativa funcione: cláusulas del contrato, capacitación, disponibilidad del personal, etc.]
+- **Resoluciones de la administradora:** resolver Q-06 (permisos del vendedor), Q-07 (facturación con el SRI), Q-08 (anulaciones), Q-12 (fondo de caja), Q-14 (crédito), Q-15 (fórmula de precio y utilidad) y Q-18 (devoluciones de clientes) antes de empezar la fase 3.
+- **Inventario inicial:** hacer un conteo físico completo, por unidades, antes de la puesta en marcha.
+- **Equipos y conexión:** al menos un teléfono o portátil en el local y conexión a internet estable, porque el sistema es web.
+- **Capacitación:** una sesión para la administradora y otra para las tres vendedoras, con una guía corta de uso.
+- **Compromiso de uso:** registrar todas las ventas y gastos en el sistema desde el primer día, sin mantener el cuaderno en paralelo después del período de transición.
+- **Acuerdo de entrega:** el código, las credenciales y el acceso al hosting quedan a nombre del negocio. Debe acordarse por escrito quién da mantenimiento cuando termine el semestre.
+- **Respaldos:** una copia automática de la base de datos al menos una vez al día.
 
 ### 8.3 Plan de implementación por fases
 
 | Fase | Entregables y requisitos que cubre | Semana de inicio | Semana de fin |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
+| 1 | Acceso y catálogo: inicio de sesión, usuarios y permisos, productos y categorías, inventario inicial. |
+| 2 | Inventario y compras: consulta de stock con alertas, compras al contado o a crédito, contactos, bajas y devoluciones a proveedor. |
+| 3 | Ventas y caja: ventas con pagos combinados y vuelto, gastos, cierre por jornada, anulaciones y devoluciones de clientes. |
+| 4 | Reportes y exportación a PDF y Excel, incluido el reporte de compras para el contador. |
+| 5 | Pruebas de aceptación con la representante, capacitación, carga del inventario inicial y puesta en marcha. |
+
 
 ### 8.4 Riesgos y mitigación
 
 | Riesgo | Probabilidad | Impacto | Mitigación |
 |---|---|---|---|
-| [...] | [baja/media/alta] | [bajo/medio/alto] | [...] |
+| Las decisiones pendientes no se resuelven a tiempo | Media | Alto | Agendar una reunión de validación antes de la semana 7; dejar los permisos configurables por rol |
+| Se exige facturación electrónica integrada con el SRI | Media | Alto | Mantener la facturación en el portal del SRI como proceso externo; evaluar la integración como una fase posterior |
+| Fallas o cortes de internet en el local | Media | Alto | Usar plan de datos móviles de respaldo; aplicar un procedimiento de contingencia en papel y registrar después |
+| Las vendedoras no registran ventas en días de alta afluencia | Media | Alto | Pantalla de venta rápida con búsqueda por código o nombre; capacitación práctica; revisión diaria en el cierre de caja |
+| Inventario inicial mal contado o mal cargado | Media | Medio | Conteo por categorías con doble verificación; ajustes posteriores justificados |
+| Pérdida de datos | Baja | Alto | Respaldos diarios automáticos y una prueba de restauración antes de la puesta en marcha |
+| El equipo no está disponible para mantenimiento después del semestre | Alta | Medio | Entregar el código documentado, un manual técnico y un acuerdo escrito de soporte |
+| Error en el cálculo de precios o utilidad | Media | Medio | Definir la fórmula con la representante y validarla con casos reales antes de la fase 3 |
+
 
 ### 8.5 Decisión solicitada
 
-[Qué se pide aprobar, con qué presupuesto y para cuándo.]
+Se solicita a la representante del negocio, Caterine Parreño, que apruebe:
 
----
+1. La Alternativa A como solución, con el plan de cinco fases (13 semanas).
+2. Un presupuesto de operación de [USD X al año] para hosting, dominio y respaldos. El desarrollo no tiene costo, porque es un proyecto académico.
+3. Su disponibilidad para dos reuniones de validación: una antes de la semana 7, para resolver las preguntas pendientes, y otra en la semana 12, para las pruebas de aceptación.
+
+Se pide la aprobación hasta el [20/12/2026], para iniciar la fase 1 en la semana siguiente.
+
 
 ## 9. Trazabilidad
 
